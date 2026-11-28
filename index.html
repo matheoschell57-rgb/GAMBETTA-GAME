@@ -27,6 +27,7 @@
 :root{color-scheme:only light}
 *{touch-action:manipulation}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+html,body{overscroll-behavior:none}body{position:fixed;inset:0;width:100%}
 body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);
   font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -7013,7 +7014,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=79;
+const APP_V=80;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -12237,5 +12238,12 @@ function toSelect(){stopGame();document.querySelectorAll('.rulesov').forEach(x=>
 $('#quit').onclick=toSelect;$('#toSel').onclick=toSelect;$('#again').onclick=()=>{if(PLAYCTX&&PLAYCTX.t==='surv'){if(PLAYCTX.done)survStart();else survNext();return;}startGame(curKey);};
 })();
 </script>
+<script>/* iPhone (icône sur l'écran d'accueil) : l'écran peut rester décalé vers le haut après le clavier ou un glissé → on le remet en place */
+(function(){const typing=()=>{const e=document.activeElement;return e&&(e.tagName==='INPUT'||e.tagName==='TEXTAREA'||e.isContentEditable);};
+let t=0;const fix=()=>{clearTimeout(t);t=setTimeout(()=>{if(typing())return;if(window.scrollY||window.scrollX||document.documentElement.scrollTop||document.body.scrollTop){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}},120);};
+addEventListener('scroll',fix,{passive:true});document.addEventListener('focusout',()=>setTimeout(fix,60));addEventListener('orientationchange',fix);addEventListener('pageshow',fix);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fix();});
+if(window.visualViewport){visualViewport.addEventListener('resize',fix);visualViewport.addEventListener('scroll',fix);}
+setInterval(()=>{if(!typing()&&(window.scrollY||document.body.scrollTop))fix();},1500);})();</script>
 </body>
 </html>
