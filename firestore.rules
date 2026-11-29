@@ -65,6 +65,61 @@ service cloud.firestore {
         );
     }
 
+    // Enchères : le vendeur crée, accepte une offre ou annule ; chaque joueur ne note que le nombre de cartes de sa propre offre
+    match /auctions/{aid} {
+      function own(p) { return get(/databases/$(database)/documents/owners/$(p)).data.uid == request.auth.uid; }
+      allow read: if signedIn();
+      allow delete: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.st == 'open'
+        && request.resource.data.card is string
+        && request.resource.data.nb.size() == 0
+        && request.resource.data.end is number
+        && request.resource.data.end <= request.time.toMillis() + 49 * 3600 * 1000
+        && own(request.resource.data.from);
+      // le vendeur accepte une offre ou annule (jusqu'à 24 h après la fin)
+      allow update: if signedIn() && own(resource.data.from) && resource.data.st == 'open'
+        && request.time.toMillis() < resource.data.end + 24 * 3600 * 1000
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st', 'win', 'winName', 'fin'])
+        && (request.resource.data.st == 'cancel'
+          || (request.resource.data.st == 'sold' && request.resource.data.win in resource.data.nb && request.resource.data.fin is list));
+      // le vendeur note qu'il a reçu ses cartes
+      allow update: if signedIn() && own(resource.data.from)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']);
+      // un joueur ajoute, change ou retire le nombre de cartes de son offre
+      allow update: if signedIn() && resource.data.st == 'open'
+        && request.time.toMillis() < resource.data.end
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nb'])
+        && request.resource.data.nb.diff(resource.data.nb).affectedKeys().size() == 1
+        && own(request.resource.data.nb.diff(resource.data.nb).affectedKeys().toList()[0])
+        && !own(resource.data.from);
+      match /bids/{pid} {
+        function auc() { return get(/databases/$(database)/documents/auctions/$(aid)).data; }
+        allow read: if signedIn() && (own(pid) || own(auc().from));
+        allow create, update: if signedIn() && own(pid)
+          && request.resource.data.pid == pid
+          && request.resource.data.cards is list && request.resource.data.cards.size() > 0 && request.resource.data.cards.size() <= 80
+          && auc().st == 'open' && request.time.toMillis() < auc().end;
+        allow delete: if signedIn() && (own(pid) || isAdmin());
+      }
+    }
+
+    // Boîte à idées : chacun propose ses idées et ne touche qu'à son propre vote ; l'admin masque ou marque « en ligne »
+    match /ideas/{iid} {
+      function own(p) { return get(/databases/$(database)/documents/owners/$(p)).data.uid == request.auth.uid; }
+      allow read: if signedIn();
+      allow create: if signedIn() && own(request.resource.data.pid)
+        && request.resource.data.txt is string && request.resource.data.txt.size() > 0 && request.resource.data.txt.size() <= 140
+        && request.resource.data.cyc is int
+        && request.resource.data.v.size() == 0 && request.resource.data.hid == false && request.resource.data.done == false;
+      allow update, delete: if isAdmin();
+      allow delete: if signedIn() && own(resource.data.pid) && resource.data.v.size() == 0;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v'])
+        && request.resource.data.v.diff(resource.data.v).affectedKeys().size() == 1
+        && own(request.resource.data.v.diff(resource.data.v).affectedKeys().toList()[0]);
+    }
+
     // Duels entre joueurs : chacun n'écrit que son côté
     match /duels/{id} {
       function own(p) { return get(/databases/$(database)/documents/owners/$(p)).data.uid == request.auth.uid; }
@@ -205,5 +260,6 @@ service cloud.firestore {
     // l'admin peut tout effacer lors d'une remise à zéro (recherche sur toutes les conversations)
     match /{path=**}/chatm/{mid} { allow read, delete: if isAdmin(); }
     match /{path=**}/chatc/{cid} { allow read, delete: if isAdmin(); }
+    match /{path=**}/bids/{bid} { allow read, delete: if isAdmin(); }
   }
 }

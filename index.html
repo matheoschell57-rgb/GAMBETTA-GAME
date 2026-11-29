@@ -258,6 +258,7 @@ button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
 .colbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #collection{padding:12px 12px 0;gap:10px}
 .col-head{display:flex;align-items:center;gap:10px}
+.strchip{flex:none;border:3px solid var(--ink);border-radius:999px;background:#fff3d6;font:inherit;font-weight:800;font-size:17px;padding:4px 12px;box-shadow:0 3px 0 var(--ink);color:var(--ink)}.strchip[hidden]{display:none}
 .col-head h2{flex:1;font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;margin:0}
 .col-head .x{flex:none;width:42px;height:42px;border-radius:12px;border:3px solid var(--ink);background:var(--coral);color:#fff;font-weight:700;font-size:20px;cursor:pointer}
 .col-count{font-weight:700;background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:4px 10px;white-space:nowrap}
@@ -577,6 +578,24 @@ button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
 .trsheet h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;margin:0 0 10px;text-align:center}
 .trsheet .sec{font-weight:700;margin:12px 0 6px}
 .trsheet .pfbig{display:flex;justify-content:center;padding:4px 0 10px}.pfcol>div{position:relative}
+.aurow{display:flex;gap:10px;align-items:flex-start}.aucard{width:84px;flex:none}.auinfo{flex:1;min-width:0}.auinfo>b{display:block;font-size:16px}.auinfo small{display:block;opacity:.75;font-size:12.5px}.aumeta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;margin:4px 0}.aumy{font-size:13px;color:#1f7a45}.auinfo .trbtns{margin-top:6px}.aubid{display:flex;gap:10px;align-items:center}.absel>.tcard{outline:4px solid #1f9d55;outline-offset:2px;border-radius:12px}
+
+html.night body{background:linear-gradient(180deg,#232a66 0%,#3d3f8f 50%,#6a5bb0 100%)}
+html.night .screen>.col-head h2,html.night .screen .rkhead,html.night .screen .sel-head h2,html.night .screen .sel-head p{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}html.night .screen .rkhead small,html.night .cloudnote{color:#d9dcff}html.night .screen .dsec,html.night .screen .dsec small,html.night .screen .bbdkh,html.night .screen .bbdkh small,html.night .screen .bbhint,html.night .screen .pxmd,html.night .screen .boostgoal,html.night #title .tap,html.night #title .gametitle{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+html.wkend body{background:linear-gradient(180deg,#fff1c9 0%,#ffd99a 60%,#ffc27a 100%)}
+#nstars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#nstars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px #fff;animation:ntw 3s ease-in-out infinite}
+#nstars .moon{position:absolute;top:7%;left:6%;font-size:46px;filter:drop-shadow(0 0 14px #fff6c8);opacity:.9}
+@keyframes ntw{50%{opacity:.2}}
+.hfban{display:flex;align-items:center;gap:10px;padding:12px;margin:0 0 12px;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(135deg,#ffe14d,#ff8a3d);box-shadow:0 4px 0 var(--ink);animation:hfp 1.6s ease-in-out infinite}
+.hfban .hfe{font-size:34px}.hfban .hft{flex:1;min-width:0}.hfban small{display:block;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em}.hfban b{display:block;font-size:18px}.hfban span{font-size:13px}
+.hfban .btn{flex:none;padding:8px 12px;font-size:15px}.hfban em{font-style:normal;font-weight:700;font-size:13px}
+@keyframes hfp{50%{transform:scale(1.015)}}
+.idsteps{display:flex;gap:6px;margin:4px 0 10px}.idsteps>div{flex:1;text-align:center;font-size:12px;font-weight:700;padding:6px 4px;border:2px solid var(--ink);border-radius:12px;opacity:.5}.idsteps>div.on{opacity:1;background:#fff3c4}.idsteps b{display:block;font-size:16px}
+.idform textarea{width:100%;box-sizing:border-box;border:3px solid var(--ink);border-radius:14px;padding:10px;font:inherit;font-size:16px;margin-top:8px;resize:none;-webkit-user-select:text;user-select:text}
+.idrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:2px solid var(--ink);border-radius:14px;margin:6px 0;background:#fff}.idrow.von{background:#ffe3ec}.idrow.win{background:#fff6d6}.idrow.hid{opacity:.45}
+.idrow .idc{flex:none;font-size:13px;font-weight:700}.idrow .idt{flex:1;min-width:0;font-size:15px}.idrow .idt small{display:block;font-size:12px;opacity:.7}.idrow .idv{font-size:20px}
+.idleft{text-align:center;font-weight:700;margin:4px 0 6px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 .trsheet .pick>div{border-radius:12px}.trsheet .pick .sel{outline:4px solid var(--yellow);outline-offset:2px}
 .trsheet .pick .x2{display:block;text-align:center;font-size:11px;font-weight:700;margin-top:3px}
@@ -1671,7 +1690,7 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
   </section>
 
   <section id="hub" class="screen" aria-label="Jouer">
-    <div class="col-head"><h2>🎮 Jouer</h2></div>
+    <div class="col-head"><h2>🎮 Jouer</h2><button class="strchip" id="strChip" hidden aria-label="Ma série de jours"></button></div>
     <div class="rkscroll" id="hubBody"></div>
   </section>
 
@@ -1709,7 +1728,7 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
   <section id="trade" class="screen" aria-label="Échanges de cartes">
     <div class="tabs ctabs"><button class="tab" data-ct="col">🃏 Ma collection</button><button class="tab on" data-ct="tr">🔄 Échanges<span class="ctn"></span></button></div>
     <div class="col-head"><button class="x" id="trBack" aria-label="Retour">✕</button><h2>🔄 Échanges</h2><span class="col-count" id="trDup"></span></div>
-    <div class="tabs"><button class="tab tt on" data-tr="market">🛒 Marché</button><button class="tab tt" data-tr="in">📥 Reçues<span id="trInCnt"></span></button><button class="tab tt" data-tr="out">📤 Envoyées</button></div>
+    <div class="tabs"><button class="tab tt on" data-tr="market">🛒 Marché</button><button class="tab tt" data-tr="in">📥 Reçues<span id="trInCnt"></span></button><button class="tab tt" data-tr="out">📤 Envoyées</button><button class="tab tt" data-tr="auc">🔨 Enchères<span id="auCnt"></span></button></div>
     <div class="rkscroll" id="trBody"></div>
   </section>
 
@@ -2018,6 +2037,24 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
     create(o){return fs.collection('trades').add(Object.assign({from:GG.pid,fromName:GG.name,st:'wait',done:false,at:Date.now()},o));},
     set(id,patch){return fs.doc('trades/'+id).update(patch);}
   };
+  // Heure folle lancée à la main par l'admin (gifts/hf) et boîte à idées (ideas/{id})
+  GG.hf={watch(cb){return fs.doc('gifts/hf').onSnapshot(s=>cb(s.exists?s.data():null),()=>{});},set(o){return fs.doc('gifts/hf').set(o);}};
+  GG.ideas={
+    listen(c,cb){return fs.collection('ideas').where('cyc','in',[c-1,c]).onSnapshot(q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});},
+    add(o){return fs.collection('ideas').add(Object.assign({pid:GG.pid,name:GG.name,at:Date.now(),v:{},hid:false,done:false},o));},
+    del(id){return fs.doc('ideas/'+id).delete();},
+    vote(id,on){return fs.doc('ideas/'+id).update({['v.'+GG.pid]:on?true:firebase.firestore.FieldValue.delete()});},
+    set(id,p){return fs.doc('ideas/'+id).update(p);}
+  };
+  // Enchères : auctions/{id} (tout le monde lit) + auctions/{id}/bids/{joueur} (lisible par l'enchérisseur et le vendeur)
+  GG.auc={
+    listen(cb){return fs.collection('auctions').where('at','>',Date.now()-6*864e5).onSnapshot(q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});},
+    create(o){return fs.collection('auctions').add(Object.assign({from:GG.pid,fromName:GG.name,st:'open',nb:{},at:Date.now(),done:false},o));},
+    set(id,p){return fs.doc('auctions/'+id).update(p);},
+    bid(id,cards){const b=fs.batch();b.set(fs.doc('auctions/'+id+'/bids/'+GG.pid),{pid:GG.pid,name:GG.name,cards,at:Date.now()});b.update(fs.doc('auctions/'+id),{['nb.'+GG.pid]:cards.length});return b.commit();},
+    unbid(id){const b=fs.batch();b.delete(fs.doc('auctions/'+id+'/bids/'+GG.pid));b.update(fs.doc('auctions/'+id),{['nb.'+GG.pid]:firebase.firestore.FieldValue.delete()});return b.commit();},
+    bids(id){return fs.collection('auctions/'+id+'/bids').get().then(q=>q.docs.map(d=>d.data()));}
+  };
   // messages : chats/{a__b}/chatm/{id} (lisibles par les 2 joueurs) + inbox/{joueur}/chatc/{a__b} (la liste de ses conversations)
   GG.chat={
     cid:(a,b)=>[a,b].sort().join('__'),
@@ -2188,7 +2225,7 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
       const g=d.querySelector('#ggGo');d.querySelector('#ggNo').onclick=()=>{clearInterval(tm);d.remove();};
       const tm=setInterval(()=>{s--;if(s>0)g.textContent=`Effacer définitivement (${s})`;else{clearInterval(tm);g.textContent='Effacer définitivement';g.disabled=false;}},1000);
       g.onclick=async()=>{g.disabled=true;g.textContent='Effacement…';GG.stopSave=true;window.GG_NOSAVE=1;
-        try{await wipe('board');if(mode==='all'){await wipe('players');await wipe('owners');await wipe('gifts');await wipe('trades');await wipe('duels');await wipe('tournaments');await wipe('events');await wipe('actions');await wipe('requests');await wipe('bounties');await wipe('battles');try{await wipeGroup('chatm');await wipeGroup('chatc');}catch(_){}
+        try{await wipe('board');if(mode==='all'){await wipe('players');await wipe('owners');await wipe('gifts');await wipe('trades');await wipe('duels');await wipe('tournaments');await wipe('events');await wipe('actions');await wipe('requests');await wipe('bounties');await wipe('battles');try{await wipeGroup('chatm');await wipeGroup('chatc');}catch(_){}try{await wipeGroup('bids');await wipe('auctions');}catch(_){}
             // parties en direct (soirées, quiz, Qui est-ce, batailles en direct) : on vide aussi
             try{const r=RT();if(r){rtOn(1);for(const root of ['party','battles']){const v=(await r.ref(root).once('value')).val()||{};for(const id in v){try{await r.ref(root+'/'+id).remove();}catch(_){}}}rtOn(-1);}}catch(_){}}
           const ss=await fs.doc('gifts/season').get();const n=((ss.exists&&ss.data().n)||0)+1;
@@ -6342,7 +6379,7 @@ let current=null,raf=0,last=0,ended=false,curKey=null,typing=null,freshCard=null
 const NAVH=[];let NAVSKIP=false;const NAV_NOHIST=['title','intro','game'];
 function navTrack(id){const cur=document.querySelector('.screen.active'),c=cur&&cur.id;if(!c||c===id)return;
   if(NAVH.length&&NAVH[NAVH.length-1]===id){NAVH.pop();return;}if(NAVSKIP||NAV_NOHIST.includes(c))return;NAVH.push(c);if(NAVH.length>30)NAVH.shift();}
-function show(id){if(frzBlock(id))return;try{bubApply();}catch(_){}try{xApply();}catch(_){}try{if(SND.unlocked)setTimeout(()=>musPlay(musFor(id)),0);}catch(_){}if(id!=='gogo'){try{if(typeof goStopMap==='function'&&(GO.wid!=null||GO.map))goStopMap(true);}catch(_){}}try{navTrack(id);if(id==='hub')NAVH.length=0;}catch(_){}const _pv=(document.querySelector('.screen.active')||{}).id;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));try{scrFx(_pv,id);}catch(_){}try{navSync(id);}catch(_){}try{if(boardRefresh){if(id==='ranks'||id==='defi')boardRefresh(60e3);else if(id==='hub')boardRefresh();}}catch(_){}
+function show(id){try{ambApply();}catch(_){}if(frzBlock(id))return;try{bubApply();}catch(_){}try{xApply();}catch(_){}try{if(SND.unlocked)setTimeout(()=>musPlay(musFor(id)),0);}catch(_){}if(id!=='gogo'){try{if(typeof goStopMap==='function'&&(GO.wid!=null||GO.map))goStopMap(true);}catch(_){}}try{navTrack(id);if(id==='hub')NAVH.length=0;}catch(_){}const _pv=(document.querySelector('.screen.active')||{}).id;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));try{scrFx(_pv,id);}catch(_){}try{navSync(id);}catch(_){}try{if(boardRefresh){if(id==='ranks'||id==='defi')boardRefresh(60e3);else if(id==='hub')boardRefresh();}}catch(_){}
   try{const h=!NAVH.length&&id!=='intro';document.querySelectorAll('#'+id+' .navback').forEach(b=>b.hidden=h);}catch(_){}}
 function navBack(){const cur=(document.querySelector('.screen.active')||{}).id;let prev=NAVH.pop();while(prev&&prev===cur)prev=NAVH.pop();
   if(cur==='intro'&&!prev)prev='select';
@@ -6437,7 +6474,10 @@ function colApply(raw){try{if(window.GG_NOSAVE||!raw)return;const o=colDec(raw),
   if(after===rs){try{localStorage.setItem('gambetta-col',JSON.stringify(COL));}catch(_){}colSynced(rs);cloudK=JSON.stringify(COL);}else saveCol();
   syncUI();}catch(e){try{console.warn('synchro',e);}catch(_){}}}
 function colListen(){try{if(!colRef||!colRef.listen)return;if(document.visibilityState!=='hidden'){if(!colUnsub)colUnsub=colRef.listen(colApply);}else if(colUnsub){colUnsub();colUnsub=null;}}catch(_){}}
-document.addEventListener('visibilitychange',colListen);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')cloudFlush();});
+document.addEventListener('visibilitychange',colListen);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(()=>{try{strTick();}catch(_){}},2500);});
+setTimeout(()=>{try{if(!cloudOK)strTick();}catch(_){}},9000);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#strChip'))strInfo();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')cloudFlush();});
 function mergeCol(o){if(!o)return;try{if(o.adv&&COL.adv)for(const y in o.adv){COL.adv[y]=Object.assign({},o.adv[y],COL.adv[y]||{});}}catch(_){}if(o.mgW!==1&&o.best&&o.best.willi!=null){o=Object.assign({},o,{best:Object.assign({},o.best)});delete o.best.willi;}
   // ce que ce téléphone ne connaît pas encore (nouvel appareil, Safari ↔ appli…) : on reprend la sauvegarde en ligne
   for(const k in o){if(COL[k]===undefined&&o[k]!==undefined)COL[k]=o[k];}
@@ -6450,8 +6490,9 @@ function mergeCol(o){if(!o)return;try{if(o.adv&&COL.adv)for(const y in o.adv){CO
   if(o.gm&&COL.gm&&!COL.gm.spr&&!o.gm.spr&&o.gm.v===COL.gm.v&&(o.gm.lifeAll||0)>(COL.gm.lifeAll||0))COL.gm=o.gm;
   if((o.frz||0)>(COL.frz||0))COL.frz=o.frz;if((o.frzX||0)>(COL.frzX||0))COL.frzX=o.frzX;
   if((o.pres||0)>(COL.pres||0)){COL.pres=o.pres;if(o.presAt)COL.presAt=o.presAt;}
-if(o.go){const a=COL.go||{},b=o.go;const w=((b.n||0)+(b.m||0)/1000)>((a.n||0)+(a.m||0)/1000)?b:a,c={};[a.c||{},b.c||{}].forEach(x=>{for(const k in x)c[k]=Math.max(c[k]||0,x[k]||0);});const sh={};[a.sh||{},b.sh||{}].forEach(x=>{for(const k in x)sh[k]=Math.max(sh[k]||0,x[k]||0);});const sv=Object.assign({},a.spv||{},b.spv||{}),sp=Object.assign({},a.sp||{},b.sp||{});COL.go=Object.assign({},w,{c,sh,spv:sv,sp});}if(o.st){COL.st=COL.st||{};for(const k in o.st)COL.st[k]=Math.max(COL.st[k]||0,o.st[k]||0);}if(o.bUsed){COL.bUsed=COL.bUsed||{};for(const k in o.bUsed)COL.bUsed[k]=Math.max(COL.bUsed[k]||0,o.bUsed[k]||0);}['badges','ser','tSeen','qHist','evGot','acDone','noRew','bSeen'].forEach(f=>{if(o[f])COL[f]=Object.assign({},o[f],COL[f]||{});});if(o.fav&&!COL.fav)COL.fav=o.fav;if(o.q&&(!COL.q||o.q.d>COL.q.d))COL.q=o.q;else if(o.q&&COL.q&&o.q.d===COL.q.d){const a=COL.q,b=o.q,sum=q=>Object.values(q.p||{}).reduce((x,y)=>x+(+y||0),0)+(q.done?100:0);
-    if((a.l||[]).join()===(b.l||[]).join()){a.p=a.p||{};for(const k in (b.p||{}))a.p[k]=Math.max(a.p[k]||0,b.p[k]||0);a.done=!!(a.done||b.done);}else if(sum(b)>sum(a))COL.q=b;}if(o.chClaim)COL.chClaim=Object.assign(COL.chClaim||{},o.chClaim);if(o.duDone)COL.duDone=Object.assign(COL.duDone||{},o.duDone);if(o.chs){COL.chs=COL.chs||{};for(const d in o.chs){const a=COL.chs[d],b=o.chs[d];if(b&&(!a||(a.k===b.k&&better(b.k,b.v,a.v))))COL.chs[d]=b;}}if(o.trDone){COL.trDone=Object.assign(COL.trDone||{},o.trDone);}COL.bbt=Math.max(COL.bbt||0,o.bbt||0);COL.bbtm=Math.max(COL.bbtm||0,o.bbtm||0);if(o.bbl){COL.bbl=COL.bbl||{};for(const k in o.bbl)COL.bbl[k]=Math.max(COL.bbl[k]||0,o.bbl[k]||0);}if(o.bbtd&&(!COL.bbtd||o.bbtd>COL.bbtd))COL.bbtd=o.bbtd;if(!Array.isArray(COL.bbd)&&Array.isArray(o.bbd))COL.bbd=o.bbd;if(o.bbj&&(!COL.bbj||o.bbj.d>COL.bbj.d||(o.bbj.d===COL.bbj.d&&(o.bbj.v||0)>(COL.bbj.v||0))))COL.bbj=o.bbj;if(o.bbr&&(!COL.bbr||o.bbr.d>COL.bbr.d))COL.bbr=o.bbr;COL.boosters=Math.max(COL.boosters||0,o.boosters||0);if((!COL.packs||!COL.packs.length)&&o.packs)COL.packs=o.packs;
+if(o.go){const a=COL.go||{},b=o.go;const w=((b.n||0)+(b.m||0)/1000)>((a.n||0)+(a.m||0)/1000)?b:a,c={};[a.c||{},b.c||{}].forEach(x=>{for(const k in x)c[k]=Math.max(c[k]||0,x[k]||0);});const sh={};[a.sh||{},b.sh||{}].forEach(x=>{for(const k in x)sh[k]=Math.max(sh[k]||0,x[k]||0);});const sv=Object.assign({},a.spv||{},b.spv||{}),sp=Object.assign({},a.sp||{},b.sp||{});COL.go=Object.assign({},w,{c,sh,spv:sv,sp});}if(o.st){COL.st=COL.st||{};for(const k in o.st)COL.st[k]=Math.max(COL.st[k]||0,o.st[k]||0);}if(o.bUsed){COL.bUsed=COL.bUsed||{};for(const k in o.bUsed)COL.bUsed[k]=Math.max(COL.bUsed[k]||0,o.bUsed[k]||0);}['badges','ser','tSeen','qHist','evGot','acDone','noRew','bSeen'].forEach(f=>{if(o[f])COL[f]=Object.assign({},o[f],COL[f]||{});});if(o.fav&&!COL.fav)COL.fav=o.fav;if(o.str&&COL.str&&o.str!==COL.str){const a=COL.str,b=o.str,B=Math.max(a.b||0,b.b||0);if((b.d||'')>(a.d||'')||(b.d===a.d&&(b.n||0)>(a.n||0)))COL.str=Object.assign({},b,{b:B});else a.b=B;}if(o.q&&(!COL.q||o.q.d>COL.q.d))COL.q=o.q;else if(o.q&&COL.q&&o.q.d===COL.q.d){const a=COL.q,b=o.q,sum=q=>Object.values(q.p||{}).reduce((x,y)=>x+(+y||0),0)+(q.done?100:0);
+    if((a.l||[]).join()===(b.l||[]).join()){a.p=a.p||{};for(const k in (b.p||{}))a.p[k]=Math.max(a.p[k]||0,b.p[k]||0);a.done=!!(a.done||b.done);}else if(sum(b)>sum(a))COL.q=b;}if(o.chClaim)COL.chClaim=Object.assign(COL.chClaim||{},o.chClaim);if(o.duDone)COL.duDone=Object.assign(COL.duDone||{},o.duDone);if(o.chs){COL.chs=COL.chs||{};for(const d in o.chs){const a=COL.chs[d],b=o.chs[d];if(b&&(!a||(a.k===b.k&&better(b.k,b.v,a.v))))COL.chs[d]=b;}}if(o.auDone)COL.auDone=Object.assign(COL.auDone||{},o.auDone);if(o.auBid){COL.auBid=COL.auBid||{};for(const k in o.auBid){const a=COL.auBid[k],b=o.auBid[k];if(!(COL.auDone||{})[k]&&(!a||(b.at||0)>(a.at||0)))COL.auBid[k]=b;}}
+  if(o.trDone){COL.trDone=Object.assign(COL.trDone||{},o.trDone);}COL.bbt=Math.max(COL.bbt||0,o.bbt||0);COL.bbtm=Math.max(COL.bbtm||0,o.bbtm||0);if(o.bbl){COL.bbl=COL.bbl||{};for(const k in o.bbl)COL.bbl[k]=Math.max(COL.bbl[k]||0,o.bbl[k]||0);}if(o.bbtd&&(!COL.bbtd||o.bbtd>COL.bbtd))COL.bbtd=o.bbtd;if(!Array.isArray(COL.bbd)&&Array.isArray(o.bbd))COL.bbd=o.bbd;if(o.bbj&&(!COL.bbj||o.bbj.d>COL.bbj.d||(o.bbj.d===COL.bbj.d&&(o.bbj.v||0)>(COL.bbj.v||0))))COL.bbj=o.bbj;if(o.bbr&&(!COL.bbr||o.bbr.d>COL.bbr.d))COL.bbr=o.bbr;COL.boosters=Math.max(COL.boosters||0,o.boosters||0);if((!COL.packs||!COL.packs.length)&&o.packs)COL.packs=o.packs;
   if(o.daily&&(!COL.daily||o.daily>COL.daily))COL.daily=o.daily;if(o.got){COL.got=COL.got||{};for(const k in o.got)COL.got[k]=Math.max(COL.got[k]||0,o.got[k]||0);}
   if(o.rew){COL.rew=COL.rew||{mil:{},all:false};Object.assign(COL.rew.mil,o.rew.mil||{});COL.rew.all=COL.rew.all||o.rew.all;}['wins','cards','members','seen'].forEach(f=>{const src=o[f]||{};COL[f]=COL[f]||{};for(const k in src){if(f==='members')COL[f][k]=Math.max(COL[f][k]||0,src[k]||0);else if(!COL[f][k])COL[f][k]=src[k];}});}
 /* la base en ligne refuse les tableaux rangés dans des tableaux (comme les sessions [[début,fin],…]) : on les emballe avant l'envoi */
@@ -6464,7 +6505,7 @@ window.colDec=colDec;
   const snap=await ref.get();if(snap.exists){let h='';try{h=localStorage.getItem('gg-cloud-h')||'';}catch(_){}const L=stab(COL);
     if(h&&h===hsh(L)){cloudS=L;colApply(snap.data());}else mergeCol(colDec(snap.data()));}
   try{const S=window.GG&&GG.season;if(S&&S.n!=null){if(COL.ssn==null)COL.ssn=S.n;else if(COL.ssn<S.n){if(S.mode==='ranks'){COL.best={};COL.wins_n={};}COL.ssn=S.n;saveCol();}}}catch(_){}
-  colRef=ref;cloudOK=true;try{const j=JSON.stringify(COL);if(j!==cloudK){cloudK=j;const S=stab(COL);await ref.set(colEnc(JSON.parse(cloudK)));colSynced(S);}}catch(e){cloudK='';console.warn('sauvegarde en ligne',e);}
+  colRef=ref;cloudOK=true;setTimeout(strTick,1500);try{const j=JSON.stringify(COL);if(j!==cloudK){cloudK=j;const S=stab(COL);await ref.set(colEnc(JSON.parse(cloudK)));colSynced(S);}}catch(e){cloudK='';console.warn('sauvegarde en ligne',e);}
   colListen();
   if($('#select').classList.contains('active'))buildSelect();if($('#collection').classList.contains('active'))buildCol();
 }catch(_){colRef=null;}})();
@@ -6682,7 +6723,8 @@ function recyConfirm(r){const c=RECY_COST[r],use=recyPick(c);if(!use||!recyMissi
 function openCard(el){const m=$('#cmodal'),k=el.dataset.k;
   if(el.dataset.mem&&isBonus(el.dataset.mem)){COL.seen['m_'+el.dataset.mem]=1;saveCol();return bonusOpen(el.dataset.mem);}
   if(el.classList.contains('bonl')){m.innerHTML=`<div class="hint">⚡ Cette carte bonus sort dans les boosters.<br>Ton booster du jour en contient toujours une !</div><button class="btn" id="cmClose">OK</button>`;m.classList.add('show');m.onclick=e=>{if(e.target===m)closeCard();};m.querySelector('#cmClose').onclick=closeCard;return;}
-  if(el.dataset.mem){const id=el.dataset.mem;COL.seen['m_'+id]=1;saveCol();const own=(COL.members[id]||0)>0;m.innerHTML=memberHTML(id,true)+(own?`<button class="btn${bbCanUp(id)?' bbup':''}" id="cmUp">⚔️ Niveau ${bbLvlOf(id)} · ${bbUpCost(id)?(bbCanUp(id)?'⬆️ Améliorer':`⬆️ ${bbDups(id)} / ${bbUpCost(id)} doubles`):'⭐ max'}</button>`:'')+`<button class="btn alt" id="cmClose">Fermer</button>`;tilt(m.querySelector('.tcard.big'));
+  if(el.dataset.mem){const id=el.dataset.mem;COL.seen['m_'+id]=1;saveCol();const own=(COL.members[id]||0)>0;m.innerHTML=memberHTML(id,true)+auCardInfo(id,own)+(own?`<button class="btn${bbCanUp(id)?' bbup':''}" id="cmUp">⚔️ Niveau ${bbLvlOf(id)} · ${bbUpCost(id)?(bbCanUp(id)?'⬆️ Améliorer':`⬆️ ${bbDups(id)} / ${bbUpCost(id)} doubles`):'⭐ max'}</button>`:'')+`<button class="btn alt" id="cmClose">Fermer</button>`;tilt(m.querySelector('.tcard.big'));
+    const ab=m.querySelector('#cmAuc');if(ab)ab.onclick=()=>{closeCard();auSell(id);};
     const u=m.querySelector('#cmUp');if(u)u.onclick=()=>{m.classList.remove('show');bbCardSheet(bbStats(id,bbIsSp(id),null,bbLvlOf(id)),()=>{if($('#collection').classList.contains('active'))buildCol();});};}
   else if(el.dataset.member){m.innerHTML=`<div class="hint">🎁 Cette carte membre s'obtiendra dans un booster.<br>Patience, ils arrivent bientôt !</div><button class="btn" id="cmClose">OK</button>`;}
   else if(el.dataset.locked){const c=CHARS[k];m.innerHTML=`<div class="hint">🔒 ${k==='bonus'?'Fais au moins <b>300 points</b> au':'Gagne'} <b>« ${c.game} »</b>${k==='bonus'?'':' avec '+c.name} pour obtenir cette carte !</div><div class="endbtns"><button class="btn" id="cmPlay">Jouer ▶</button><button class="btn alt" id="cmClose">Fermer</button></div>`;}
@@ -6723,7 +6765,9 @@ function winRewards(k){const out=[];COL.rew=COL.rew||{mil:{},all:false};
 function nextMilestone(){const n=ownedMGsafe(),tot=MG_ORDER.length,m=MILESTONES.find(x=>x>n&&x<tot);return m?{left:m-n,n:5}:(n<tot?{left:tot-n,n:5}:null);}
 const DAILY_N=3;
 function dailyCheck(){const d=new Date(),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(COL.daily===key)return false;COL.daily=key;grantPack(DAILY_N*(PRES()?2:1),'Booster du jour',{bonus:1});saveCol();updBoostBtn();return true;}
-function drawPack(size,o){size=size||PACK_SIZE;o=o||{};if(!o.nop)size+=presExtra(null,size);const out=[],pm=presMiss();
+function drawPack(size,o){const h=hfAt();if(!h)return drawPack0(size,o);const w=RAR_W.L;
+  try{if(h.t==='leg')RAR_W.L=w*2;if(h.t==='plus'&&(size||PACK_SIZE)>=3)size=(size||PACK_SIZE)+1;return drawPack0(size,o);}finally{RAR_W.L=w;}}
+function drawPack0(size,o){size=size||PACK_SIZE;o=o||{};if(!o.nop)size+=presExtra(null,size);const out=[],pm=presMiss();
   if(o.nw){let miss=MEMBERS.filter(m=>!COL.members[m.id]);for(let i=0;i<size&&miss.length;i++){const has=r=>miss.some(m=>m.r===r);let x=Math.random()*100,r='R';
       if(x<RAR_W.L&&has('L'))r='L';else if(x<RAR_W.L+RAR_W.E&&has('E'))r='E';if(!has(r))r=['R','E','L'].find(has);const c=pick(miss.filter(m=>m.r===r));out.push(c.id);miss=miss.filter(m=>m!==c);}}
   else{const pool=r=>MEMBERS.filter(m=>m.r===r);
@@ -6885,7 +6929,7 @@ function survFinish(){const P=PLAYCTX;if(!P||P.t!=='surv'||P.done)return;P.done=
 function survAfter(k,win){const P=PLAYCTX;if(!P||P.t!=='surv'||P.done)return '';if(win)P.s++;else P.l--;if(P.l<=0)survFinish();
   return `<div class="svbox">🌊 <b>Survie</b> · ${P.s} réussi${P.s>1?'s':''} · ${'❤️'.repeat(Math.max(0,P.l))}${'🤍'.repeat(3-Math.max(0,P.l))}${P.done?`<br><b>Fin de la survie !</b> ${P.rec?'🎉 Nouveau record perso !':'Ton record : '+((COL.surv||{}).b||0)}`:''}</div>`;}
 function svCardHTML(){const b=(COL.surv||{}).b||0;return `<button class="svcard" id="svGo"><span class="e">🌊</span><span><b>Gambetta Survie</b><small>Les mini-jeux s'enchaînent au hasard · 3 ❤️${b?' · ton record : '+b:''}</small></span><i>▶</i></button>`;}
-function pushBoard(){if(!boardRef)return;clearTimeout(pushT);pushT=setTimeout(()=>{const GMR=COL.gm&&COL.gm.spr&&COL.gmBak&&!COL.gmBak.none?COL.gmBak:COL.gm;const o={pres:COL.pres||0,gm:GMR&&GMR.v===2?{s:GMR.stars||0,p:GMR.p||0,b:(x=>x<10?x:Math.pow(10,Math.floor(Math.log10(x))))(Math.floor(GMR.lifeAll||0))}:null,best:Object.assign({},COL.best),cards:cardCount(),dups:myDoubles().map(x=>x.id),chs:Object.assign({},COL.chs||{}),pf:pfPublic(),own:MEMBERS.filter(m=>COL.members[m.id]).map(m=>m.id),oc:(()=>{const o={};SPECIALS.concat(MEMBERS,BONUS).forEach(m=>{const n=COL.members[m.id]||0;if(n>0)o[m.id]=n;});return o;})(),omg:MG_ORDER.filter(k=>COL.cards[k]),bbd:(()=>{try{return bbMyDeck();}catch(_){return null;}})(),bbt:COL.bbt||0,ptw:ST('ptWin'),ptp:ST('ptPlay'),goc:(COL.go&&COL.go.n)||0,sv:(COL.surv&&COL.surv.b)||0,rs:(()=>{const R=rushMe();return R.t!=null?{w:R.w,m:R.m,t:R.t}:{w:R.w,m:R.m};})(),rsp:COL.rushP||null,xt:(COL.xtitle&&xmasOn())?1:0,rr:COL.rr||null,gcup:(()=>{const v=gmCupScore(gmWeek());if(!v)return null;const e=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1));return{w:gmWeek(),s:Math.floor(v/e)*e};})(),gcupP:(()=>{const C=COL.gmc,P=COL.gmcP;if(C&&C.cup!==gmWeek()&&C.lifeAll)return{w:C.cup,s:Math.floor(C.lifeAll)};if(P&&P.cup!==gmWeek())return{w:P.cup,s:P.s};return null;})(),ev:(COL.ev||[]).slice(0,6),gom:Math.floor(((COL.go&&COL.go.m)||0)/100)*100,bbj:COL.bbj&&COL.bbj.d===dayKey()?{d:COL.bbj.d,v:COL.bbj.v}:null,cw:(()=>{try{const c=GMR&&GMR.cw;return c&&c.w===gmWeek()?c:null;}catch(_){return null;}})()};
+function pushBoard(){if(!boardRef)return;clearTimeout(pushT);pushT=setTimeout(()=>{const GMR=COL.gm&&COL.gm.spr&&COL.gmBak&&!COL.gmBak.none?COL.gmBak:COL.gm;const o={pres:COL.pres||0,gm:GMR&&GMR.v===2?{s:GMR.stars||0,p:GMR.p||0,b:(x=>x<10?x:Math.pow(10,Math.floor(Math.log10(x))))(Math.floor(GMR.lifeAll||0))}:null,best:Object.assign({},COL.best),cards:cardCount(),dups:myDoubles().map(x=>x.id),chs:Object.assign({},COL.chs||{}),pf:pfPublic(),own:MEMBERS.filter(m=>COL.members[m.id]).map(m=>m.id),oc:(()=>{const o={};SPECIALS.concat(MEMBERS,BONUS).forEach(m=>{const n=COL.members[m.id]||0;if(n>0)o[m.id]=n;});return o;})(),omg:MG_ORDER.filter(k=>COL.cards[k]),bbd:(()=>{try{return bbMyDeck();}catch(_){return null;}})(),bbt:COL.bbt||0,ptw:ST('ptWin'),ptp:ST('ptPlay'),goc:(COL.go&&COL.go.n)||0,sv:(COL.surv&&COL.surv.b)||0,rs:(()=>{const R=rushMe();return R.t!=null?{w:R.w,m:R.m,t:R.t}:{w:R.w,m:R.m};})(),rsp:COL.rushP||null,xt:(COL.xtitle&&xmasOn())?1:0,str:COL.str?{n:COL.str.n||0,d:COL.str.d||'',b:COL.str.b||0,gw:COL.str.gw||''}:null,rr:COL.rr||null,gcup:(()=>{const v=gmCupScore(gmWeek());if(!v)return null;const e=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1));return{w:gmWeek(),s:Math.floor(v/e)*e};})(),gcupP:(()=>{const C=COL.gmc,P=COL.gmcP;if(C&&C.cup!==gmWeek()&&C.lifeAll)return{w:C.cup,s:Math.floor(C.lifeAll)};if(P&&P.cup!==gmWeek())return{w:P.cup,s:P.s};return null;})(),ev:(COL.ev||[]).slice(0,6),gom:Math.floor(((COL.go&&COL.go.m)||0)/100)*100,bbj:COL.bbj&&COL.bbj.d===dayKey()?{d:COL.bbj.d,v:COL.bbj.v}:null,cw:(()=>{try{const c=GMR&&GMR.cw;return c&&c.w===gmWeek()?c:null;}catch(_){return null;}})()};
     /* on n'écrit que si quelque chose a changé (ou au moins une fois par heure, pour « vu récemment ») */
     const k=JSON.stringify(o),now=Date.now();if(k===pushBoard.k&&now-(pushBoard.t||0)<3600e3)return;
     // les simples compteurs (parties jouées, victoires…) ne partent qu'une fois toutes les 10 minutes :
@@ -7014,7 +7058,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=80;
+const APP_V=81;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -7155,7 +7199,7 @@ function trData(){if(window.__TRDEMO&&!TR._d){TR._d=1;Object.assign(TR,window.__
   const L=LIVE||{inc:[],out:[]},by=(a,b)=>(b.at||0)-(a.at||0);
   TR.incoming=L.inc.filter(t=>t.st!=='cancel').sort(by).map(t=>({id:t.id,from:t.fromName||'Joueur',give:t.give,want:t.want,msg:t.msg||'',st:t.st,ago:trAgo(t.at)}));
   TR.outgoing=L.out.filter(t=>t.st!=='cancel').sort(by).map(t=>({id:t.id,to:t.toName||'Joueur',give:t.give,want:t.want,msg:t.msg||'',st:t.st}));}
-function trAvail(id){const pend=TR.outgoing.filter(t=>t.st==='wait'&&t.give===id).length;return (COL.members[id]||0)-1-pend;}
+function trAvail(id){const pend=TR.outgoing.filter(t=>t.st==='wait'&&t.give===id).length;return (COL.members[id]||0)-1-pend-auBlocked(id);}
 function trApplyAccepted(){if(!LIVE)return;COL.trDone=COL.trDone||{};
   LIVE.out.forEach(t=>{if(t.st!=='yes'||COL.trDone[t.id])return;COL.trDone[t.id]=1;
     if(t.give&&(COL.members[t.give]||0)>0){COL.members[t.give]--;if(!COL.members[t.give])delete COL.members[t.give];}
@@ -7166,7 +7210,8 @@ function trApplyAccepted(){if(!LIVE)return;COL.trDone=COL.trDone||{};
       <div class="endbtns" style="margin-top:14px"><button class="btn">Super !</button></div></div>`;
     $('#app').appendChild(a);a.querySelector('.btn').onclick=()=>a.remove();});}
 (async function trInit(){try{if(!window.claude||!window.claude.use)return;await window.claude.use('db');if(!LIVEOK())return;
-  GG.trades.listen((inc,out)=>{LIVE={inc,out};trApplyAccepted();trData();trBadge();if($('#trade').classList.contains('active'))buildTrade();});}catch(_){}})();
+  GG.trades.listen((inc,out)=>{LIVE={inc,out};trApplyAccepted();trData();trBadge();if($('#trade').classList.contains('active'))buildTrade();});
+  if(GG.auc)GG.auc.listen(L=>{AU.list=L;AU.ok=1;auApply();auBadge();if($('#trade').classList.contains('active')&&TR.tab==='auc')buildTrade();});}catch(_){}})();
 function trBadge(){const n=TR.incoming.filter(x=>x.st==='wait').length;TR.nIn=n;cardsBadge();document.querySelectorAll('.ctabs .ctn').forEach(c=>c.innerHTML=n?` <span class="cnt">${n}</span>`:'');
   const c=$('#trInCnt');if(c)c.innerHTML=n?` <span class="cnt">${n}</span>`:'';}
 function mini(id){return memberHTML(id,false).replace(/<span class="newtag">NOUVEAU<\/span>/,'');}
@@ -7174,6 +7219,7 @@ function trCard(id){return id?mini(id):'<div class="trnone"><b>🎁</b>Rien<smal
 function buildTrade(){trData();trBadge();const b=$('#trBody'),d=myDoubles();
   if(!LIVEOK()&&!window.__TRDEMO){$('#trDup').textContent='';b.innerHTML='<div class="trempty">🔄 Les échanges marchent sur le site du jeu, avec ta sauvegarde en ligne.<br>Ouvre le jeu depuis son lien (ou l\'icône sur ton écran d\'accueil) pour échanger avec les autres joueurs !</div>';return;}
   $('#trDup').textContent=`${d.reduce((s,x)=>s+x.n-1,0)} double${d.reduce((s,x)=>s+x.n-1,0)>1?'s':''}`;
+  if(TR.tab==='auc'){auBuild(b);return;}
   if(TR.tab==='market'){
     let L=TR.market;if(TR.filter==='miss')L=L.filter(x=>!COL.members[x.card]);
     b.innerHTML=`<button class="btn" id="trAsk" style="width:100%;margin:2px 0 12px">🙋 Demander une carte à quelqu'un</button><div class="rkhead">Les doubles des autres joueurs<small>Touche une carte pour proposer un échange</small></div>
@@ -7295,7 +7341,7 @@ function hubData(){const d={};
   try{d.qz=QZ.live&&!QZ.code?QZ.live:null;d.qzIn=!!QZ.code;}catch(_){}
   return d;}
 function hubTile(g,e,n,i,c1,c2,dot){return `<button class="htile" data-hg="${g}" style="--c1:${c1};--c2:${c2}">${dot?'<i class="hdot"></i>':''}<span class="he">${e}</span><b>${n}</b><small>${i}</small></button>`;}
-function hubRender(){const b=$('#hubBody');if(!b)return;const d=hubData();let h='';
+function hubRender(){try{strChip();}catch(_){}const b=$('#hubBody');if(!b)return;const d=hubData();let h=hfHubHTML();
   if(d.qz)h+=`<button class="hquiz" data-hg="quiz"><span class="he">🧠</span><div><small>En direct</small><b>Quiz du Club</b></div><em>Rejoindre ›</em></button>`;
   else if(d.qzIn)h+=`<button class="hquiz" data-hg="party"><span class="he">🧠</span><div><small>Tu joues</small><b>Quiz du Club</b></div><em>Reprendre ›</em></button>`;
   try{h+=hubAdvHTML();}catch(_){}
@@ -7345,6 +7391,214 @@ document.querySelectorAll('.ctabs [data-ct]').forEach(x=>x.onclick=()=>{if(x.dat
   document.querySelectorAll('.ctabs [data-ct]').forEach(y=>y.classList.toggle('on',y.dataset.ct===x.dataset.ct));});
 /* pastille de l'onglet Cartes : paquets à ouvrir + propositions d'échange reçues */
 function cardsBadge(){const b=$('#trBadge');if(!b)return;let n=0;try{n=(TR.nIn||0)+(packCount()>0?1:0);}catch(_){}b.hidden=!n;b.textContent=n;}
+
+/* ================= 🔨 ENCHÈRES =================
+   Un joueur met une carte aux enchères (24 h ou 48 h). Les autres proposent autant de cartes qu'ils veulent (une offre chacun, modifiable).
+   Le vendeur voit le détail des offres et accepte celle qu'il veut (jusqu'à 24 h après la fin). Les cartes proposées sont bloquées pendant l'enchère.
+   Chaque joueur applique lui-même sa partie de l'échange (comme les échanges classiques). */
+const AU={list:[],ok:0};
+const AU_GRACE=24*3600e3;
+function auName(id){const m=memObj(id);return m?m.n:'une carte';}
+function auLive(a){return a&&a.st==='open'&&Date.now()<(a.end||0)+AU_GRACE;}
+function auMine(){return AU.list.find(a=>a.from===myId&&auLive(a));}
+function auBlocked(id){let n=0;const B=COL.auBid||{};for(const k in B){const a=AU.list.find(x=>x.id===k);if(a&&!auLive(a))continue;(B[k].cards||[]).forEach(c=>{if(c===id)n++;});}
+  const m=auMine();if(m&&m.card===id)n++;return n;}
+function auAvail(id){const pend=(TR.outgoing||[]).filter(t=>t.st==='wait'&&t.give===id).length;return (COL.members[id]||0)-pend-auBlocked(id);}
+function auLeft(a){const ms=(a.end||0)-Date.now();if(ms<=0)return 'Terminée';const h=Math.floor(ms/3600e3),mn=Math.floor(ms%3600e3/60000);return h?`${h} h ${String(mn).padStart(2,'0')}`:`${mn} min`;}
+function auOwners(){const cnt={};let players=0;Object.entries(BOARD||{}).forEach(([pid,d])=>{if(!d)return;const ids=d.oc?Object.keys(d.oc):(Array.isArray(d.own)?d.own:[]);if(!ids.length)return;players++;ids.forEach(i=>cnt[i]=(cnt[i]||0)+1);});return{cnt,players};}
+function auCardInfo(id,own){if(!LIVEOK())return '';const O=auOwners(),n=O.cnt[id]||0;let h=O.players?`<div class="hint" style="margin:4px 0 0">👥 Possédée par <b>${n}</b> joueur${n>1?'s':''} du club sur ${O.players}</div>`:'';
+  if(own&&auAvail(id)>0&&!auMine())h+=`<button class="btn" id="cmAuc">🔨 Mettre aux enchères</button>`;return h;}
+function auBadge(){const n=AU.list.filter(a=>auLive(a)&&Date.now()<a.end&&a.from!==myId&&!(COL.auSeen||{})[a.id]).length;const c=$('#auCnt');if(c)c.innerHTML=n?` <span class="cnt">${n}</span>`:'';}
+function auPop(emo,title,html){const a=document.createElement('div');a.className='giftpop';a.innerHTML=`<div class="gcard"><div class="emo">${emo}</div><h3>${title}</h3>${html}<div class="endbtns" style="margin-top:14px"><button class="btn">Super !</button></div></div>`;$('#app').appendChild(a);a.querySelector('.btn').onclick=()=>a.remove();}
+/* applique les enchères terminées qui me concernent (une seule fois chacune) */
+function auApply(){if(!myId||window.GG_NOSAVE)return;COL.auDone=COL.auDone||{};COL.auBid=COL.auBid||{};let ch=false;
+  AU.list.forEach(a=>{if(COL.auDone[a.id])return;
+    if(a.st==='sold'&&a.from===myId){COL.auDone[a.id]=1;ch=true;if((COL.members[a.card]||0)>0){COL.members[a.card]--;if(!COL.members[a.card])delete COL.members[a.card];}
+      (a.fin||[]).forEach(c=>{COL.members[c]=(COL.members[c]||0)+1;});try{stat('trades');}catch(_){}GG.auc.set(a.id,{done:true}).catch(()=>{});
+      auPop('🔨','Enchère terminée !',`<p>Tu as vendu <b>${esc(auName(a.card))}</b> à <b>${esc(a.winName||'un joueur')}</b> contre ${(a.fin||[]).length} carte${(a.fin||[]).length>1?'s':''}.</p><div class="pick">${(a.fin||[]).slice(0,12).map(c=>`<div>${mini(c)}</div>`).join('')}</div>`);}
+    else if(a.st==='sold'&&a.win===myId){COL.auDone[a.id]=1;ch=true;delete COL.auBid[a.id];COL.members[a.card]=(COL.members[a.card]||0)+1;
+      (a.fin||[]).forEach(c=>{if((COL.members[c]||0)>0){COL.members[c]--;if(!COL.members[c])delete COL.members[c];}});try{stat('trades');}catch(_){}
+      auPop('🎉','Enchère remportée !',`<p><b>${esc(a.fromName||'Le vendeur')}</b> a accepté ton offre. La carte est à toi :</p><div style="width:150px;margin:8px auto">${mini(a.card)}</div>`);}
+    else if(COL.auBid[a.id]&&(a.st!=='open'||!auLive(a))){COL.auDone[a.id]=1;delete COL.auBid[a.id];ch=true;
+      if(a.st==='sold')toast('🔨','Offre non retenue',`${a.fromName||'Le vendeur'} a choisi une autre offre pour « ${auName(a.card)} »`);}});
+  if(ch){saveCol();if($('#collection').classList.contains('active'))try{buildCol();}catch(_){}}}
+function auBuild(b){if(!AU.ok){b.innerHTML='<div class="trempty">Chargement des enchères…</div>';return;}
+  COL.auSeen=COL.auSeen||{};AU.list.forEach(a=>{if(auLive(a))COL.auSeen[a.id]=1;});saveCol();auBadge();
+  const O=auOwners(),rare=MEMBERS.filter(m=>!m.bonus&&!m.sp&&O.cnt[m.id]).sort((x,y)=>O.cnt[x.id]-O.cnt[y.id]).slice(0,10),never=MEMBERS.filter(m=>!m.bonus&&!m.sp&&!O.cnt[m.id]).length;
+  const live=AU.list.filter(auLive).sort((x,y)=>(x.end||0)-(y.end||0)),mine=auMine();
+  const past=AU.list.filter(a=>!auLive(a)&&(a.from===myId||a.win===myId||(a.nb&&a.nb[myId]))&&Date.now()-(a.end||0)<3*864e5).sort((x,y)=>(y.end||0)-(x.end||0));
+  const row=a=>{const nb=Object.keys(a.nb||{}).length,me=a.from===myId,my=(COL.auBid||{})[a.id],over=Date.now()>=a.end;
+    return `<div class="trow aurow"><div class="aucard">${mini(a.card)}</div><div class="auinfo"><b>${esc(auName(a.card))}</b><small>${me?'Ta carte':'par '+esc(a.fromName||'Joueur')} · 👥 ${O.cnt[a.card]||0} joueur${(O.cnt[a.card]||0)>1?'s':''} l'ont</small>
+      <div class="aumeta"><span>⏳ ${over?'Terminée — en attente du choix':auLeft(a)}</span><span>💰 ${nb} offre${nb>1?'s':''}</span></div>
+      ${my?`<div class="aumy">Ton offre : <b>${my.cards.length} carte${my.cards.length>1?'s':''}</b></div>`:''}
+      <div class="trbtns">${me?`<button class="btn" data-aus="${a.id}">Voir les offres</button><button class="btn alt" data-aux="${a.id}">Annuler</button>`
+        :over?'':`<button class="btn" data-aub="${a.id}">${my?'Modifier mon offre':'💰 Faire une offre'}</button>${my?`<button class="btn alt" data-auw="${a.id}">Retirer</button>`:''}`}</div></div></div>`;};
+  const prow=a=>{const t=a.from===myId?(a.st==='sold'?`✅ Vendue à ${esc(a.winName||'un joueur')}`:a.st==='cancel'?'Annulée':'Terminée sans vente'):a.win===myId?'🎉 Tu l\'as remportée':a.st==='cancel'?'Annulée par le vendeur':'Offre non retenue';
+    return `<div class="prow"><span class="who">${esc(auName(a.card))}<small>${t}</small></span></div>`;};
+  b.innerHTML=`${mine?'':`<button class="btn" id="auNew" style="width:100%;margin:2px 0 12px">🔨 Mettre une carte aux enchères</button>`}
+    <div class="rkhead">🔨 Enchères en cours<small>Propose autant de cartes que tu veux, le vendeur choisit</small></div>
+    ${live.length?live.map(row).join(''):'<div class="trempty">Aucune enchère en cours.<br>Mets une de tes cartes rares aux enchères pour voir ce que le club te propose !</div>'}
+    ${past.length?`<div class="rkhead" style="margin-top:14px">📜 Tes dernières enchères</div>${past.map(prow).join('')}`:''}
+    <div class="rkhead" style="margin-top:14px">💎 Les cartes les plus rares du club<small>Le nombre de joueurs qui ont chaque carte, sur ${O.players}</small></div>
+    ${rare.map((m,i)=>`<div class="rkrow"><span class="pos">${i+1}</span><span class="who">${esc(m.n)}</span><span class="v">👥 ${O.cnt[m.id]}</span></div>`).join('')||'<div class="rkempty">Pas encore de données.</div>'}
+    ${never?`<div class="rkempty" style="margin-top:6px">🔒 <b>${never}</b> carte${never>1?'s':''} que personne n'a encore trouvée${never>1?'s':''} !</div>`:''}`;
+  const q=(s,f)=>b.querySelectorAll(s).forEach(x=>x.onclick=()=>f(AU.list.find(a=>a.id===Object.values(x.dataset)[0]),x));
+  const nw=b.querySelector('#auNew');if(nw)nw.onclick=()=>auPickSell();
+  q('[data-aub]',a=>a&&auBid(a));q('[data-aus]',a=>a&&auOffers(a));
+  q('[data-auw]',async(a,x)=>{if(!a)return;x.disabled=true;try{await GG.auc.unbid(a.id);delete COL.auBid[a.id];saveCol();buildTrade();}catch(_){x.disabled=false;toast('⚠️','Impossible pour l\'instant','Réessaie dans un moment');}});
+  q('[data-aux]',async(a,x)=>{if(!a)return;if(!confirmSheet)return;confirmSheet('Annuler l\'enchère ?','Les offres reçues seront rendues aux joueurs.',async()=>{try{await GG.auc.set(a.id,{st:'cancel'});}catch(_){toast('⚠️','Impossible pour l\'instant','Réessaie dans un moment');}});});}
+function confirmSheet(t,txt,ok){const sh=sheet(`<h3>${t}</h3><div class="sec">${txt}</div><div class="trbtns"><button class="btn" id="cfY">Oui</button><button class="btn alt" id="cfN">Non</button></div>`);
+  sh.querySelector('#cfN').onclick=()=>sh.remove();sh.querySelector('#cfY').onclick=()=>{sh.remove();ok();};}
+function auPickSell(){const L=SPECIALS.concat(MEMBERS).filter(m=>!m.bonus&&auAvail(m.id)>0);
+  if(!L.length)return toast('🔨','Aucune carte disponible','Toutes tes cartes sont déjà en échange ou en enchère');
+  const O=auOwners();L.sort((x,y)=>(O.cnt[x.id]||0)-(O.cnt[y.id]||0));
+  const sh=sheet(`<h3>🔨 Quelle carte vendre ?</h3><div class="sec">Les plus rares du club en premier.</div><div class="pick">${L.map(m=>`<div data-as="${m.id}">${mini(m.id)}<b class="x2">👥 ${O.cnt[m.id]||0}</b></div>`).join('')}</div><div class="trbtns"><button class="btn alt" id="asX">Annuler</button></div>`);
+  sh.querySelector('#asX').onclick=()=>sh.remove();sh.querySelectorAll('[data-as]').forEach(x=>x.onclick=()=>{sh.remove();auSell(x.dataset.as);});}
+function auSell(id){if(!LIVEOK()||!GG.auc)return toast('🔨','Enchères indisponibles','Ouvre le jeu depuis son lien pour les utiliser');
+  if(auMine())return toast('🔨','Tu as déjà une enchère en cours','Une seule enchère à la fois');
+  if(auAvail(id)<1)return toast('🔨','Carte déjà bloquée','Elle est dans un échange ou une autre enchère');
+  const n=COL.members[id]||0;
+  const sh=sheet(`<h3>🔨 Mettre aux enchères</h3><div style="width:150px;margin:6px auto">${mini(id)}</div>
+    <div class="sec" style="text-align:center">${n>1?`Tu l'as en ${n} exemplaires : tu en vends 1.`:'⚠️ C\'est ton seul exemplaire : si tu acceptes une offre, tu ne l\'auras plus.'}</div>
+    <div class="sec">Pendant combien de temps ?</div><div class="trbtns"><button class="btn" data-h="24">24 heures</button><button class="btn" data-h="48">48 heures</button></div>
+    <div class="trbtns"><button class="btn alt" id="auX">Annuler</button></div>`);
+  sh.querySelector('#auX').onclick=()=>sh.remove();
+  sh.querySelectorAll('[data-h]').forEach(x=>x.onclick=async()=>{sh.querySelectorAll('button').forEach(y=>y.disabled=true);x.textContent='Envoi…';
+    try{await GG.auc.create({card:id,end:Date.now()+(+x.dataset.h)*3600e3});try{ggPost({kind:'auc',to:'club',name:(GG&&GG.name)||'',game:auName(id)}).catch(()=>{});}catch(_){}
+      sh.remove();toast('🔨','Enchère lancée !','Tout le club peut maintenant te faire des offres');TR.tab='auc';setTrTab();show('trade');buildTrade();}
+    catch(e){sh.remove();toast('⚠️','Impossible de lancer l\'enchère','Réessaie dans un moment');}});}
+function auBid(a){if(Date.now()>=a.end)return;const prev=((COL.auBid||{})[a.id]||{}).cards||[];const sel={};prev.forEach(c=>sel[c]=(sel[c]||0)+1);
+  const avail=id=>auAvail(id)+(sel0[id]||0);const sel0=Object.assign({},sel);
+  const L=SPECIALS.concat(MEMBERS,BONUS).filter(m=>avail(m.id)>0);
+  const sh=sheet(`<h3>💰 Ton offre</h3><div class="aubid"><div style="width:90px">${mini(a.card)}</div><div class="sec">pour <b>${esc(auName(a.card))}</b> de ${esc(a.fromName||'Joueur')}.<br>Touche les cartes que tu proposes (plusieurs fois pour en mettre plusieurs exemplaires).</div></div>
+    <div class="pick" id="abL"></div><div class="trbtns"><button class="btn" id="abGo"></button><button class="btn alt" id="abX">Annuler</button></div>`);
+  const draw=()=>{const tot=Object.values(sel).reduce((x,y)=>x+y,0);
+    sh.querySelector('#abL').innerHTML=L.length?L.map(m=>`<div data-ab="${m.id}" class="${sel[m.id]?'absel':''}">${mini(m.id)}<b class="x2">${sel[m.id]?'✅ '+sel[m.id]+' / ':''}${avail(m.id)} dispo</b></div>`).join(''):'<div class="trempty">Tu n\'as aucune carte disponible à proposer.</div>';
+    const g=sh.querySelector('#abGo');g.disabled=!tot;g.textContent=tot?`Proposer ${tot} carte${tot>1?'s':''}`:'Choisis des cartes';
+    sh.querySelectorAll('[data-ab]').forEach(x=>x.onclick=()=>{const id=x.dataset.ab;sel[id]=(sel[id]||0)+1;if(sel[id]>avail(id))delete sel[id];const IN=sh.querySelector('.in'),t=IN.scrollTop;draw();IN.scrollTop=t;});};
+  draw();sh.querySelector('#abX').onclick=()=>sh.remove();
+  sh.querySelector('#abGo').onclick=async e=>{const cards=[];Object.entries(sel).forEach(([id,n])=>{for(let i=0;i<n;i++)cards.push(id);});if(!cards.length)return;
+    const bt=e.target;bt.disabled=true;bt.textContent='Envoi…';
+    try{await GG.auc.bid(a.id,cards);COL.auBid=COL.auBid||{};COL.auBid[a.id]={cards,at:Date.now()};saveCol();if(!prev.length)ggNotify('bid',a.from,{game:auName(a.card)});
+      sh.remove();toast('💰','Offre envoyée !',`${a.fromName||'Le vendeur'} va pouvoir la voir`);buildTrade();}
+    catch(_){bt.disabled=false;bt.textContent='Échec, réessaie';}};}
+async function auOffers(a){const sh=sheet(`<h3>💰 Offres pour ${esc(auName(a.card))}</h3><div id="aoL"><div class="trempty">Chargement…</div></div><div class="trbtns"><button class="btn alt" id="aoX">Fermer</button></div>`);
+  sh.querySelector('#aoX').onclick=()=>sh.remove();let B=[];try{B=await GG.auc.bids(a.id);}catch(_){sh.querySelector('#aoL').innerHTML='<div class="trempty">Impossible de charger les offres, réessaie.</div>';return;}
+  B=B.filter(x=>x&&x.cards&&x.cards.length).sort((x,y)=>y.cards.length-x.cards.length);
+  const can=auLive(a)&&a.st==='open';
+  sh.querySelector('#aoL').innerHTML=B.length?B.map((x,i)=>{const g={};x.cards.forEach(c=>g[c]=(g[c]||0)+1);
+    return `<div class="trow"><div class="top"><span><b>${esc(x.name||'Joueur')}</b> propose ${x.cards.length} carte${x.cards.length>1?'s':''}</span></div>
+      <div class="pick">${Object.entries(g).map(([c,n])=>`<div>${mini(c)}${n>1?`<b class="x2">×${n}</b>`:''}${COL.members[c]?'':'<b class="x2" style="color:#1f9d55">✨ nouvelle</b>'}</div>`).join('')}</div>
+      ${can?`<div class="trbtns"><button class="btn" data-ok="${i}">✅ Accepter cette offre</button></div>`:''}</div>`;}).join(''):'<div class="trempty">Pas encore d\'offre. Patience !</div>';
+  sh.querySelectorAll('[data-ok]').forEach(x=>x.onclick=()=>{const o=B[+x.dataset.ok];confirmSheet('Accepter l\'offre de '+esc(o.name||'Joueur')+' ?',`Tu donnes <b>${esc(auName(a.card))}</b> et tu reçois ${o.cards.length} carte${o.cards.length>1?'s':''}. Les autres offres seront rendues.`,async()=>{
+    try{await GG.auc.set(a.id,{st:'sold',win:o.pid,winName:o.name||'Joueur',fin:o.cards});sh.remove();ggNotify('auok',o.pid,{game:auName(a.card)});
+      Object.keys(a.nb||{}).forEach(pid=>{if(pid!==o.pid)ggNotify('auno',pid,{game:auName(a.card)});});}
+    catch(_){toast('⚠️','Impossible d\'accepter pour l\'instant','Réessaie dans un moment');}});});}
+
+/* ================= ⏰ L'HEURE DU CLUB (heure de Paris, la même pour tout le monde) ================= */
+const PFMT=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'short',hourCycle:'h23'});
+function paris(t){const p={};PFMT.formatToParts(new Date(t||Date.now())).forEach(x=>p[x.type]=x.value);return{y:+p.year,mo:+p.month,d:+p.day,h:(+p.hour)%24,mi:+p.minute,dow:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday)};}
+function clubWeek(P){P=P||paris();const mon=Date.UTC(P.y,P.mo-1,P.d)-P.dow*864e5;return Math.round((mon-Date.UTC(2026,10,30))/(7*864e5));}
+const JOURS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+
+/* ---------- 🌙 ambiance : nuit de 20 h à 7 h, week-end le samedi et le dimanche ---------- */
+function ambMode(){let f='';try{if(!window.GG||!GG.pid||GG.admin)f=localStorage.getItem('gg-amb')||'';}catch(_){}if(window.GG_AMB)f=window.GG_AMB;
+  if(f)return f==='day'?'':f;const P=paris();if(P.h>=20||P.h<7)return 'night';if(P.dow>=5)return 'we';return '';}
+function ambApply(){const m=ambMode(),H=document.documentElement;if(H.dataset.amb===m)return;H.dataset.amb=m;H.classList.toggle('night',m==='night');H.classList.toggle('wkend',m==='we');
+  let st=document.getElementById('nstars');if(m==='night'&&!st){st=document.createElement('div');st.id='nstars';let h='<b class="moon">🌙</b>';for(let i=0;i<38;i++)h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*70).toFixed(1)}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`;st.innerHTML=h;document.body.insertBefore(st,document.body.firstChild);}
+  if(m!=='night'&&st)st.remove();}
+setInterval(()=>{try{ambApply();}catch(_){}},60000);try{ambApply();}catch(_){}
+
+/* ---------- ⚡ heures folles : 3 par semaine, à une heure surprise (le soir en semaine, la journée le week-end), 30 minutes ---------- */
+const HF_T={leg:{e:'✨',n:'Pluie de légendaires',d:'Les légendaires sortent 2× plus souvent dans les boosters'},plus:{e:'🃏',n:'Boosters généreux',d:'+1 carte dans chaque booster'},
+  gm3:{e:'🏊',n:'Manager ×3',d:'Ta piscine rapporte 3× plus pendant que le jeu est ouvert'},gift:{e:'🎁',n:'Booster offert',d:'Un booster gratuit pour tous ceux qui sont là'}};
+const HF_K=['leg','plus','gm3','gift'];
+function hfSeed(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)||1;}
+function hfSlots(wk){let x=hfSeed('hf'+wk);const r=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};const D=[0,1,2,3,4,5,6],out=[];
+  while(out.length<3)out.push(D.splice(Math.floor(r()*D.length),1)[0]);
+  return out.sort((a,b)=>a-b).map(d=>{const lo=d>=5?600:1080,hi=1260;return{d,m:lo+15*Math.floor(r()*((hi-lo)/15+1)),t:HF_K[Math.floor(r()*HF_K.length)]};});}
+let HF_ADM=null,hfC={k:-1,v:null},hfW=null;
+function hfAt(t){t=t||Date.now();const k=Math.floor(t/60000);if(hfC.k===k)return hfC.v;let v=null;
+  if(HF_ADM&&HF_ADM.end>t&&(HF_ADM.st||0)<=t&&HF_T[HF_ADM.t])v={id:'adm'+HF_ADM.st,t:HF_ADM.t,end:HF_ADM.end};
+  else{const P=paris(t),wk=clubWeek(P),mn=P.h*60+P.mi,sl=hfSlots(wk).find(z=>z.d===P.dow&&mn>=z.m&&mn<z.m+30);if(sl)v={id:'w'+wk+'d'+sl.d,t:sl.t,end:t-(t%60000)+(sl.m+30-mn)*60000};}
+  hfC={k,v};return v;}
+function hfOn(type){const h=hfAt();return !!h&&h.t===type;}
+function hfHubHTML(){const h=hfAt();if(!h)return '';const T=HF_T[h.t],left=Math.max(1,Math.ceil((h.end-Date.now())/60000)),got=(COL.hfGot||{})[h.id];
+  return `<div class="hfban"><div class="hfe">⚡</div><div class="hft"><small>Heure folle · encore ${left} min</small><b>${T.e} ${T.n}</b><span>${T.d}</span></div>${h.t==='gift'?(got?'<em>✅ Récupéré</em>':'<button class="btn" id="hfGet">🎁 Prendre</button>'):''}</div>`;}
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#hfGet'))return;const h=hfAt();if(!h||h.t!=='gift')return;COL.hfGot=COL.hfGot||{};if(COL.hfGot[h.id])return;
+  COL.hfGot[h.id]=1;COL.boosters=(COL.boosters||0)+1;saveCol();try{updBoostBtn();}catch(_){}toast('🎁','Booster récupéré !','Ouvre-le dans tes cartes');try{hubRender();}catch(_){}});
+let hfLast=null;
+setInterval(()=>{try{if(!hfW&&window.GG&&GG.hf&&GG.pid)hfW=GG.hf.watch(d=>{HF_ADM=d;hfC.k=-1;});const h=hfAt(),id=h?h.id:null;
+  if($('#hub')&&$('#hub').classList.contains('active')&&(id||hfLast))hubRender();hfLast=id;
+  if(h&&!(COL.hfSeen||{})[h.id]&&!progBlocked()&&!document.querySelector('.giftpop')){COL.hfSeen=COL.hfSeen||{};COL.hfSeen[h.id]=1;
+    const k=Object.keys(COL.hfSeen);if(k.length>20)k.slice(0,k.length-20).forEach(x=>delete COL.hfSeen[x]);saveCol();const T=HF_T[h.t];
+    const a=document.createElement('div');a.className='giftpop';a.innerHTML=`<div class="gcard"><div class="emo">⚡</div><h3>Heure folle !</h3><p><b>${T.e} ${T.n}</b><br>${T.d}.</p><p style="font-size:14px;opacity:.85">Encore ${Math.max(1,Math.ceil((h.end-Date.now())/60000))} minutes, profites-en !</p><div class="endbtns"><button class="btn">${h.t==='gift'?'🎁 Prendre mon booster':'C\'est parti !'}</button></div></div>`;
+    $('#app').appendChild(a);try{sfx('win');}catch(_){}a.querySelector('.btn').onclick=()=>{a.remove();if(h.t==='gift'){const g=document.createElement('button');g.id='hfGet';document.body.appendChild(g);g.click();g.remove();}};}}catch(_){}},15000);
+function hfAdmin(b){const wk=clubWeek(),L=hfSlots(wk),P=paris(),now=P.dow*1440+P.h*60+P.mi,cur=hfAt();
+  const box=document.createElement('div');box.className='abox';
+  box.innerHTML=`<h4>⚡ Heures folles</h4><p class="asum">3 par semaine, toutes seules, à une heure surprise (30 min). Le club reçoit une notification au début.</p>
+    ${cur?`<div class="hint">En ce moment : <b>${HF_T[cur.t].e} ${HF_T[cur.t].n}</b> (encore ${Math.ceil((cur.end-Date.now())/60000)} min)</div>`:''}
+    <div class="asum"><b>Cette semaine :</b><br>${L.map(z=>`${z.d*1440+z.m+30<now?'✔️':'⏳'} ${JOURS[z.d]} à ${Math.floor(z.m/60)} h ${String(z.m%60).padStart(2,'0')} · ${HF_T[z.t].e} ${HF_T[z.t].n}`).join('<br>')}</div>
+    <p class="asum"><b>En lancer une maintenant</b> (30 min) :</p><div class="asel">${HF_K.map(k=>`<button class="apill" data-hfl="${k}">${HF_T[k].e} ${HF_T[k].n}</button>`).join('')}</div>`;
+  b.appendChild(box);
+  box.querySelectorAll('[data-hfl]').forEach(x=>x.onclick=async()=>{const k=x.dataset.hfl,T=HF_T[k];if(!window.GG||!GG.hf)return toast('⚡','Indisponible','Ouvre le jeu en ligne');x.disabled=true;
+    try{const st=Date.now();await GG.hf.set({t:k,st,end:st+30*60000});HF_ADM={t:k,st,end:st+30*60000};hfC.k=-1;
+      try{await ggPost({kind:'club',title:'⚡ Heure folle !',text:`${T.e} ${T.n} pendant 30 minutes : ${T.d.toLowerCase()} !`,go:'hub'});}catch(_){}
+      toast('⚡','Heure folle lancée !','Le club est prévenu');adminPush(b.firstChild?b:b);}catch(_){x.disabled=false;toast('⚠️','Impossible pour l\'instant','Réessaie');}});}
+
+/* ---------- 💡 Boîte à idées, chaque semaine : lundi → mercredi propositions (3 idées max), jeudi → vendredi votes (3 votes), le week-end Mathéo met en ligne les 3 gagnantes ---------- */
+const ID={list:[],ok:0,un:null,c:-9};
+const ID_CAT={card:'🃏 Carte',mg:'🎮 Mini-jeu',other:'💡 Autre'};
+function idPhase(){const P=paris(),wk=clubWeek(P);return{c:wk,ph:P.dow<=2?'prop':P.dow<=4?'vote':'res',wk};}
+function idListen(){try{if(!window.GG||!GG.ideas||!GG.pid)return;const c=idPhase().c;if(ID.un&&ID.c===c)return;if(ID.un)ID.un();ID.c=c;
+  ID.un=GG.ideas.listen(c,L=>{ID.list=L;ID.ok=1;idWinApply();idBadge();if(document.querySelector('.trsheet.idsheet'))idDraw();});}catch(_){}}
+setInterval(idListen,5000);
+function idVotes(x){return Object.keys(x.v||{}).length;}
+function idWinners(c){return ID.list.filter(x=>x.cyc===c&&!x.hid&&idVotes(x)>0).sort((a,b)=>(idVotes(b)-idVotes(a))||((a.at||0)-(b.at||0))).slice(0,3);}
+function idWinApply(){const P=idPhase();const W=idWinners(P.ph==='res'?P.c:P.c-1);COL.idWin=COL.idWin||{};let ch=false;
+  W.forEach(x=>{if(x.pid===myId&&!COL.idWin[x.id]){COL.idWin[x.id]=1;ch=true;grantPack(5,'Ton idée a gagné le vote du club 💡');
+    const a=document.createElement('div');a.className='giftpop';a.innerHTML=`<div class="gcard"><div class="emo">🏆</div><h3>Ton idée a gagné !</h3><p>« ${esc(x.txt)} » fait partie des 3 idées préférées du club.<br>Mathéo va la préparer !</p><p><b>🎁 Un booster de 5 cartes pour toi</b></p><div class="endbtns"><button class="btn">Super !</button></div></div>`;
+    $('#app').appendChild(a);a.querySelector('.btn').onclick=()=>a.remove();}});if(ch){saveCol();try{updBoostBtn();}catch(_){}}}
+function idBadge(){const r=$('#moiIdeaN');if(!r)return;const P=idPhase();let n=0;
+  if(ID.ok){const mineV=ID.list.filter(x=>x.cyc===P.c&&x.v&&x.v[myId]).length,mine=ID.list.filter(x=>x.cyc===P.c&&x.pid===myId).length;
+    if(P.ph==='vote'&&mineV<3&&ID.list.some(x=>x.cyc===P.c&&!x.hid&&x.pid!==myId))n=3-mineV;else if(P.ph==='prop'&&!mine&&!(COL.idSeen===P.wk))n=1;
+    if(window.GG&&GG.admin)n+=ID.list.filter(x=>x.cyc===P.c&&!x.hid&&!(COL.idAdm||{})[x.id]).length;}
+  r.innerHTML=n?` <span class="cnt">${n}</span>`:'';}
+let idCat='card';
+function openIdeas(){idListen();document.querySelectorAll('.trsheet.idsheet').forEach(x=>x.remove());const sh=sheet('<div id="idB"><div class="trempty">Chargement…</div></div>');sh.classList.add('idsheet');
+  const P=idPhase();if(P.ph==='prop'){COL.idSeen=P.wk;saveCol();}idDraw();idBadge();}
+function idDraw(){const sh=document.querySelector('.trsheet.idsheet');if(!sh)return;const B=sh.querySelector('#idB'),IN=sh.querySelector('.in'),top=IN?IN.scrollTop:0;const P=idPhase(),adm=!!(window.GG&&GG.admin);
+  if(!ID.ok&&!(window.GG&&GG.ideas)){B.innerHTML='<h3>💡 Boîte à idées</h3><div class="trempty">La boîte à idées marche sur le site du jeu, avec ta sauvegarde en ligne.</div><div class="trbtns"><button class="btn alt" id="idX">Fermer</button></div>';B.querySelector('#idX').onclick=()=>sh.remove();return;}
+  const cur=ID.list.filter(x=>x.cyc===P.c),mine=cur.filter(x=>x.pid===myId),W=idWinners(P.ph==='res'?P.c:P.c-1),myV=cur.filter(x=>x.v&&x.v[myId]).length;
+  const end=P.ph==='prop'?'mercredi soir':'vendredi soir';
+  let h=`<h3>💡 Boîte à idées</h3><div class="idsteps"><div class="${P.ph==='prop'?'on':''}"><b>1</b>Lun → mer<br>Propositions</div><div class="${P.ph==='vote'?'on':''}"><b>2</b>Jeu → ven<br>Votes</div><div class="${P.ph==='res'?'on':''}"><b>3</b>Week-end<br>Mise en ligne</div></div>`;
+  if(P.ph==='prop'){
+    h+=`<div class="sec">📝 Jusqu'à ${end}, chacun propose jusqu'à <b>3 idées</b>. Jeudi et vendredi, tout le club vote, et le week-end les 3 idées préférées sont mises en ligne.</div>`;
+    if(mine.length<3)h+=`<div class="idform"><div class="asel">${Object.entries(ID_CAT).map(([k,t])=>`<button class="apill${idCat===k?' on':''}" data-idc="${k}">${t}</button>`).join('')}</div>
+      <textarea id="idTxt" maxlength="140" rows="3" placeholder="${idCat==='card'?'Ex : une carte « Le sifflet de Roland »':idCat==='mg'?'Ex : un mini-jeu où il faut rattraper les frites à la buvette':'Ex : un tournoi de Qui est-ce ? le vendredi soir'}"></textarea>
+      <div class="trbtns"><button class="btn" id="idSend">Envoyer mon idée (${mine.length+1}/3)</button></div></div>`;
+    else h+='<div class="trempty">✅ Tu as proposé tes 3 idées. Rendez-vous la semaine prochaine pour voter !</div>';
+    if(mine.length)h+=`<div class="pfsec">Tes idées</div>${mine.map(x=>`<div class="idrow"><span class="idc">${ID_CAT[x.cat]||'💡'}</span><span class="idt">${esc(x.txt)}</span><button class="mini-b" data-idd="${x.id}">🗑️</button></div>`).join('')}`;
+    h+=`<div class="sec" style="opacity:.8">💬 ${cur.filter(x=>!x.hid).length} idée${cur.filter(x=>!x.hid).length>1?'s':''} proposée${cur.filter(x=>!x.hid).length>1?'s':''} par le club pour l'instant.</div>`;}
+  else if(P.ph==='res'){h+=`<div class="sec">🛠️ Les votes sont terminés ! Ce week-end, Mathéo prépare les 3 idées gagnantes. La boîte rouvre <b>lundi</b> pour de nouvelles idées.</div>`;if(!W.length)h+='<div class="trempty">Pas d\'idée gagnante cette semaine.</div>';}
+  else{const L=cur.filter(x=>!x.hid).sort((a,b)=>hfSeed(myId+a.id)-hfSeed(myId+b.id));
+    h+=`<div class="sec">🗳️ C'est le moment de voter (jusqu'à ${end}). Tu as <b>3 votes</b> : touche ❤️ sur tes idées préférées. Les votes restent secrets jusqu'aux résultats.</div>
+      <div class="idleft">Il te reste <b>${3-myV}</b> vote${3-myV>1?'s':''}</div>
+      ${L.length?L.map(x=>{const me=x.pid===myId,on=!!(x.v&&x.v[myId]);return `<div class="idrow${on?' von':''}"><span class="idc">${ID_CAT[x.cat]||'💡'}</span><span class="idt">${esc(x.txt)}${me?'<small>Ton idée</small>':''}${adm?`<small>par ${esc(x.name||'?')} · ${idVotes(x)} vote${idVotes(x)>1?'s':''}</small>`:''}</span>${me?'':`<button class="mini-b idv" data-idv="${x.id}" ${!on&&myV>=3?'disabled':''}>${on?'❤️':'🤍'}</button>`}</div>`;}).join(''):'<div class="trempty">Aucune idée n\'a été proposée cette fois-ci.</div>'}`;}
+  if(W.length)h+=`<div class="pfsec">🏆 ${P.ph==='res'?'Les 3 idées gagnantes':'Les gagnantes de la semaine dernière'}</div>${W.map((x,i)=>`<div class="idrow win"><span class="idc">${['🥇','🥈','🥉'][i]}</span><span class="idt">${esc(x.txt)}<small>${ID_CAT[x.cat]||''} · idée de ${esc(x.name||'?')} · ${idVotes(x)} vote${idVotes(x)>1?'s':''} · ${x.done?'✅ En ligne !':'🛠️ En préparation'}</small></span>${adm&&!x.done?`<button class="mini-b" data-idok="${x.id}">✅</button>`:''}</div>`).join('')}`;
+  if(adm){const A=cur.filter(x=>P.ph==='prop');if(A.length){h+=`<div class="pfsec">🛡️ Admin : toutes les idées de la semaine</div>${A.map(x=>`<div class="idrow${x.hid?' hid':''}"><span class="idc">${ID_CAT[x.cat]||'💡'}</span><span class="idt">${esc(x.txt)}<small>par ${esc(x.name||'?')}${x.hid?' · masquée':''}</small></span><button class="mini-b" data-idh="${x.id}">${x.hid?'👁️':'🙈'}</button></div>`).join('')}`;
+    COL.idAdm=COL.idAdm||{};A.forEach(x=>COL.idAdm[x.id]=1);saveCol();}}
+  h+='<div class="trbtns"><button class="btn alt" id="idX">Fermer</button></div>';
+  B.innerHTML=h;if(IN)IN.scrollTop=top;
+  B.querySelector('#idX').onclick=()=>sh.remove();
+  B.querySelectorAll('[data-idc]').forEach(x=>x.onclick=()=>{const t=(B.querySelector('#idTxt')||{}).value||'';idCat=x.dataset.idc;idDraw();const ta=sh.querySelector('#idTxt');if(ta)ta.value=t;});
+  const sd=B.querySelector('#idSend');if(sd)sd.onclick=async()=>{const t=(B.querySelector('#idTxt').value||'').replace(/\s+/g,' ').trim().slice(0,140);if(t.length<4)return toast('💡','Écris ton idée','Quelques mots suffisent');
+    sd.disabled=true;sd.textContent='Envoi…';try{await GG.ideas.add({cyc:P.c,cat:idCat,txt:t});toast('💡','Idée envoyée !','Le club votera jeudi et vendredi');}catch(_){sd.disabled=false;sd.textContent='Échec, réessaie';}};
+  B.querySelectorAll('[data-idd]').forEach(x=>x.onclick=()=>confirmSheet('Supprimer cette idée ?','',async()=>{try{await GG.ideas.del(x.dataset.idd);}catch(_){toast('⚠️','Impossible pour l\'instant','Réessaie');}}));
+  B.querySelectorAll('[data-idv]').forEach(x=>x.onclick=async()=>{const it=ID.list.find(z=>z.id===x.dataset.idv);if(!it)return;const on=!(it.v&&it.v[myId]);if(on&&myV>=3)return;x.disabled=true;
+    try{await GG.ideas.vote(it.id,on);}catch(_){x.disabled=false;toast('⚠️','Vote impossible pour l\'instant','Réessaie');}});
+  B.querySelectorAll('[data-idh]').forEach(x=>x.onclick=async()=>{const it=ID.list.find(z=>z.id===x.dataset.idh);if(it)try{await GG.ideas.set(it.id,{hid:!it.hid});}catch(_){}});
+  B.querySelectorAll('[data-idok]').forEach(x=>x.onclick=async()=>{try{await GG.ideas.set(x.dataset.idok,{done:true});}catch(_){}});}
 /* ================= ÉCRAN MOI ================= */
 function openMoi(){buildMoi();show('moi');const sc=$('#moiBody');if(sc)sc.scrollTop=0;}
 function buildMoi(){const b=$('#moiBody');if(!b)return;const name=(window.GG&&GG.name)||'Toi';let pf={st:{},b:[]};try{pf=pfPublic();}catch(_){}
@@ -7353,7 +7607,7 @@ function buildMoi(){const b=$('#moiBody');if(!b)return;const name=(window.GG&&GG
   const row=(id,e,t1,t2)=>`<button class="moirow" id="${id}"><span class="e">${e}</span><span class="t"><b>${t1}</b><small>${t2}</small></span><span class="go">›</span></button>`;
   b.innerHTML=`<div class="moihead${COL.xprof?' xprof':''}">${favHTML(COL.fav)}<div><h3>${esc(name)}${PRES()?`<span class="prestar">⭐${PRES()>1?PRES():""}</span>`:""}</h3><small>${PRES()?"Légende du bassin · Prestige "+PRES():"Membre du Club Gambetta"}</small></div></div>
     <div class="moistats"><div><b>${cardCount()}</b><span>cartes</span></div><div><b>${nb}</b><span>badges</span></div><div><b>${tier.e} ${t}</b><span>trophées</span></div><div><b>${st.won||0}</b><span>victoires</span></div></div>
-    <div class="moilist">${row('moiChat','💬','Messages<span id="moiChatN"></span>','Écris aux autres joueurs, propose un échange ou un duel')}${row('moiProf','📊','Mon profil','Statistiques, badges et carte préférée')}
+    <div class="moilist">${row('moiChat','💬','Messages<span id="moiChatN"></span>','Écris aux autres joueurs, propose un échange ou un duel')}${row('moiIdea','💡','Boîte à idées<span id="moiIdeaN"></span>','Propose tes idées pour le jeu et vote pour celles du club')}${row('moiProf','📊','Mon profil','Statistiques, badges et carte préférée')}
       ${keyBtn&&!keyBtn.hidden?row('moiKey','🔑','Ma sauvegarde','Ton code pour retrouver ta partie sur un autre téléphone'):''}
       ${row('moiNotif','⚙️','Paramètres','Autorisations, son et animations')}
       ${row('moiCol','🃏','Ma collection','Toutes tes cartes et tes boosters')}
@@ -7364,7 +7618,7 @@ function buildMoi(){const b=$('#moiBody');if(!b)return;const name=(window.GG&&GG
     <div class="cloudnote">${window.GG&&GG.code?'☁️ Ta partie est sauvegardée en ligne.':'☁️ Ta partie est sauvegardée sur ce téléphone.'}</div>`;
   const on=(id,f)=>{const x=b.querySelector('#'+id);if(x)x.onclick=f;};
   on('moiProf',()=>openProfile(myId||'local'));on('moiKey',()=>{const k=document.querySelector('.selbtns .save');if(k)k.click();});
-  on('moiCol',()=>$('#openCol').click());on('moiNotif',permSheet);on('moiPres',presSheet);on('moiBat',()=>openBataille());on('moiAdm',()=>$('#openAdmin').click());on('moiBug',bugSheet);on('moiChat',()=>chatOpen());try{reqBadge();}catch(_){}try{chatBadge();}catch(_){}}
+  on('moiCol',()=>$('#openCol').click());on('moiNotif',permSheet);on('moiPres',presSheet);on('moiBat',()=>openBataille());on('moiAdm',()=>$('#openAdmin').click());on('moiBug',bugSheet);on('moiChat',()=>chatOpen());on('moiIdea',()=>openIdeas());try{reqBadge();}catch(_){}try{idBadge();}catch(_){}try{chatBadge();}catch(_){}}
 
 
 
@@ -7375,7 +7629,7 @@ async function ggPost(o){if(!PUSH_URL||!window.GG||!GG.idToken)return{error:'off
 /* clic sur une notification : on ouvre directement le bon écran */
 const PUSH_GO={hub:'🏠 Accueil',day:'📅 Défis du jour',duel:'⚔️ Duels',ev:'🏆 Événements et tournois',quiz:'🧠 Quiz du Club',cards:'🃏 Collection et boosters',trade:'🔄 Échanges',bataille:'🏊 Bataille du Bassin'};
 function ggGo(g){try{const NAV={
-    trade:()=>{TR.tab='market';setTrTab();show('trade');buildTrade();},tradein:()=>{TR.tab='in';setTrTab();show('trade');buildTrade();},tradeout:()=>{TR.tab='out';setTrTab();show('trade');buildTrade();},
+    trade:()=>{TR.tab='market';setTrTab();show('trade');buildTrade();},tradein:()=>{TR.tab='in';setTrTab();show('trade');buildTrade();},tradeout:()=>{TR.tab='out';setTrTab();show('trade');buildTrade();},auction:()=>{TR.tab='auc';setTrTab();show('trade');buildTrade();},idees:()=>{openMoi();openIdeas();},
     day:()=>{DF.tab='day';openDefi();},duel:()=>{DF.tab='duel';openDefi();},ev:()=>{DF.tab='ev';openDefi();},
     bataille:()=>openBataille(),cards:()=>$('#openCol').click(),hub:()=>openHub(),chat:()=>chatOpen(),
     quiz:()=>{if(QZ.live&&!QZ.code)qzJoin(QZ.live.code);else{openHub();toast('🧠','Pas de quiz en cours','Il apparaîtra ici dès qu\'il commence');}}};
@@ -7393,7 +7647,8 @@ window.addEventListener('gggo',e=>ggGo(e.detail));
 function ggNotify(kind,to,x){try{if(!PUSH_URL||!to||isMe(to))return;ggPost(Object.assign({kind,to,name:(window.GG&&GG.name)||''},x||{})).catch(()=>{});}catch(_){}}
 const PUSH_TPL=[['🧠','Quiz du Club','Le Quiz du Club commence bientôt : ouvre le jeu pour jouer !','quiz'],['🎉','Nouvel événement','Un nouvel événement vient de commencer dans le Gambetta Game !','ev'],['🏆','Tournoi','Les inscriptions au tournoi sont ouvertes !','ev'],['✨','Nouveautés','Nouvelle version du jeu : viens découvrir les nouveautés !','hub'],['🎁','Cadeau','Un cadeau t\'attend dans le jeu !','hub']];
 const PUSHA={title:'',text:'',busy:0,last:'',go:'hub'};
-function adminPush(b){if(!PUSH_URL){b.innerHTML='<div class="trempty">📣 Le relais des notifications n\'est pas encore branché.<br>Dès qu\'il le sera, tu pourras écrire ici à tout le club.</div>';return;}
+function adminPush(b){adminPush0(b);try{hfAdmin(b);}catch(_){}}
+function adminPush0(b){if(!PUSH_URL){b.innerHTML='<div class="trempty">📣 Le relais des notifications n\'est pas encore branché.<br>Dès qu\'il le sera, tu pourras écrire ici à tout le club.</div>';return;}
   b.innerHTML=`<div class="abox"><h4>📣 Message à tout le club</h4><p class="asum">Envoyé en notification à tous ceux qui ont activé 🔔 dans Moi.</p>
     <div class="asel">${PUSH_TPL.map((t,i)=>`<button class="apill" data-ptpl="${i}">${t[0]} ${t[1]}</button>`).join('')}</div>
     <input class="ainput" id="pT" maxlength="60" placeholder="Titre (ex. : 🧠 Quiz ce soir !)" value="${esc(PUSHA.title)}">
@@ -8034,6 +8289,54 @@ const QUESTS=[
   {id:'lose',e:'🙃',t:'Perds une partie (ça arrive !)',n:1},
   {id:'newmg',e:'✨',t:'Gagne un mini-jeu jamais réussi',n:1,need:()=>ownedMG()<MG_ORDER.length}
 ];
+/* ---------- 🔥 Série de jours : on ouvre le jeu chaque jour, la série monte ; un gel par semaine protège un jour raté ---------- */
+function strState(){if(!COL.str||typeof COL.str!=='object')COL.str={n:0,d:'',b:0,gw:''};return COL.str;}
+function strAlive(S,t){t=t||dayKey();return !!S&&!!S.d&&(S.d===t||S.d===dayShift(t,-1)||(S.d===dayShift(t,-2)&&S.gw!==gmWeek()));}
+function strNow(){const S=strState();return strAlive(S)?(S.n||0):0;}
+function strRew(n){if(n>0&&n%30===0)return 30;return {3:3,7:7,14:14}[n%30]||0;}
+const STR_TXT={3:'🃏 1 carte',7:'🎁 un booster de 5 cartes',14:'🎯 une carte au choix parmi celles qui te manquent',30:'✨ ton nom en or pendant 7 jours + un booster de 10 cartes'};
+function strNext(n){for(let i=n+1;i<=n+30;i++)if(strRew(i))return i;return n+1;}
+function strGelOK(){return strState().gw!==gmWeek();}
+let strBusy=0;
+function strTick(){try{if(window.GG_NOSAVE)return;const S=strState(),t=dayKey();
+  if(S.d===t){if(COL.strPick)strPop(false,0);return;}
+  let gel=false;
+  if(S.d&&S.d===dayShift(t,-1))S.n=(S.n||0)+1;
+  else if(S.d&&S.d===dayShift(t,-2)&&S.gw!==gmWeek()&&(S.n||0)>0){S.n++;S.gw=gmWeek();gel=true;}
+  else S.n=1;
+  S.d=t;S.b=Math.max(S.b||0,S.n);const k=strRew(S.n);
+  if(k===3)grantPack(1,'Série de 3 jours 🔥');
+  if(k===7)grantPack(5,'Série de 7 jours 🔥');
+  if(k===30){grantPack(10,'Série de '+S.n+' jours 🔥');COL.gold=Math.max(COL.gold||0,Date.now())+7*864e5;}
+  if(k===14)COL.strPick=S.n;
+  saveCol();try{updBoostBtn();}catch(_){}strChip();
+  if(S.n>1||gel||k)strPop(gel,k);}catch(e){try{console.warn('série',e);}catch(_){}}}
+function strPop(gel,k){if(strBusy||document.querySelector('.giftpop[data-str]'))return;strBusy=1;const go=()=>{if(progBlocked()||document.querySelector('.giftpop')||(typeof BST!=='undefined'&&BST&&BST.phase==='pack'))return setTimeout(go,900);
+  const S=strState(),n=S.n||0,nx=strNext(n),pick=!!COL.strPick,pop=document.createElement('div');pop.className='giftpop';pop.dataset.str=1;strBusy=0;
+  pop.innerHTML=`<div class="gcard"><div class="emo">🔥</div><h3>${n} jour${n>1?'s':''} d'affilée !</h3>
+    ${gel?'<p>❄️ Tu as raté un jour, mais le <b>gel de la semaine</b> a protégé ta série.</p>':''}
+    ${k?`<p>Récompense : <b>${STR_TXT[k]}</b></p>`:(pick?'<p>Ta carte au choix t\'attend !</p>':'')}
+    <p style="font-size:14px;opacity:.85">Prochaine récompense au <b>jour ${nx}</b> : ${STR_TXT[strRew(nx)]}</p>
+    <div class="endbtns"><button class="btn" id="stOk">${pick?'🎯 Choisir ma carte':'Super !'}</button></div></div>`;
+  document.body.appendChild(pop);try{sfx('win');}catch(_){}
+  pop.querySelector('#stOk').onclick=()=>{pop.remove();if(pick)strPickSheet();};};go();}
+function strPickSheet(){const L=MEMBERS.filter(m=>!m.bonus&&!m.sp&&!COL.members[m.id]);
+  if(!L.length){delete COL.strPick;grantPack(5,'Série de jours 🔥 (tu as déjà toutes les cartes !)');saveCol();try{updBoostBtn();}catch(_){}toast('🎁','Tu as déjà toutes les cartes','Un booster de 5 cartes à la place !');return;}
+  let C=(COL.strPickC||[]).map(id=>L.find(m=>m.id===id)).filter(Boolean);if(C.length<Math.min(3,L.length)){C=[];const P=L.slice();while(C.length<3&&P.length)C.push(P.splice(Math.floor(Math.random()*P.length),1)[0]);COL.strPickC=C.map(m=>m.id);saveCol();}
+  const sh=sheet(`<h3>🎯 Choisis ta carte</h3><div class="sec">Une de ces cartes qui te manquent, pour ta série de jours :</div>
+    <div class="pick">${C.map(m=>`<div data-sp="${m.id}">${mini(m.id)}</div>`).join('')}</div><div class="trbtns"><button class="btn alt" id="spL">Plus tard</button></div>`);
+  sh.querySelector('#spL').onclick=()=>sh.remove();
+  sh.querySelectorAll('[data-sp]').forEach(x=>x.onclick=()=>{const id=x.dataset.sp;if(!COL.strPick)return sh.remove();delete COL.strPick;delete COL.strPickC;COL.members[id]=(COL.members[id]||0)+1;try{stat('cards');}catch(_){}saveCol();
+    sh.querySelector('.in').innerHTML=`<h3>🎉 Elle est à toi !</h3><div style="width:160px;margin:8px auto">${mini(id)}</div><div class="trbtns"><button class="btn" id="spOk">Super !</button></div>`;sh.querySelector('#spOk').onclick=()=>sh.remove();});}
+function strChip(){const c=document.getElementById('strChip');if(!c)return;const n=strNow();c.hidden=!n;c.textContent='🔥 '+n;}
+function strInfo(){const S=strState(),n=strNow(),nx=strNext(n);
+  const sh=sheet(`<h3>🔥 Ta série de jours</h3><div class="sec">Ouvre le jeu chaque jour pour la faire monter.</div>
+    <div class="pfstats"><div><b>${n}</b><span>jour${n>1?'s':''} d'affilée</span></div><div><b>${S.b||0}</b><span>record</span></div><div><b>${strGelOK()?'❄️ 1':'—'}</b><span>gel cette semaine</span></div></div>
+    <div class="sec">🎁 Récompenses</div><div class="trempty" style="text-align:left;line-height:1.6">Jour 3 : ${STR_TXT[3]}<br>Jour 7 : ${STR_TXT[7]}<br>Jour 14 : ${STR_TXT[14]}<br>Jour 30 : ${STR_TXT[30]}<br><small>Ensuite ça recommence : jours 33, 37, 44, 60…</small></div>
+    <div class="trempty" style="text-align:left">❄️ <b>Le gel</b> : si tu rates un seul jour, il protège ta série. Un gel par semaine, utilisé tout seul.</div>
+    <div class="sec">Prochaine récompense : <b>jour ${nx}</b></div>
+    <div class="trbtns">${COL.strPick?'<button class="btn" id="siP">🎯 Choisir ma carte</button>':''}<button class="btn alt" id="siX">Fermer</button></div>`);
+  sh.querySelector('#siX').onclick=()=>sh.remove();const b=sh.querySelector('#siP');if(b)b.onclick=()=>{sh.remove();strPickSheet();};}
 const QREW=3;
 function qToday(){const t=dayKey();if(COL.q&&COL.q.d===t)return COL.q;
   const pool=QUESTS.filter(q=>!q.need||q.need()),pick=[];let sx=parseInt(hsh(((window.GG&&GG.pid)||'')+'|'+t))||7;const rq=()=>{sx=(Math.imul(sx,1103515245)+12345)>>>0;return (sx>>>8)/16777216;};while(pick.length<3&&pool.length){const i=Math.floor(rq()*pool.length);const q=pool.splice(i,1)[0];
@@ -8079,7 +8382,7 @@ async function openProfile(pid){const me=isMe(pid)||pid===myId;let name,pf,cards
   const shown=me?BADGES:BADGES.filter(b=>has.has(b.id)),list=shown;
   const grp=g=>shown.filter(b=>{const G=BADGE_GROUPS.find(x=>x[2].test(b.id));return (G?G[0]:'col')===g;}).sort((a,b)=>(has.has(b.id)?1:0)-(has.has(a.id)?1:0));
   const bHTML=BADGE_GROUPS.map(([g,t])=>{const L=grp(g);if(!L.length)return '';const n=L.filter(b=>has.has(b.id)).length;return `<div class="pfsec">${t} <small>${n}/${L.length}</small></div><div class="bdg">${L.map(b=>`<div class="${has.has(b.id)?(b.f?'fail':''):'off'}"><i>${b.e}</i><b>${b.n}</b><small>${b.d}</small></div>`).join('')}</div>`;}).join('');
-  function render(){sh.innerHTML=`<div class="in"><div class="pfhead">${favHTML(me?COL.fav:pf.fav)}<div><h3${(me?(COL.gold||0)>Date.now():(pf.gold||0)>Date.now())?' class="goldname"':''}>${(me?(COL.gold||0)>Date.now():(pf.gold||0)>Date.now())?'✨ ':''}${esc(me?name+' (toi)':name)}</h3><small>🃏 ${cards} / ${totalCards()} cartes<br>🏅 ${has.size} badge${has.size>1?'s':''} sur ${BADGES.length}</small>
+  function render(){sh.innerHTML=`<div class="in"><div class="pfhead">${favHTML(me?COL.fav:pf.fav)}<div><h3${(me?(COL.gold||0)>Date.now():(pf.gold||0)>Date.now())?' class="goldname"':''}>${(me?(COL.gold||0)>Date.now():(pf.gold||0)>Date.now())?'✨ ':''}${esc(me?name+' (toi)':name)}</h3><small>🃏 ${cards} / ${totalCards()} cartes<br>${(()=>{const S=me?COL.str:((BOARD||{})[pid]||{}).str;const n=strAlive(S)?(S.n||0):0;return (S&&(S.b||n))?`🔥 Série : ${n} jour${n>1?'s':''} (record ${S.b||n})<br>`:'';})()}🏅 ${has.size} badge${has.size>1?'s':''} sur ${BADGES.length}</small>
       <button class="gglink" id="pfCol" style="margin:6px 0 0;padding:0;font-size:13px;display:block">🃏 Voir ${me?'ma':'sa'} collection</button>
       ${me?'<button class="gglink" id="pfFav" style="margin:6px 0 0;padding:0;font-size:13px">⭐ Choisir ma carte préférée</button>':''}</div></div>
     <div class="sec">📊 Statistiques</div>${statsHTML}
@@ -9939,7 +10242,7 @@ function gmAuto(G,a){const D=gmDef(a);if(G.sick&&G.sick.a===a&&G.sick.end>Date.n
 function gmSpeed(A){let n=0;GM_MS.forEach(m=>{if(A.l>=m)n++;});return Math.pow(2,n);}
 function gmNextMs(A){return GM_MS.find(m=>A.l<m)||null;}
 function gmMul(G,a,now){now=now||Date.now();let m=1;const stk=G.strike&&G.strike>now;GM_BENU.forEach(([id,t,x])=>{if(!stk&&G.ben[id]&&(t===a||t==='all'))m*=x+gmPL(G,'benx');});
-  m*=gmStarMul(gmStarsFree(G))*[1,1.5,2,3][gmPL(G,'spon')]*cnBoost(G)*gmDecoBoost(G);m*=1+gmFrK(G)*Object.keys(G.fr||{}).length;m*=gmVest(G);(G.smod||[]).forEach(z=>m*=z.x);m*=gmThMul(G,a);
+  m*=gmStarMul(gmStarsFree(G))*[1,1.5,2,3][gmPL(G,'spon')]*cnBoost(G)*gmDecoBoost(G);m*=1+gmFrK(G)*Object.keys(G.fr||{}).length;m*=gmVest(G);(G.smod||[]).forEach(z=>m*=z.x);m*=gmThMul(G,a);if(now>Date.now()-120000&&hfOn('gm3'))m*=3;
   if(GM.noTmp)return m;let bx=1,pen=1;for(const k in G.man){const M=G.man[k];if(M&&M.end>now)bx=Math.max(bx,gmManX(G,k));}if(G.vb&&G.vb.end>now)bx*=G.vb.x;
   (G.tb||[]).forEach(b=>{if(b.end>now&&(!b.st||b.st<=now)&&(!b.a||b.a===a)){if(b.x>=1)bx*=b.x;else pen*=b.x;}});
   /* les boosts du moment (manif, décisions, visiteurs, thème…) ne se cumulent pas au-delà de ×GM_TMPMAX */
