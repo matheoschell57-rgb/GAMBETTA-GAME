@@ -7059,7 +7059,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=82;
+const APP_V=83;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -7711,7 +7711,7 @@ const pushIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.plat
 const pushStandalone=()=>!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 function pushOn(){try{const OS=window.GGPUSH;return !!(OS&&OS.Notifications.permission&&OS.User.PushSubscription.optedIn);}catch(_){return false;}}
 function pushTxt(){if(!/github\.io$/.test(location.hostname))return 'Disponibles sur le site du jeu';if(pushOn())return '✅ Activées : quiz, événements, tournois…';
-  if(pushIOS()&&!pushStandalone())return 'Ajoute d\'abord le jeu à l\'écran d\'accueil';return 'Sois prévenu des quiz, événements et tournois';}
+  if(pushIOS()&&!pushStandalone())return 'Ajoute d\'abord le jeu à l\'écran d\'accueil';if(typeof Notification!=='undefined'&&Notification.permission==='denied')return '🚫 Bloquées dans les réglages du téléphone';return 'Sois prévenu des quiz, événements et tournois';}
 /* nouveau joueur : juste après « Garde ce code ! », une fenêtre pour activer les notifications */
 const pushStand=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(_){return false;}};
 function notifAsk(){try{if(pushOn())return;if(typeof Notification!=='undefined'&&Notification.permission==='denied')return;
@@ -7755,6 +7755,7 @@ async function pushAsk(){const OS=window.GGPUSH;
   if(!/github\.io$/.test(location.hostname)){toast('🔔','Notifications','Elles marchent sur le site du jeu');return;}
   if(pushIOS()&&!pushStandalone()){const sh=sheet(`<h3>🔔 Notifications sur iPhone</h3><div class="sec">Sur iPhone, les notifications ne marchent que si le jeu est installé sur l'écran d'accueil :</div><p>1. Dans Safari, touche le bouton <b>Partager</b> (le carré avec la flèche ⬆️)<br>2. Choisis <b>« Sur l'écran d'accueil »</b><br>3. Ouvre le jeu depuis la nouvelle icône, puis reviens ici ✅</p><div class="trbtns"><button class="btn" id="bx">Compris</button></div>`);sh.querySelector('#bx').onclick=()=>sh.remove();return;}
   const N=typeof Notification!=='undefined'?Notification:null;
+  if(!N||N.permission==='denied'){pushHelp();return;}
   /* iPhone : la demande doit partir tout de suite, pendant l'appui (sinon iOS l'ignore sans rien afficher).
      On demande donc l'autorisation directement, puis on inscrit le téléphone aux notifications. */
   if(N&&N.permission==='default'){let pr;try{pr=N.requestPermission();}catch(_){pr=null;}
@@ -7762,15 +7763,28 @@ async function pushAsk(){const OS=window.GGPUSH;
     Promise.resolve(pr).then(async p=>{p=p||N.permission;const O=window.GGPUSH;
       if(p==='granted'&&O){try{await O.User.PushSubscription.optIn();}catch(_){}try{localStorage.removeItem('gg-push-ask');}catch(_){}}
       setTimeout(()=>{if(pushOn())toast('🔔','Notifications activées !','Tu seras prévenu des messages, échanges et duels');
-        else if(N.permission==='denied')toast('🔕','Notifications bloquées','Autorise-les dans Réglages › Notifications › Gambetta');
+        else pushHelp();
         try{buildMoi();}catch(_){}try{window.dispatchEvent(new Event('ggpush'));}catch(_){}},1500);}).catch(()=>{});
     return;}
-  if(!OS){toast('🔔','Un instant…','Les notifications se chargent, réessaie dans quelques secondes');return;}
+  if(!OS){toast('🔔','Un instant…','Les notifications se chargent');let n=0;const w=setInterval(()=>{if(window.GGPUSH||++n>12){clearInterval(w);if(window.GGPUSH&&!pushOn())pushAsk();else if(!window.GGPUSH)pushHelp();}},500);return;}
   if(pushOn()){const sh=sheet(`<h3>🔔 Notifications activées</h3><div class="sec">Tu seras prévenu des quiz, événements, tournois et nouveautés du club.</div><div class="trbtns"><button class="btn alt" id="pOff">Les couper</button><button class="btn" id="bx">Super</button></div>`);
     sh.querySelector('#bx').onclick=()=>sh.remove();sh.querySelector('#pOff').onclick=async()=>{try{await OS.User.PushSubscription.optOut();}catch(_){}sh.remove();toast('🔕','Notifications coupées','Tu peux les remettre quand tu veux');try{buildMoi();}catch(_){}};return;}
   try{if(OS.Notifications.permission){await OS.User.PushSubscription.optIn();}else{await OS.Notifications.requestPermission();}}catch(_){}
   setTimeout(()=>{if(pushOn())toast('🔔','Notifications activées !','Tu seras prévenu des quiz et événements');
-    else if(typeof Notification!=='undefined'&&Notification.permission==='denied')toast('🔕','Notifications bloquées','Autorise-les dans les réglages de ton navigateur pour ce site');try{buildMoi();}catch(_){}},1200);}
+    else pushHelp();try{buildMoi();}catch(_){}},1200);}
+/* quand les notifications ne s'activent pas : on explique pourquoi et quoi faire, au lieu de ne rien afficher */
+function pushHelp(){if(pushOn())return;document.querySelectorAll('.pushhelp').forEach(x=>x.remove());
+  const ua=navigator.userAgent||'',ios=pushIOS(),and=/Android/i.test(ua),N=typeof Notification!=='undefined'?Notification:null,p=N?N.permission:'none',inApp=/FBAN|FBAV|Instagram|WhatsApp|Snapchat|Messenger|Line\/|; wv\)/i.test(ua);
+  let t,h;
+  if(!N){t='Navigateur non compatible';h=inApp?`Tu as ouvert le jeu depuis une autre appli (WhatsApp, Instagram…). Ouvre-le plutôt dans <b>${ios?'Safari':'Chrome'}</b> : touche ⋯ puis « Ouvrir dans le navigateur ».`:ios?'Sur iPhone, ajoute le jeu à l\'écran d\'accueil depuis <b>Safari</b> (bouton Partager › « Sur l\'écran d\'accueil »), puis ouvre-le depuis l\'icône.':'Essaie avec Chrome, Firefox ou Edge.';}
+  else if(p==='denied'){t='Notifications bloquées';h=ios?'Le jeu ne peut plus te les redemander : il faut les autoriser à la main.<br>1. Ouvre l\'appli <b>Réglages</b> de l\'iPhone<br>2. Touche <b>Notifications</b><br>3. Choisis <b>Gambetta</b> (le nom de l\'icône du jeu)<br>4. Active <b>Autoriser les notifications</b><br>5. Ferme complètement le jeu, puis rouvre-le ✅'
+      :and?'Le jeu ne peut plus te les redemander : il faut les autoriser à la main.<br><b>Jeu sur l\'écran d\'accueil</b> : appui long sur l\'icône › <b>Infos sur l\'appli</b> › <b>Notifications</b> › active-les.<br><b>Dans Chrome</b> : touche l\'icône à gauche de l\'adresse › <b>Autorisations</b> › <b>Notifications</b> › Autoriser.<br>Puis ferme et rouvre le jeu ✅'
+      :'Le site ne peut plus te les redemander : clique sur l\'icône à gauche de l\'adresse du site › <b>Notifications</b> › <b>Autoriser</b>, puis recharge la page ✅';}
+  else if(!window.GGPUSH){t='Chargement impossible';h='Vérifie ta connexion internet. Si tu utilises un bloqueur de pubs, il bloque peut-être les notifications : désactive-le pour ce site. Puis ferme complètement le jeu et rouvre-le.';}
+  else if(p==='granted'){t='Presque fini !';h='Ton téléphone a bien autorisé les notifications, mais l\'inscription n\'est pas encore passée. Touche « Réessayer ». Si ça ne marche toujours pas, ferme complètement le jeu, rouvre-le et réessaie.';}
+  else{t='Pas encore autorisées';h='Touche « Réessayer », puis <b>« Autoriser »</b> dans la fenêtre qui s\'affiche.';}
+  const sh=sheet(`<h3>🔔 ${t}</h3><div class="sec" style="line-height:1.55">${h}</div><div class="trbtns"><button class="btn alt" id="phX">Fermer</button>${N&&p!=='denied'?'<button class="btn" id="phR">Réessayer</button>':''}</div>`);sh.classList.add('permsh','pushhelp');
+  sh.querySelector('#phX').onclick=()=>sh.remove();const r=sh.querySelector('#phR');if(r)r.onclick=()=>{sh.remove();pushAsk();};}
 async function geoState(){try{if(navigator.permissions&&navigator.permissions.query){const r=await navigator.permissions.query({name:'geolocation'});return r.state;}}catch(_){}return navigator.geolocation?'prompt':'none';}
 async function permSheet(){document.querySelectorAll('.permsh').forEach(x=>x.remove());const g=await geoState(),pOn=pushOn();
   const gTxt=g==='granted'?'✅ Autorisée':g==='denied'?'🚫 Bloquée':g==='none'?'Non disponible sur ce téléphone':'⏸️ Pas encore autorisée';
