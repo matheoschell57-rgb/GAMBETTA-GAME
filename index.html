@@ -1477,6 +1477,16 @@ button,a,[data-hg],.rkscroll{touch-action:manipulation}
 .gosk{position:absolute;top:-8px;right:-8px;font-size:16px;filter:drop-shadow(0 1px 2px #000)}
 @keyframes goShine{0%,100%{box-shadow:0 0 6px #fff59a,0 3px 8px #0005}50%{box-shadow:0 0 16px #ffd23f,0 3px 8px #0005}}
 .goshl{background:#1d2433!important;color:#ffd23f!important;margin-left:6px}
+.gobang{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;animation:goBangBg .9s ease-out forwards}
+.gobang b{font-size:110px;line-height:1;animation:goBangPop .6s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 6px 0 #0004)}
+.gobang span{margin-top:10px;font-weight:900;font-size:34px;color:#fff;-webkit-text-stroke:2px #1b2a3a;paint-order:stroke;animation:goBangPop .6s .08s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 4px 0 #1b2a3a}
+.gobang.ok{animation:goBangOk 2.2s ease-out forwards}.gobang.ok.sh{animation:goBangSh 2.2s ease-out forwards}
+.gobang.mid,.gobang.no{animation:goBangBg 1.1s ease-out forwards}.gobang.mid b,.gobang.mid span{animation:goBangPop .5s cubic-bezier(.2,1.6,.4,1) both,goBangOut .3s .8s forwards}
+@keyframes goBangPop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes goBangOut{to{opacity:0;transform:scale(.8)}}
+@keyframes goBangBg{0%{background:#ffffffcc}100%{background:#fff0}}
+@keyframes goBangOk{0%{background:#fffffff0}15%{background:#6fe39acc}100%{background:#6fe39a33}}
+@keyframes goBangSh{0%{background:#fffffff0}15%{background:#ffe066dd}50%{background:#ffb3f0aa}100%{background:#ffe06644}}
 .gotgt.shiny{box-shadow:0 0 22px #ffe066,0 8px 20px #0005;animation:goShine 1.2s linear infinite}
 .goaim{position:absolute;left:0;top:0;z-index:2;width:200px;height:200px;border-radius:50%;border:5px solid #ffffffcc;pointer-events:none;box-sizing:border-box;transform-origin:center}
 .goaim.a2{border-color:#ffd23f}.goaim.a3{border-color:#3ee07a;box-shadow:0 0 14px #3ee07a}
@@ -7059,7 +7069,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=83;
+const APP_V=84;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -10434,7 +10444,7 @@ const GO_SPOTS=[
   {k:'bt',n:'Piscine Belletanche',lat:49.1083647,lng:6.2097311},
   {k:'lo',n:'Piscine Lothaire',lat:49.1010212,lng:6.1861665},
   {k:'bp',n:'Piscine du Bon Pasteur',lat:49.1118763,lng:6.2249136}];
-const GO_CFG={slot:15*60e3,dLat:.0018,dLng:.0027,view:380,catchR:40,spotR:90,egg:1000,maxSpd:4.6,gap:240e3};
+const GO_CFG={slot:15*60e3,dLat:.0018,dLng:.0027,view:380,catchR:80,spotR:90,egg:1000,maxSpd:4.6,gap:240e3};
 const GO={flt:'all',map:null,me:null,acc:null,mk:{},spMk:[],wid:null,pos:null,last:null,lastT:0,follow:true,tick:null,dex:false,busy:false,err:''};
 function goSave(){COL.go=COL.go||{};const G=COL.go;G.c=G.c||{};G.got=G.got||{};G.m=G.m||0;G.egg=G.egg||0;G.sp=G.sp||{};G.spv=G.spv||{};G.n=G.n||0;G.sh=G.sh||{};return G;}
 function goLv(c){return Math.min(5,1+Math.floor((c||0)/5));}
@@ -10460,7 +10470,7 @@ function goRC(r){return r==='L'?'#ffb300':r==='E'?'#b05cff':'#2f9be8';}
 function goDexN(){const G=goSave();return Object.keys(G.c).length;}
 function goTuto(then){const S=[
   {e:'🗺️',t:'Promène-toi !',d:'Des cartes Gambetta apparaissent autour de toi sur le plan. Elles changent tous les quarts d\'heure, et tout le club voit les mêmes au même endroit.'},
-  {e:'🛟',t:'Lance la bouée',d:'Approche-toi à moins de 40 m d\'une carte et touche-la. Glisse la bouée vers le haut pour la lancer. Lance quand le cercle est petit et vert : lancer parfait 🎯 !'},
+  {e:'🛟',t:'Lance la bouée',d:'Approche-toi à moins de 80 m d\'une carte et touche-la. Une carte ✨ brillante ne s\'échappe jamais : si la bouée la touche, elle est à toi ! Glisse la bouée vers le haut pour la lancer. Lance quand le cercle est petit et vert : lancer parfait 🎯 !'},
   {e:'🏊',t:'Piscines et œufs',d:'Passe à Belletanche, Lothaire ou Bon Pasteur : un booster par jour dans chaque piscine. Et chaque kilomètre marché fait éclore un œuf : encore un booster !'}];
   let i=0;const o=document.createElement('div');o.className='gotuto';document.body.appendChild(o);
   const R=()=>{const x=S[i];o.innerHTML=`<div class="gotb"><div class="gote">${x.e}</div><b>${x.t}</b><p>${x.d}</p><div class="gotd">${S.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="btn" id="gotN">${i<S.length-1?'Suivant ›':'C\'est parti ! 📍'}</button></div>`;
@@ -10527,7 +10537,7 @@ function goSpotInfo(s){const G=goSave(),d=GO.pos?Math.round(goDist(GO.pos.lat,GO
   toast('🏊',s.n,ok?'Booster du jour déjà récupéré ici. Reviens demain !':'Viens ici pour gagner un booster'+(d!=null?' · à '+(d>=1000?(d/1000).toFixed(1)+' km':d+' m'):'')+'. Les cartes rares y apparaissent plus souvent.');}
 /* la capture : lance la bouée sur la carte qui bouge */
 function goCatch(s){const m=goMem(s.id);if(!m)return;GO.busy=true;const G=goSave();
-  const sp={R:1,E:1.5,L:2.1}[m.r],fleeP={R:0,E:.15,L:.28}[m.r],holdP={R:1,E:.8,L:.6}[m.r];
+  const sp={R:1,E:1.5,L:2.1}[m.r],fleeP=s.sh?0:{R:0,E:.15,L:.28}[m.r],holdP=s.sh?1:{R:1,E:.8,L:.6}[m.r];
   const o=document.createElement('div');o.className='gocatch';o.innerHTML=`<div class="goct"><b>${m.n}</b><small style="color:${goRC(m.r)}">${m.r==='L'?'Légendaire ★★★':m.r==='E'?'Épique ★★':'Rare ★'}</small>${s.sh?'<small class="goshl">✨ Brillante</small>':''}</div>
     <div class="gofield"><div class="goaim"></div><div class="gotgt${s.sh?' shiny':''}" style="border-color:${goRC(m.r)}"><img src="${m.img}" alt="" style="object-position:${m.pos||'50% 30%'}"></div><div class="goring">🛟</div></div>
     <div class="gocb"><span id="goTry"></span><button class="x" id="goRun" aria-label="Fuir">🏃 Laisser filer</button></div><div class="gohelp">Glisse la bouée vers le haut pour la lancer !<br><small>Lance quand le cercle est petit et vert : lancer parfait 🎯</small></div>`;
@@ -10545,17 +10555,18 @@ function goCatch(s){const m=goMem(s.id);if(!m)return;GO.busy=true;const G=goSave
     else R.style.transform=`translate(${.5*W()-R.offsetWidth/2}px,${.86*H()-R.offsetHeight/2}px)`;
     if(!end)raf=requestAnimationFrame(loop);};
   const upd=()=>{o.querySelector('#goTry').textContent=tries?'Lancers : '+tries:'';};
-  const close=(ok)=>{end=true;cancelAnimationFrame(raf);GO.busy=false;setTimeout(()=>o.remove(),ok?1400:900);};
+  const close=(ok)=>{end=true;cancelAnimationFrame(raf);GO.busy=false;setTimeout(()=>o.remove(),ok?2400:1600);};
+  const bang=(cls,em,txt)=>{const f=document.createElement('div');f.className='gobang '+cls;f.innerHTML=`<b>${em}</b><span>${txt}</span>`;o.appendChild(f);try{navigator.vibrate&&navigator.vibrate(cls==='ok'?[60,40,120]:80);}catch(_){}setTimeout(()=>f.remove(),2300);};
   const res=hit=>{tries++;upd();stat('goT');const q=aim<.5?2:aim<.75?1:0,ql=q===2?'🎯 Lancer parfait ! ':q===1?'👍 Super lancer ! ':'';
     if(hit&&Math.random()<Math.min(1,holdP+[0,.2,.35][q])){if(q===2)stat('goPf');T.classList.add('got');R.style.opacity=0;G.got[s.key]=1;const nw=!G.c[m.id];G.c[m.id]=(G.c[m.id]||0)+1;G.n++;stat('goC');if(m.r==='L')stat('goL');
       if(s.sh){G.sh[m.id]=(G.sh[m.id]||0)+1;stat('goSh');}const c=G.c[m.id],up=c%5===0&&c<=20;
       try{if(s.sh)newsAdd('✨','a attrapé '+m.n+' en version brillante dans Gambetta GO');else if(m.r==='L')newsAdd('👑','a attrapé la légendaire « '+m.n+' » dans Gambetta GO');if(c===20)newsAdd('⭐','a fait monter « '+m.n+' » au niveau 5 dans Gambetta GO');}catch(_){}
       o.querySelector('.gohelp').innerHTML=`${ql}🎉 <b>${m.n}</b>${s.sh?' ✨':''} attrapé${nw?' · <b>nouvelle carte !</b>':' · ×'+c}${up?`<br>⬆️ <b>Niveau ${goLv(c)} !</b> ${'★'.repeat(goLv(c))}`:''}`;if(up)stat('goUp');try{fgSfx('parry');}catch(_){}saveCol();try{badgeCheck();}catch(_){}
-      if(GO.mk[s.key]&&GO.map){GO.map.removeLayer(GO.mk[s.key]);delete GO.mk[s.key];}goBar();close(true);return;}
-    if(hit){T.classList.add('esc');setTimeout(()=>T.classList.remove('esc'),500);o.querySelector('.gohelp').textContent=ql+'Oh non ! '+m.n+' s\'est échappé de la bouée !';}
-    else o.querySelector('.gohelp').textContent='Raté ! Vise bien la carte.';
+      bang('ok'+(s.sh?' sh':''),s.sh?'✨':'🎉',s.sh?'Brillante attrapée !':'Attrapé !');if(GO.mk[s.key]&&GO.map){GO.map.removeLayer(GO.mk[s.key]);delete GO.mk[s.key];}goBar();close(true);return;}
+    if(hit){T.classList.add('esc');bang('mid','😮','Échappé !');setTimeout(()=>T.classList.remove('esc'),500);o.querySelector('.gohelp').textContent=ql+'Oh non ! '+m.n+' s\'est échappé de la bouée !';}
+    else{o.querySelector('.gohelp').textContent='Raté ! Vise bien la carte.';bang('mid','💦','Raté !');}
     try{fgSfx('swing');}catch(_){}
-    if(Math.random()<fleeP){G.got[s.key]=1;o.querySelector('.gohelp').textContent='💨 '+m.n+' s\'est enfui…';T.classList.add('flee');if(GO.mk[s.key]&&GO.map){GO.map.removeLayer(GO.mk[s.key]);delete GO.mk[s.key];}saveCol();close(false);return;}
+    if(Math.random()<fleeP){G.got[s.key]=1;o.querySelector('.gohelp').textContent='💨 '+m.n+' s\'est enfui…';T.classList.add('flee');bang('no','💨','Enfui…');if(GO.mk[s.key]&&GO.map){GO.map.removeLayer(GO.mk[s.key]);delete GO.mk[s.key];}saveCol();close(false);return;}
     setTimeout(()=>{thr=null;t0=performance.now();},250);};
   let st=null;F.addEventListener('pointerdown',e=>{if(thr||end)return;st={x:e.clientX,y:e.clientY,t:performance.now()};try{F.setPointerCapture(e.pointerId);}catch(_){}});
   F.addEventListener('pointerup',e=>{if(!st||thr||end)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;st=null;if(dy>-30)return;
