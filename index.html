@@ -6550,7 +6550,7 @@ function mergeCol(o){if(!o)return;try{if(o.adv&&COL.adv)for(const y in o.adv){CO
   if((o.frz||0)>(COL.frz||0))COL.frz=o.frz;if((o.frzX||0)>(COL.frzX||0))COL.frzX=o.frzX;
   if((o.pres||0)>(COL.pres||0)){COL.pres=o.pres;if(o.presAt)COL.presAt=o.presAt;}
 if(o.go){const a=COL.go||{},b=o.go;const w=((b.n||0)+(b.m||0)/1000)>((a.n||0)+(a.m||0)/1000)?b:a,c={};[a.c||{},b.c||{}].forEach(x=>{for(const k in x)c[k]=Math.max(c[k]||0,x[k]||0);});const sh={};[a.sh||{},b.sh||{}].forEach(x=>{for(const k in x)sh[k]=Math.max(sh[k]||0,x[k]||0);});const sv=Object.assign({},a.spv||{},b.spv||{}),sp=Object.assign({},a.sp||{},b.sp||{});COL.go=Object.assign({},w,{c,sh,spv:sv,sp});}if(o.st){COL.st=COL.st||{};for(const k in o.st)COL.st[k]=Math.max(COL.st[k]||0,o.st[k]||0);}if(o.bUsed){COL.bUsed=COL.bUsed||{};for(const k in o.bUsed)COL.bUsed[k]=Math.max(COL.bUsed[k]||0,o.bUsed[k]||0);}['badges','ser','tSeen','qHist','evGot','acDone','noRew','bSeen'].forEach(f=>{if(o[f])COL[f]=Object.assign({},o[f],COL[f]||{});});if(o.fav&&!COL.fav)COL.fav=o.fav;if(o.str&&COL.str&&o.str!==COL.str){const a=COL.str,b=o.str,B=Math.max(a.b||0,b.b||0);if((b.d||'')>(a.d||'')||(b.d===a.d&&(b.n||0)>(a.n||0)))COL.str=Object.assign({},b,{b:B});else a.b=B;}if(o.q&&(!COL.q||o.q.d>COL.q.d))COL.q=o.q;else if(o.q&&COL.q&&o.q.d===COL.q.d){const a=COL.q,b=o.q,sum=q=>Object.values(q.p||{}).reduce((x,y)=>x+(+y||0),0)+(q.done?100:0);
-    if((a.l||[]).join()===(b.l||[]).join()){a.p=a.p||{};for(const k in (b.p||{}))a.p[k]=Math.max(a.p[k]||0,b.p[k]||0);a.done=!!(a.done||b.done);}else if(sum(b)>sum(a))COL.q=b;}if(o.chClaim)COL.chClaim=Object.assign(COL.chClaim||{},o.chClaim);if(o.duDone)COL.duDone=Object.assign(COL.duDone||{},o.duDone);if(o.chs){COL.chs=COL.chs||{};for(const d in o.chs){const a=COL.chs[d],b=o.chs[d];if(b&&(!a||(a.k===b.k&&better(b.k,b.v,a.v))))COL.chs[d]=b;}}if(o.vdr&&(!COL.vdr||(o.vdr.t||0)>(COL.vdr.t||0)))COL.vdr=o.vdr;if(o.vdrE)COL.vdrE=Object.assign({},o.vdrE,COL.vdrE||{});if(o.mgp){COL.mgp=COL.mgp||{};for(const k in o.mgp){const a=COL.mgp[k]||[0,0,0],b=o.mgp[k]||[];COL.mgp[k]=[0,1,2].map(i=>Math.max(a[i]||0,b[i]||0));}}if(o.auDone)COL.auDone=Object.assign(COL.auDone||{},o.auDone);if(o.auBid){COL.auBid=COL.auBid||{};for(const k in o.auBid){const a=COL.auBid[k],b=o.auBid[k];if(!(COL.auDone||{})[k]&&(!a||(b.at||0)>(a.at||0)))COL.auBid[k]=b;}}
+    if((a.l||[]).join()===(b.l||[]).join()){a.p=a.p||{};for(const k in (b.p||{}))a.p[k]=Math.max(a.p[k]||0,b.p[k]||0);a.done=!!(a.done||b.done);}else if(sum(b)>sum(a))COL.q=b;}if(o.chClaim)COL.chClaim=Object.assign(COL.chClaim||{},o.chClaim);if(o.duDone)COL.duDone=Object.assign(COL.duDone||{},o.duDone);if(o.chs){COL.chs=COL.chs||{};for(const d in o.chs){const a=COL.chs[d],b=o.chs[d];if(b&&(!a||(a.k===b.k&&better(b.k,b.v,a.v))))COL.chs[d]=b;}}if(o.vdr&&(!COL.vdr||(o.vdr.t||0)>(COL.vdr.t||0)))COL.vdr=o.vdr;if(o.vdrE)COL.vdrE=Object.assign({},o.vdrE,COL.vdrE||{});if(o.vdrS){const a=COL.vdrS=COL.vdrS||{g:0,f:0,e:{},c:{},m:{}},b=o.vdrS,mx=(x,y)=>{for(const k in y){if(typeof y[k]==='number')x[k]=Math.max(x[k]||0,y[k]);else if(Array.isArray(y[k])){x[k]=x[k]||[];y[k].forEach((v,i)=>x[k][i]=Math.max(x[k][i]||0,v||0));}else if(y[k]&&typeof y[k]==='object'){x[k]=x[k]||{};mx(x[k],y[k]);}}};mx(a,b);}if(o.mgp){COL.mgp=COL.mgp||{};for(const k in o.mgp){const a=COL.mgp[k]||[0,0,0],b=o.mgp[k]||[];COL.mgp[k]=[0,1,2].map(i=>Math.max(a[i]||0,b[i]||0));}}if(o.auDone)COL.auDone=Object.assign(COL.auDone||{},o.auDone);if(o.auBid){COL.auBid=COL.auBid||{};for(const k in o.auBid){const a=COL.auBid[k],b=o.auBid[k];if(!(COL.auDone||{})[k]&&(!a||(b.at||0)>(a.at||0)))COL.auBid[k]=b;}}
   if(o.trDone){COL.trDone=Object.assign(COL.trDone||{},o.trDone);}COL.bbt=Math.max(COL.bbt||0,o.bbt||0);COL.bbtm=Math.max(COL.bbtm||0,o.bbtm||0);if(o.bbl){COL.bbl=COL.bbl||{};for(const k in o.bbl)COL.bbl[k]=Math.max(COL.bbl[k]||0,o.bbl[k]||0);}if(o.bbtd&&(!COL.bbtd||o.bbtd>COL.bbtd))COL.bbtd=o.bbtd;if(!Array.isArray(COL.bbd)&&Array.isArray(o.bbd))COL.bbd=o.bbd;if(o.bbj&&(!COL.bbj||o.bbj.d>COL.bbj.d||(o.bbj.d===COL.bbj.d&&(o.bbj.v||0)>(COL.bbj.v||0))))COL.bbj=o.bbj;if(o.bbr&&(!COL.bbr||o.bbr.d>COL.bbr.d))COL.bbr=o.bbr;COL.boosters=Math.max(COL.boosters||0,o.boosters||0);if((!COL.packs||!COL.packs.length)&&o.packs)COL.packs=o.packs;
   if(o.daily&&(!COL.daily||o.daily>COL.daily))COL.daily=o.daily;if(o.got){COL.got=COL.got||{};for(const k in o.got)COL.got[k]=Math.max(COL.got[k]||0,o.got[k]||0);}
   if(o.rew){COL.rew=COL.rew||{mil:{},all:false};Object.assign(COL.rew.mil,o.rew.mil||{});COL.rew.all=COL.rew.all||o.rew.all;}['wins','cards','members','seen'].forEach(f=>{const src=o[f]||{};COL[f]=COL[f]||{};for(const k in src){if(f==='members')COL[f][k]=Math.max(COL[f][k]||0,src[k]||0);else if(!COL[f][k])COL[f][k]=src[k];}});}
@@ -7117,7 +7117,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=85;
+const APP_V=86;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -7180,7 +7180,7 @@ function adminAct(b,P){
   const advS=r=>((r.c.adv||{})[advKey()]||{}),advT=C.filter(r=>advS(r)[advDay()]).length,advAll=C.reduce((a,r)=>a+Object.keys(advS(r)).length,0);
   const hfG=C.reduce((a,r)=>a+Object.keys(r.c.hfGot||{}).length,0),idP=idPhase(),idCur=(ID.list||[]).filter(x=>x.cyc===idP.c&&!x.hid),idVotes=idCur.reduce((a,x)=>a+Object.keys(x.v||{}).length,0);
   const auL=(AU.list||[]),auOpen=auL.filter(auLive).length,auSold=auL.filter(a=>a.st==='sold').length,auBids=auL.reduce((a,x)=>a+Object.keys(x.nb||{}).length,0);
-  const menu=[['vue','📈 Vue d\'ensemble'],['temps','⏱️ Temps de jeu'],['mj','🎮 Mini-jeux'],['cartes','🃏 Cartes'],['echanges','🔄 Échanges'],['bataille','⚔️ Bataille'],['combat','🥊 Combat'],['pixel','🎨 Pixel'],['manager','🏢 Manager'],['go','📍 GO'],['amis','🎲 Entre amis'],['serie','🔥 Séries'],['evts','🎄 Événements']];
+  const menu=[['vue','📈 Vue d\'ensemble'],['temps','⏱️ Temps de jeu'],['mj','🎮 Mini-jeux'],['cartes','🃏 Cartes'],['echanges','🔄 Échanges'],['bataille','⚔️ Bataille'],['combat','🥊 Combat'],['pixel','🎨 Pixel'],['manager','🏢 Manager'],['go','📍 GO'],['vdr','📜 Roland'],['amis','🎲 Entre amis'],['serie','🔥 Séries'],['evts','🎄 Événements']];
   b.innerHTML=`<style>.adbar{flex:1;height:8px;border-radius:5px;background:#0001;margin:0 8px;overflow:hidden;display:block}.adbar i{display:block;height:100%;background:var(--blue,#2a7de1);border-radius:5px}.adrow{display:flex;align-items:center;font-size:13px;padding:3px 0}.adrow span{width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adrow b{margin-left:auto;min-width:28px;text-align:right}.adcol{display:flex;align-items:flex-end;gap:3px;height:70px}.adcol div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:9px}.adcol i{display:block;width:100%;background:var(--blue,#2a7de1);border-radius:3px 3px 0 0}.adcol em{display:block;height:13px;line-height:13px;margin-top:3px;font-style:normal}
     .adpt{display:grid;grid-template-columns:1fr 62px 62px 66px;gap:2px 6px;font-size:13px;align-items:center}.adpt b{font-size:11px;color:var(--muted)}.adpt span:not(:first-child),.adpt b:not(:first-child){text-align:right}.adpt .me{font-weight:800}.adpt .nm{text-align:left!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .admj{display:grid;grid-template-columns:1fr 44px 44px 46px;gap:3px 6px;font-size:12.5px;align-items:center}.admj b{font-size:11px;color:var(--muted)}.admj>span:not(.nm),.admj>b:not(:first-child){text-align:right}.admj .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admj small{grid-column:1/-1;font-size:11px;color:var(--muted);margin:-2px 0 4px}
@@ -7212,6 +7212,24 @@ function adminAct(b,P){
     ${box('manager','🏢 Gambetta Manager',kpi([[gms.length,'joueurs'],[nf(stars),'étoiles en tout'],[nf(seas),'saisons terminées']])+kpi([[nf(sum('gmClub')),'manifestations'],[nf(sum('gmDeco')),'décos achetées'],[nf(sum('gmEvo')),'évolutions']])+
       `<div class="dsec">Les plus riches (gains de tous les temps)</div>${top(src.filter(r=>r.d.gm),r=>r.d.gm.b||0,v=>gmE(v))}<div class="dsec">Le plus d'étoiles</div>${top(src.filter(r=>r.d.gm),r=>r.d.gm.s||0,v=>nf(v)+' ⭐')}`)}
     ${box('go','📍 Gambetta GO',kpi([[nf(src.reduce((a,r)=>a+(r.d.goc||0),0)),'créatures attrapées'],[src.filter(r=>(r.d.goc||0)>0).length,'joueurs'],[nf(sum('goSh')),'brillantes']])+`<div class="dsec">Les meilleurs chasseurs</div>${top(src,r=>r.d.goc||0)}`)}
+    ${(()=>{const R=C.filter(r=>r.c.vdr||r.c.vdrS||r.c.vdrE),vS=r=>r.c.vdrS||{g:r.c.vdr?1:0,f:0,e:{},c:{},m:{}},K=Object.keys(VDR_ENDS);
+      const games=R.reduce((a,r)=>a+Math.max(vS(r).g||0,r.c.vdr?1:0),0),fin=R.reduce((a,r)=>a+(vS(r).f||0),0),nE=r=>K.filter(k=>(r.c.vdrE||{})[k]).length;
+      const run=R.filter(r=>r.c.vdr&&!r.c.vdr.done&&r.c.vdr.i>=0),uni=K.filter(k=>R.some(r=>(r.c.vdrE||{})[k])).length;
+      const eP=k=>R.filter(r=>(r.c.vdrE||{})[k]).length,eN=k=>R.reduce((a,r)=>a+((vS(r).e||{})[k]||0),0),mE=Math.max(1,...K.map(eN));
+      const ends=K.map(k=>({k,p:eP(k),n:eN(k)})).sort((a,b)=>b.n-a.n||b.p-a.p);
+      const MGN={bouee:'🛟 Lancer de bouée',nages:'🏊 4004 nages',feve:'👑 La fève',sauve:'🛟 Le sauvetage','50m':'⏱️ Le 50 m'};
+      const mg=Object.keys(MGN).map(k=>{let p=0,w=0;R.forEach(r=>{const a=(vS(r).m||{})[k];if(a){p+=a[0]||0;w+=a[1]||0;}});return{k,p,w};});
+      const ch={};R.forEach(r=>{const c=vS(r).c||{};for(const id in c){ch[id]=ch[id]||{};for(const k in c[id])ch[id][k]=(ch[id][k]||0)+c[id][k];}});
+      const stp=[...VDR_STEPS,...VDR_WEIRD].filter(x=>ch[x.id]).map(x=>{const o=ch[x.id],t=Object.values(o).reduce((a,v)=>a+v,0);
+        const L=[...x.ch.map((c,i)=>({t:c.t,n:o[i]||0})),...(VDR_ABS[x.id]?[{t:'🤪 '+VDR_ABS[x.id].t,n:o.a||0}]:[])];
+        return `<details style="margin:3px 0"><summary style="font-size:13px;cursor:pointer"><b>${esc(x.when||'🌀')}</b> · ${esc(x.title)} <span style="color:var(--muted)">(${t})</span></summary>${L.map(c=>row(esc(c.t),c.n,t,pc(c.n,t))).join('')}</details>`;}).join('');
+      const stepT=r=>{const S=r.c.vdr,x=S.weird?VDR_WEIRD.find(w=>w.id===S.weird):VDR_STEPS[S.i];return x?(x.when?x.when+' · ':'')+x.title:'—';};
+      return box('vdr','📜 La vie de Roland',kpi([[R.length,'joueurs'],[nf(games),'parties commencées'],[nf(fin),'parties finies']])+kpi([[uni+' / '+K.length,'fins trouvées par le club'],[R.length?Math.round(R.reduce((a,r)=>a+nE(r),0)/R.length*10)/10:'—','fins par joueur'],[run.length,'parties en cours']])+
+        `<div class="dsec">Les fins (nombre de fois · joueurs qui l'ont)</div>${ends.map(e=>`<div class="adrow"><span>${VDR_ENDS[e.k].e} ${esc(VDR_ENDS[e.k].t)}</span>${bar(e.n,mE)}<b>${e.n} · ${e.p}👤</b></div>`).join('')}`+
+        `<div class="dsec">Les mini-jeux de Roland (gagnés)</div>${mg.map(g=>row(MGN[g.k]+' <small>('+g.p+')</small>',g.w,g.p,g.p?pc(g.w,g.p):'—')).join('')}`+
+        `<div class="dsec">Le plus de fins découvertes</div>${top(R,nE,v=>v+' / '+K.length)}<div class="dsec">Le plus de parties</div>${top(R,r=>vS(r).g||0)}`+
+        `<div class="dsec">Où en sont les parties en cours</div>${run.length?run.map(r=>`<div class="adrow"><span>${esc(r.p.name)}</span><b style="font-weight:600;font-size:12px">${esc(stepT(r))}</b></div>`).join(''):'<p class="asum">Aucune partie en cours.</p>'}`+
+        `<div class="dsec">Les choix des joueurs, étape par étape</div>${stp||'<p class="asum">Pas encore de choix enregistrés (ils sont comptés depuis cette version).</p>'}`);})()}
     ${box('amis','🎲 À plusieurs',kpi([[nf(sum('ptPlay')),'Gambetta Party'],[nf(sum('qqP')),'Qui est-ce ?'],[nf(sum('quizP')),'Quiz du club']])+kpi([[nf(sum('duelW')+sum('duelL')),'duels joués'],[nf(sum('rushP')),'parties de Rush'],[Math.max(0,...src.map(r=>+r.d.sv||0)),'record de Survie']])+
       `<div class="dsec">Les plus gros duellistes</div>${top(C,r=>st(r,'duelW'),v=>v+' victoires')}<div class="dsec">Les rois de la Party</div>${top(C,r=>st(r,'ptWin'),v=>v+' victoires')}`)}
     ${box('serie','🔥 Séries de jours',kpi([[strOn,'séries en cours'],[strOn?Math.round(strAvg*10)/10:'—','jours en moyenne'],[strBest,'record du club']])+`<div class="dsec">Les plus longues séries en cours</div>${top(C,sAlive,v=>v+' 🔥')}`)}
@@ -8175,9 +8193,9 @@ const VDR_STEPS=[
       {t:'⏳ Pas le temps pour l\'instant',h:'Plus tard, peut-être',e:{amb:-5},
        r:"Les aquaphobes repartent. L'idée reste dans un coin de la tête de Roland."}]},
  {id:'famille05',when:'2005',tag:'👨‍👩‍👧 La famille',title:'Trois générations au bord du bassin',if:S=>S.f.famille,
-  text:"Les enfants de Roland s'investissent de plus en plus, et même les petits-enfants commencent à nager au club.",
-  ch:[{t:'🔑 Préparer la relève',h:'Leur confier des responsabilités',e:{ser:10,san:5},f:{releve:1},fr:'Roland prépare la relève avec sa famille',
-       r:"Roland confie des missions à ses enfants. Ils les font… à leur manière, avec beaucoup de selfies."},
+  text:"Christian, le fils de Roland, s'investit de plus en plus au club, et ses deux fils, Ethan et Mathéo, commencent à barboter dans le bassin.",
+  ch:[{t:'🔑 Préparer la relève',h:'Confier des responsabilités à Christian',e:{ser:10,san:5},f:{releve:1},fr:'Roland prépare la relève avec sa famille',
+       r:"Roland confie des missions à Christian. Il les fait… à sa manière, avec beaucoup de selfies."},
       {t:'🙂 Laisser chacun faire comme il veut',h:'Pas de pression',e:{amb:5},
        r:"Chacun aide quand il peut. Les repas de famille parlent quand même beaucoup de piscine."}]},
  {id:'voyage',when:'2006',tag:'🚌 Le voyage',title:'Le voyage du club',
@@ -8326,8 +8344,8 @@ const VDR_STEPS=[
        lose:{e:{amb:15},r:"Roland s'arrête à 25 m pour saluer la foule. On décide que ça compte quand même."}},
       {t:'📣 Donner le départ au sifflet',h:'Le sifflet de son père',e:{amb:10},
        r:"Roland siffle chaque départ avec le sifflet de son père. Il est un peu plus aigu qu'avant."},
-      {t:'👶 Regarder nager ses petits-enfants',h:'Le plus beau des spectacles',e:{amb:15,san:5},
-       r:"Roland regarde ses petits-enfants nager. Il ne chronomètre rien. Il sourit."}]},
+      {t:'👶 Regarder nager Ethan et Mathéo',h:'Ses deux petits-fils',e:{amb:15,san:5},
+       r:"Roland regarde Ethan et Mathéo nager. Il ne chronomètre rien. Il sourit."}]},
  {id:'stan',when:'2023',tag:'🎓 Les 24 h de Stan',title:'Les étudiants ont besoin d\'aide',
   text:"Des étudiants organisent les 24 h de Stan à Nancy et cherchent des bénévoles. Le club peut donner un coup de main.",
   ch:[{t:'🙌 Envoyer une équipe',h:'Le club aide toujours',e:{amb:10,rep:10,san:-5},f:{stan:1},fr:'Le club vient aider aux 24 h de Stan',
@@ -8546,6 +8564,7 @@ function vdChoices(st){const L=st.ch.map((c,i)=>({c,k:String(i)})).filter(x=>!x.
 function vdLoad(){let L=null;try{L=JSON.parse(localStorage.getItem('gg-vdr')||'null');}catch(_){}const C=COL.vdr||null;
   VD=(L&&C)?((C.t||0)>(L.t||0)?C:L):(L||C)||null;if(VD&&!VD.v)VD=null;return VD;}
 function vdSaveLocal(){if(!VD)return;VD.t=Date.now();try{localStorage.setItem('gg-vdr',JSON.stringify(VD));}catch(_){}}
+function vdStat(f){try{const S=COL.vdrS=COL.vdrS||{g:0,f:0,e:{},c:{},m:{}};f(S);}catch(_){}}
 function vdCloud(){if(!VD)return;vdSaveLocal();COL.vdr=JSON.parse(JSON.stringify(VD));VD_N=0;saveCol();}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&VD&&VD_N>0)vdCloud();});
 addEventListener('pagehide',()=>{if(VD&&VD_N>0){try{COL.vdr=JSON.parse(JSON.stringify(VD));}catch(_){}}});
@@ -8566,7 +8585,7 @@ function vdDraw(){const b=$('#vdBody');if(!b)return;b.scrollTop=0;
       <p class="vdhint">📅 De sa jeunesse jusqu'aux 50 ans du club, en 2029. Environ 30 minutes par partie.</p>
       <button class="vdnext" id="vdGo">▶ Commencer la vie de Roland</button>
       <div class="vdfins"><b>Fins découvertes : ${n}/${Object.keys(VDR_ENDS).length}</b><div>${Object.keys(VDR_ENDS).map(k=>`<span class="${E[k]?'ok':''}" title="${E[k]?esc(VDR_ENDS[k].t):'?'}">${E[k]?VDR_ENDS[k].e:'?'}</span>`).join('')}</div></div></div>`;
-    b.querySelector('#vdGo').onclick=()=>{VD=vdNew();VD.i=vdNextIdx(-1);VDV.mode='step';vdSaveLocal();vdDraw();};return;}
+    b.querySelector('#vdGo').onclick=()=>{VD=vdNew();VD.i=vdNextIdx(-1);vdStat(S=>S.g++);VDV.mode='step';vdSaveLocal();vdDraw();};return;}
   if(VDV.mode==='end'){vdDrawEnd(b);return;}
   const st=vdStep();if(!st){VDV.mode='intro';return vdDraw();}
   if(VDV.mode==='mg'){b.innerHTML=vdHead()+`<div class="vdcard" id="vdMg"></div>`;return;}
@@ -8583,9 +8602,9 @@ function vdDraw(){const b=$('#vdBody');if(!b)return;b.scrollTop=0;
     ${VD.log.length?`<div class="vdlog"><b>📜 Déjà vécu</b>${VD.fr.slice(-3).map(x=>`<div>${esc(x[0])} · ${esc(x[1])}</div>`).join('')}</div>`:''}`;
   b.querySelectorAll('[data-vc]').forEach(x=>x.onclick=()=>{if(VDV.busy)return;VDV.busy=1;vdPick(x.dataset.vc);});}
 /* ---- un choix ---- */
-function vdPick(ci){const st=vdStep(),c=ci==='a'?VDR_ABS[st.id]:st.ch[+ci];VDV.busy=0;if(!c)return;const lx=vdChoices(st).find(y=>y.k===ci);if(lx&&lx.lock)return;
+function vdPick(ci){const st=vdStep(),c=ci==='a'?VDR_ABS[st.id]:st.ch[+ci];VDV.busy=0;if(!c)return;const lx=vdChoices(st).find(y=>y.k===ci);if(lx&&lx.lock)return;vdStat(S=>{const o=S.c[st.id]=S.c[st.id]||{};o[ci]=(o[ci]||0)+1;});
   if(c.alt){vdApply(st,c,Object.assign({},c.alt[Math.floor(Math.random()*c.alt.length)]));return;}
-  if(c.mg){VDV.mode='mg';vdDraw();const box=$('#vdMg');setTimeout(()=>{const b=$('#vdBody');if(b&&box)b.scrollTop=Math.max(0,box.offsetTop-b.offsetTop-6);},30);({bouee:vdBouee,nages:vdNages,feve:vdFeve,sauve:vdSauve,'50m':vdCinq}[c.mg]||vdBouee)(box,win=>{vdApply(st,c,win?c.win:c.lose);});return;}
+  if(c.mg){VDV.mode='mg';vdDraw();const box=$('#vdMg');setTimeout(()=>{const b=$('#vdBody');if(b&&box)b.scrollTop=Math.max(0,box.offsetTop-b.offsetTop-6);},30);({bouee:vdBouee,nages:vdNages,feve:vdFeve,sauve:vdSauve,'50m':vdCinq}[c.mg]||vdBouee)(box,win=>{vdStat(S=>{const a=S.m[c.mg]=S.m[c.mg]||[0,0];a[0]++;if(win)a[1]++;});vdApply(st,c,win?c.win:c.lose);});return;}
   vdApply(st,c,c);}
 function vdApply(st,c,o){const S=VD,before=Object.assign({},S.v);
   const E=Object.assign({},o.e||{},vdVal(o.x,S)||{});const rn=o.rnd||c.rnd;if(rn){const ks=['caisse','amb','niv','rep','san'],k=ks[Math.floor(Math.random()*ks.length)];E[k]=(E[k]||0)+(Math.random()<.5?-rn:rn);}
@@ -8604,7 +8623,7 @@ function vdAdvance(){const R=VDV.res;if(R.end){vdFinish(R.end);return;}
   else{j=R.go?vdIdx(R.go):-1;if(j<0||(VDR_STEPS[j].if&&!VDR_STEPS[j].if(VD)))j=vdNextIdx(VD.i);
     if(j>=0&&!R.w&&(VD.wc||0)<3&&VD.n>=3&&Math.random()<.14){const L=VDR_WEIRD.filter(w=>!(VD.wu||[]).includes(w.id));if(L.length){const w=L[Math.floor(Math.random()*L.length)];VD.weird=w.id;VD.wnext=j;VD.wc=(VD.wc||0)+1;VDV.mode='step';vdSaveLocal();vdDraw();return;}}}
   if(j<0){vdFinish('chap1');return;}VD.i=j;VDV.mode='step';vdSaveLocal();vdDraw();}
-function vdFinish(id){VD.done=id;COL.vdrE=COL.vdrE||{};const isNew=!COL.vdrE[id];if(isNew){COL.vdrE[id]=Date.now();
+function vdFinish(id){VD.done=id;vdStat(S=>{if(id!=='chap1')S.f++;S.e[id]=(S.e[id]||0)+1;});COL.vdrE=COL.vdrE||{};const isNew=!COL.vdrE[id];if(isNew){COL.vdrE[id]=Date.now();
     try{if(id==='chap1')grantPack(2,'La vie de Roland : fin de l\'époque 1');else grantPack(3,'La vie de Roland : fin découverte');updBoostBtn();}catch(_){}}
   VDV.isNew=isNew;VDV.mode='end';vdCloud();vdDraw();}
 function vdDrawEnd(b){const id=VD.done,F=id==='chap1'?VDR_CHAP:VDR_ENDS[id]||VDR_CHAP,E=COL.vdrE||{},n=Object.keys(VDR_ENDS).filter(k=>E[k]).length;
@@ -8613,7 +8632,7 @@ function vdDrawEnd(b){const id=VD.done,F=id==='chap1'?VDR_CHAP:VDR_ENDS[id]||VDR
     <div class="vdcard vdtl"><b>📜 La vie de Roland</b>${VD.fr.length?VD.fr.map(x=>`<div><em>${esc(x[0])}</em><span>${esc(x[1])}</span></div>`).join(''):'<div><span>Pas encore de grand moment…</span></div>'}</div>
     <div class="vdcard vdfins"><b>Fins découvertes : ${n}/${Object.keys(VDR_ENDS).length}</b><div>${Object.keys(VDR_ENDS).map(k=>`<span class="${E[k]?'ok':''}">${E[k]?VDR_ENDS[k].e:'?'}</span>`).join('')}</div>
       <button class="vdnext" id="vdAgain">🔁 Rejouer la vie de Roland</button></div>`;
-  b.querySelector('#vdAgain').onclick=()=>{const go=()=>{VD=vdNew();VD.i=vdNextIdx(-1);VDV.mode='step';vdSaveLocal();vdDraw();};
+  b.querySelector('#vdAgain').onclick=()=>{const go=()=>{VD=vdNew();VD.i=vdNextIdx(-1);vdStat(S=>S.g++);VDV.mode='step';vdSaveLocal();vdDraw();};
     if(id==='chap1')confirmSheet('Recommencer depuis le début ?','Ta partie actuelle sera remplacée. Pour la continuer quand la suite sortira, garde-la plutôt.',go);else go();};}
 /* ---- mini-jeu : le lancer de bouée ---- */
 function vdBouee(box,done){let tries=0,hits=0,m=10,dir=1,sw=50,swd=1,raf=0,lock=0,sp=.9;
