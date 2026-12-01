@@ -604,6 +604,116 @@ html.wkend body{background:linear-gradient(180deg,#fff1c9 0%,#ffd99a 60%,#ffc27a
 .vdwho b{font-family:'Lilita One',Fredoka,sans-serif;font-size:21px;display:block;line-height:1.05}.vdwho span{font-size:13px;font-weight:600}
 .vdyear{margin-left:auto;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 10px;text-align:center;box-shadow:0 3px 0 var(--ink)}.vdyear b{font-family:'Lilita One',Fredoka,sans-serif;font-size:20px;display:block;line-height:1.05}.vdyear small{font-size:11px}
 .vdgs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}.vdg{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 6px;font-size:12px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden}.vdg i{display:block;height:6px;border-radius:4px;background:#0001;margin-top:2px;overflow:hidden}.vdg i em{display:block;height:100%;border-radius:4px;transition:width .5s}
+.vdcine{position:relative;display:flex;flex-direction:column;background:#000;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 4px 0 var(--ink)}
+.cnlb{height:16px;background:#000}.cnsub{height:auto;min-height:54px;color:#fff;font-weight:700;font-size:14.5px;text-align:center;padding:8px 12px;line-height:1.3;display:flex;align-items:center;justify-content:center}
+.cnstage{position:relative;height:clamp(330px,calc(100dvh - 290px),420px);overflow:hidden;cursor:pointer}.cnstage.shake{animation:cnshake .4s 3}
+.cnbg{position:absolute;inset:0;transition:background .5s;animation:cnzoom 6s ease-in-out infinite alternate}
+.cnbg::before,.cnbg::after{position:absolute;font-size:34px;opacity:.9}
+.sc-pisc{background:linear-gradient(#bfe9ff 0 52%,#e9f6ff 52% 56%,#2a9fd8 56%),#2a9fd8}.sc-pisc::after{content:'🛟';right:14px;top:30%}.sc-pisc::before{content:'';left:0;right:0;top:66%;height:4px;background:repeating-linear-gradient(90deg,#e63b3b 0 14px,#fff 14px 28px);opacity:.9}
+.sc-salle{background:linear-gradient(#f3e3c3 0 64%,#8a5a34 64%)}.sc-salle::before{content:'📋 🗳️';left:16px;top:18%}.sc-salle::after{content:'🪑🪑🪑';right:10px;bottom:6%;font-size:28px}
+.sc-fete{background:linear-gradient(#5b2a86,#c2448e 70%,#ffb86b)}.sc-fete::before{content:'🎈 🎉 🎊 🎈';left:0;right:0;top:4%;text-align:center}.sc-fete::after{content:'🎂';right:16px;bottom:10%}
+.sc-dehors{background:linear-gradient(#8fd3ff 0 60%,#5cbf5c 60%)}.sc-dehors::before{content:'☀️';right:18px;top:6%}.sc-dehors::after{content:'🌳 🏰 🌳';left:10px;top:44%;font-size:30px}
+.sc-maison{background:repeating-linear-gradient(90deg,#ffe9c7 0 26px,#ffdcae 26px 52px)}.sc-maison::before{content:'🖼️';left:20px;top:14%}.sc-maison::after{content:'🛋️';right:14px;bottom:8%;font-size:40px}
+.sc-esp{background:radial-gradient(circle at 70% 20%,#3b2a7a,#0b0820 70%)}.sc-esp::before{content:'✨ ⭐ ✨ ⭐ ✨';left:0;right:0;top:10%;text-align:center;letter-spacing:10px}.sc-esp::after{content:'🛸';right:20px;top:24%;font-size:46px;animation:rcbob 1s infinite alternate}
+.cnyear{position:absolute;left:10px;top:12px;background:#ffe14d;color:#121a2e;border:3px solid var(--ink);border-radius:12px;padding:4px 10px;transform:translateX(-140%);transition:transform .5s cubic-bezier(.2,1.4,.4,1);max-width:62%}.cnyear.on{transform:none}
+.cnyear b{display:block;font-family:'Lilita One',Fredoka,sans-serif;font-size:20px;line-height:1}.cnyear span{font-size:12px;font-weight:700}
+.cnsigns{position:absolute;left:0;right:0;top:74px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 14px}
+.cnsign{background:#fff;color:#121a2e;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px;box-shadow:0 4px 0 var(--ink);animation:cnsign .45s cubic-bezier(.2,1.6,.4,1) both;max-width:92%;text-align:center}
+.cnsigns.chosen .cnsign:not(.win){animation:cnfall .55s ease-in forwards}.cnsigns.chosen .cnsign.win{background:#ffe14d;transform:scale(1.15);transition:transform .3s;box-shadow:0 0 0 4px #fff,0 0 24px #ffe14d}
+.cnpick{position:absolute;left:50%;top:70px;max-width:88%;transform:translateX(-50%) scale(.3);opacity:0;background:#ffe14d;color:#121a2e;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font-weight:800;font-size:15px;text-align:center;box-shadow:0 4px 0 var(--ink);z-index:3}
+.cnpick.on{animation:cnpk .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.cnact{position:absolute;inset:0;pointer-events:none;z-index:4}.cnact .ac{position:absolute;font-size:30px;line-height:1}
+.ac.kid{bottom:30px;font-size:40px;animation:rcbob .4s infinite alternate}.ac.k1{right:8%}.ac.k2{right:24%;animation-delay:.2s}.ac.k3{left:10%}
+.ac.spl{bottom:110px;left:50%}.ac.spl.r{animation:spR .7s calc(var(--i)*.12s) infinite}.ac.spl.l{animation:spL .7s calc(var(--i)*.15s + .3s) infinite}
+.ac.swm{right:10%;bottom:70px;font-size:38px;animation:rcbob .5s infinite alternate}.ac.swm.help{right:14%}
+.ac.thr{left:55%;bottom:130px;font-size:34px;animation:thr .9s cubic-bezier(.3,.8,.5,1) forwards}
+.ac.bub{left:calc(42% + var(--i)*5%);bottom:30px;animation:bub 1.2s calc(var(--i)*.15s) infinite}
+.ac.wav{bottom:calc(12px + var(--i)*8px);left:calc(var(--i)*25%);font-size:34px;animation:wav 1s calc(var(--i)*.2s) infinite alternate}
+.ac.food{left:calc(50% + 18px);bottom:128px;font-size:34px;animation:munch .35s infinite alternate}.ac.crumb{left:calc(50% + 10px);bottom:118px;font-size:16px;animation:spR .6s calc(var(--i)*.15s) infinite}
+.ac.rain{top:-40px;left:calc(6% + var(--i)*10%);animation:rain 1.3s calc(var(--i)*.13s) linear infinite}
+.ac.disco{left:50%;top:6px;margin-left:-18px;font-size:38px;animation:cnspin 1.5s linear infinite}.ac.note{bottom:calc(60px + var(--i)*24px);left:calc(14% + var(--i)*13%);animation:rcbob .4s calc(var(--i)*.1s) infinite alternate}
+.cnact.a-fete::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,#ff3b8a55,#ffe14d55,#3bd1ff55,#7dff8a55,#ff3b8a55);mix-blend-mode:screen;animation:cnspin 3s linear infinite}
+.ac.zz{left:calc(50% + 30px);bottom:150px;animation:zz 1.5s calc(var(--i)*.5s) infinite}
+.ac.mic{left:calc(50% + 44px);bottom:110px;font-size:30px}.ac.blabla{left:calc(50% + 10px);bottom:178px;font-size:14px;font-weight:800;background:#fff;color:#121a2e;border:2px solid var(--ink);border-radius:12px;padding:3px 8px;animation:rcbob .3s infinite alternate}
+.ac.paper{left:calc(50% - 10px);bottom:120px;font-size:22px;animation:paper 1.2s calc(var(--i)*.2s) infinite}
+.ac.pet{left:20%;bottom:22px;font-size:42px;animation:pet 1.4s ease-in-out infinite alternate}.ac.heart{left:calc(50% - 8px);bottom:170px;font-size:24px;animation:zz 1.2s infinite}
+.ac.ball{left:calc(50% + 50px);bottom:24px;font-size:34px;animation:ball .8s ease-in-out infinite alternate}
+.ac.ride{left:-60px;bottom:30px;font-size:46px;animation:drv 1.4s linear forwards}.ac.drive{left:-80px;bottom:24px;font-size:60px;animation:drv 1.6s linear forwards}
+.ac.flash{left:calc(8% + var(--i)*24%);top:calc(30% + (var(--i) - 2)*(var(--i) - 2)*12px);font-size:30px;animation:flash .5s calc(var(--i)*.18s) infinite alternate}
+.cnact.a-photo::after{content:'';position:absolute;inset:0;background:#fff;animation:flashbg .5s 3}
+.ac.medal{left:calc(50% - 12px);bottom:96px;font-size:30px;animation:rcpop .6s .3s both}
+.ac.ufo{left:50%;top:8px;margin-left:-30px;font-size:56px;animation:rcbob .6s infinite alternate}.ac.beam{left:50%;top:60px;width:120px;margin-left:-60px;bottom:10px;background:linear-gradient(#b9ff8a99,#b9ff8a22);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:flash .4s infinite alternate}
+.ac.crazy{left:calc(50% - 14px);bottom:140px;animation:crazy 1.2s calc(var(--i)*.15s) infinite}
+.rk.throw .rk-arm.r{animation:armthr .5s infinite alternate}.rk.throw .rk-arm.l{transform:rotate(30deg)}
+.rk.dive{animation:dive 1.1s ease-in forwards}.rk.swim{animation:swim 1.4s ease-in-out infinite alternate}.rk.swim .rk-arm.l{animation:cnwave .35s infinite alternate}.rk.swim .rk-arm.r{animation:cnwave .35s .17s infinite alternate}.rk.swim .rk-legs{opacity:.3}
+.rk.munch .rk-top{animation:munchh .35s infinite alternate}.rk.munch .rk-arm.r{transform:rotate(-140deg)}
+.rk.dance{animation:dance .5s ease-in-out infinite alternate}.rk.dance .rk-arm.l{animation:cnwave .5s infinite alternate}.rk.dance .rk-arm.r{animation:cnwave .5s .25s infinite alternate}
+.rk.sleep{transform:rotate(-80deg) translate(-40px,10px);transition:transform .5s}
+.rk.talk .rk-arm.r{animation:armthr .4s infinite alternate}.rk.talk .rk-top{animation:cnlook .8s infinite}
+.rk.pet .rk-arm.l{transform:rotate(40deg)}.rk.pet{animation:cnjump .6s ease-in-out 2}
+.rk.kick .lg.r{animation:cnstep .3s infinite alternate}.rk.kick{animation:cnbounce .3s infinite alternate}
+@keyframes cnpk{from{transform:translateX(-50%) scale(.3);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes spR{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(140px,-30px) scale(1.2);opacity:0}}
+@keyframes spL{from{transform:translate(120px,-20px) scale(.6);opacity:1}to{transform:translate(-20px,10px) scale(1.2);opacity:0}}
+@keyframes thr{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(50px,-90px) rotate(360deg)}100%{transform:translate(105px,45px) rotate(720deg)}}
+@keyframes bub{from{transform:translateY(0);opacity:1}to{transform:translateY(-120px);opacity:0}}
+@keyframes wav{to{transform:translateX(18px)}}
+@keyframes munch{from{transform:rotate(-10deg)}to{transform:rotate(10deg) scale(.85)}}
+@keyframes munchh{to{transform:translateY(3px) scaleY(.96)}}
+@keyframes rain{to{transform:translateY(460px) rotate(200deg)}}
+@keyframes zz{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(30px,-80px) scale(1.3);opacity:0}}
+@keyframes paper{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(calc((var(--i) - 2)*50px),-140px) rotate(240deg);opacity:0}}
+@keyframes pet{to{left:62%}}
+@keyframes ball{from{transform:translateY(0) rotate(0)}to{transform:translateY(-110px) rotate(300deg)}}
+@keyframes drv{to{left:110%}}
+@keyframes flash{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
+@keyframes flashbg{0%,100%{opacity:0}50%{opacity:.8}}
+@keyframes crazy{0%{transform:rotate(0) translate(0,0);opacity:1}100%{transform:rotate(calc(var(--i)*72deg)) translate(80px,0);opacity:0}}
+@keyframes armthr{from{transform:rotate(-60deg)}to{transform:rotate(-170deg)}}
+@keyframes dive{0%{transform:none}40%{transform:translateY(-60px) rotate(-30deg)}100%{transform:translate(40px,140px) rotate(160deg);opacity:.2}}
+@keyframes swim{from{transform:translate(-60px,30px) rotate(-75deg)}to{transform:translate(60px,30px) rotate(-75deg)}}
+@keyframes dance{from{transform:rotate(-10deg) translateY(0)}to{transform:rotate(10deg) translateY(-12px)}}
+.cnthink{position:absolute;left:58%;bottom:186px;font-size:34px;opacity:0;transform:scale(.3);transition:.3s}.cnthink.on{opacity:1;transform:scale(1);animation:rcbob .5s infinite alternate}
+.rk{position:absolute;left:50%;bottom:14px;width:104px;margin-left:-52px;transition:transform .8s ease-in-out}
+.rk .rk-top svg{width:104px;height:auto;display:block;position:relative;z-index:2}.rk .rk-legs{display:block;width:70px;margin:-6px auto 0;position:relative;z-index:1}
+.rk-arm{position:absolute;top:96px;width:16px;height:52px;z-index:3;transform-origin:50% 6px;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}.rk-arm.l{left:2px}.rk-arm.r{right:2px}
+.rk-arm i{display:block;width:100%;height:100%;border:3.5px solid var(--ink);border-radius:9px;background:linear-gradient(#e0217a 0 34%,#f2c2a6 34%)}
+.rk .lg{transform-box:fill-box;transform-origin:50% 0}
+.rk.walk .lg.l{animation:cnstep .3s infinite alternate}.rk.walk .lg.r{animation:cnstep .3s infinite alternate-reverse}.rk.walk{animation:cnbounce .3s infinite alternate}
+.rk.walk.in{animation:cnin .9s ease-out both,cnbounce .3s infinite alternate}.rk.walk.out{animation:cnout .6s ease-in both}
+.rk.walk .rk-arm.l{animation:cnswing .3s infinite alternate}.rk.walk .rk-arm.r{animation:cnswing .3s infinite alternate-reverse}
+.rk.think .rk-arm.r{transform:rotate(150deg)}.rk.think .rk-top{animation:cnlook 1.2s ease-in-out infinite}
+.rk.point .rk-arm.r{transform:rotate(-200deg)}.rk.point .rk-arm.l{transform:rotate(20deg)}
+.rk.cheer{animation:cnjump .45s ease-in-out 3}.rk.cheer .rk-arm.l{transform:rotate(160deg)}.rk.cheer .rk-arm.r{transform:rotate(-160deg)}
+.rk.slump{transform:translateY(8px)}.rk.slump .rk-top{transform:rotate(-8deg) translateY(4px);transition:.4s}.rk.slump .rk-arm.l{transform:rotate(12deg)}.rk.slump .rk-arm.r{transform:rotate(-12deg)}
+.rk.spin{animation:cnspin .8s ease-in-out 2}.rk.spin .rk-arm.l{transform:rotate(100deg)}.rk.spin .rk-arm.r{transform:rotate(-100deg)}
+.rk.wave .rk-arm.r{animation:cnwave .4s infinite alternate}
+.cnfx{position:absolute;left:50%;bottom:120px;width:0;height:0;z-index:4}.cnfx span{position:absolute;font-size:26px;font-weight:900;white-space:nowrap;animation:cnburst 1.4s cubic-bezier(.2,1,.4,1) both}.cnfx span.tx{font-size:20px;color:#fff;text-shadow:0 2px 0 #000,0 0 6px #000}
+.cntitle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000d;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s;z-index:6;text-align:center}.cntitle.on{opacity:1}
+.cntitle small{font-size:14px;opacity:.8}.cntitle b{font-family:'Lilita One',Fredoka,sans-serif;font-size:34px;color:#ffe14d;letter-spacing:2px;animation:rcpop .7s cubic-bezier(.2,1.6,.4,1) both}.cntitle span{font-weight:800;letter-spacing:3px;font-size:13px;margin-top:6px}
+.vdcine .rcskip{position:absolute;right:8px;top:8px;z-index:8}
+.rcskip{font:inherit;font-weight:800;font-size:13px;color:#121a2e;background:#ffe14d;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
+.rcune{position:absolute;left:50%;top:50px;width:min(92%,330px);transform:translateX(-50%) rotate(-200deg) scale(.2);opacity:0;pointer-events:none;background:#fff;color:#121a2e;border:3px solid var(--ink);border-radius:10px;padding:12px;text-align:center;box-shadow:0 8px 0 #0007;z-index:7}
+.rcune.on{animation:rcspin .8s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:auto}
+.rcune p{margin:0;font-weight:800;font-size:13px;opacity:.7}.rcune h4{font-family:Georgia,serif;font-size:20px;margin:8px 0;line-height:1.2}.rcune span{font-size:12.5px;font-weight:700;opacity:.75}.rcune .vdnext{margin-top:10px}
+.rchint{text-align:center;font-size:12px;color:#fff;opacity:.6;margin:0;padding:0 0 6px}
+@keyframes rcpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes rcbob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@keyframes rcspin{from{transform:translateX(-50%) rotate(-200deg) scale(.2);opacity:0}to{transform:translateX(-50%) rotate(-2deg) scale(1);opacity:1}}
+@keyframes cnzoom{from{transform:scale(1)}to{transform:scale(1.06) translateX(-6px)}}
+@keyframes cnstep{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes cnswing{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+@keyframes cnbounce{to{margin-bottom:5px}}
+@keyframes cnin{from{transform:translateX(-260px)}to{transform:none}}
+@keyframes cnout{to{transform:translateX(300px)}}
+@keyframes cnlook{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(7deg)}}
+@keyframes cnjump{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+@keyframes cnspin{to{transform:rotate(360deg)}}
+@keyframes cnwave{from{transform:rotate(-150deg)}to{transform:rotate(-190deg)}}
+@keyframes cnsign{from{transform:translateY(-30px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes cnfall{to{transform:translateY(160px) rotate(25deg);opacity:0}}
+@keyframes cnburst{0%{transform:translate(-50%,0) scale(.3);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + cos(var(--a))*var(--d)),calc(sin(var(--a))*var(--d) - 40px)) scale(1.1);opacity:0}}
+@keyframes cnshake{0%,100%{transform:none}25%{transform:translate(-6px,3px)}75%{transform:translate(6px,-3px)}}
 .vdcard{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;box-shadow:0 4px 0 var(--ink);margin-bottom:12px}
 .vdcard h3{font-family:'Lilita One',Fredoka,sans-serif;font-size:21px;margin:4px 0 6px}.vdtxt{margin:0 0 10px;font-size:15.5px;line-height:1.4}
 .vdtag{display:inline-block;background:#ffe14d;border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:700;padding:2px 9px;margin-bottom:4px}
@@ -7117,7 +7227,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=86;
+const APP_V=87;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -8578,7 +8688,7 @@ function openVdr(){vdLoad();VDV={mode:VD&&VD.i>=0?(VD.done?'end':'step'):'intro'
   show('vdr');vdDraw();}
 function vdHead(){const S=VD,st=vdStep();const g=Object.keys(VDR_G).filter(k=>k!=='ser').map(k=>{const G=VDR_G[k];return `<div class="vdg">${G[0]} ${G[1]}<i><em style="width:${S.v[k]}%;background:${G[2]}"></em></i></div>`;}).join('');
   return `<div class="vdtop"><div class="vdav">${avatar(CHARS.roland.look,{viewBox:'30 20 140 140'})}</div><div class="vdwho"><b>Roland</b><span>${st?esc(st.tag):''}</span></div><div class="vdyear"><b>${st?esc(st.when):'—'}</b><small>Étape ${S.n+1}</small></div></div><div class="vdgs">${g}</div>`;}
-function vdDraw(){const b=$('#vdBody');if(!b)return;b.scrollTop=0;
+function vdDraw(){const b=$('#vdBody');if(!b)return;b.scrollTop=0;if(VDV.mode==='recap')VDV.mode=VD&&VD.done?'end':'step';
   if(VDV.mode==='intro'){const E=COL.vdrE||{},n=Object.keys(VDR_ENDS).filter(k=>E[k]).length;
     b.innerHTML=`<div class="vdcard vdintro"><div class="vdbig">${avatar(CHARS.roland.look,{viewBox:'30 20 140 140'})}</div><h3>La vie de Roland</h3>
       <p>Fils de maître-nageur, Roland va créer le Club Gambetta… ou pas ! À toi de faire ses choix, année après année. Chaque décision compte, et elles ne sont pas toujours évidentes.</p>
@@ -8611,21 +8721,130 @@ function vdApply(st,c,o){const S=VD,before=Object.assign({},S.v);
   for(const k in E)S.v[k]=vdClamp((S.v[k]||0)+E[k]);const wasW=!!S.weird;if(wasW){S.wu=S.wu||[];S.wu.push(S.weird);S.weird=null;}
   for(const k in (o.f||{})){if(o.f[k])S.f[k]=o.f[k];else delete S.f[k];}
   const r=vdVal(o.r,S)||'',fr=vdVal(o.fr,S);if(fr)S.fr.push([st.when,fr]);
-  vdTick(S,S.i);S.log.push([st.id,c.t]);S.n++;VD_N++;
+  vdTick(S,S.i);const LG=[st.id,c.t,null,wasW?'w':c===VDR_ABS[st.id]?'a':c.mg?(o===c.win?'mw':'ml'):'',fr||''];S.log.push(LG);S.n++;VD_N++;
   let end=vdVal(o.end||c.end,S)||null;
   if(!end&&st.after)end=st.after(S);if(!end&&S.v.san<=0)end='chevres';
-  const d=Object.keys(VDR_G).filter(k=>k!=='ser'&&S.v[k]!==before[k]).map(k=>[k,S.v[k]-before[k]]);
+  const d=Object.keys(VDR_G).filter(k=>k!=='ser'&&S.v[k]!==before[k]).map(k=>[k,S.v[k]-before[k]]);LG[2]=d;
   const ev=!end&&Math.random()<.35?VDR_EVENTS[Math.floor(Math.random()*VDR_EVENTS.length)]:'';
   VDV.res={pick:'Tu as choisi : '+c.t.replace(/^\S+\s/,''),r:esc(r),d,fr,end,ev:esc(ev),go:o.go||c.go||null,w:wasW};
   if(end){S.done=end;}VDV.mode='res';vdSaveLocal();if(end||VD_N>=4)vdCloud();vdDraw();}
+/* ---------- 📺 Le récap drôle entre les époques (personnalisé avec les choix faits, on peut le passer) ---------- */
+const VDR_RC={
+  caisse:{up:['💰 Gégé recompte les billets deux fois, juste pour le plaisir.','💰 La caisse fait « ding ! ». Joli bruit.','💰 Le trésorier sourit. C\'est rare.'],dn:['💸 La caisse fait « aïe ».','💸 Gégé cache la calculatrice.','💸 Le portefeuille du club pleure un peu.']},
+  amb:{up:['😊 Ambiance de folie au bord du bassin !','😊 Même le maître-nageur danse.','😊 Les bénévoles chantent sous la douche.'],dn:['😒 Ambiance… disons « studieuse ».','😒 Quelques bonnets de bain font la tête.','😒 Le bord du bassin est un peu froid ce jour-là.']},
+  niv:{up:['🏊 Les nageurs vont plus vite que les canards.','🏊 Les chronos tombent comme des mouches.','🏊 Même les brassards ont progressé.'],dn:['🐢 Le niveau coule un peu.','🐢 Quelques nageurs confondent crawl et noyade.','🐢 Le chrono préfère ne rien dire.']},
+  rep:{up:['🏛️ Toute la Moselle en parle !','🏛️ Le maire veut une photo avec Roland.','🏛️ Le Républicain Lorrain prépare un article.'],dn:['🙈 Le Républicain Lorrain a vu ça…','🙈 On en parle au marché. Pas en bien.','🙈 Le club fait profil bas pendant un moment.']},
+  san:{up:['❤️ Roland respire enfin.','❤️ Roland dort plus de 4 heures. Un record.'],dn:['🩹 Le dos de Roland a fait « crac ».','🩹 Roland boit un café. Puis un deuxième. Puis un dixième.','🩹 Les cernes de Roland ont leurs propres cernes.']},
+  a:['🤪 Personne n\'a compris pourquoi. Même pas Roland.','🤪 Une idée validée par… personne.','🤪 Le comité directeur cherche encore l\'explication.','🤪 Un moment de folie que le club n\'oubliera jamais.'],
+  w:['🌀 Et puis, sans prévenir, c\'est arrivé.','🌀 Personne n\'en parle aux AG, mais tout le monde s\'en souvient.','🌀 Un jour vraiment très, très bizarre.'],
+  mw:['🎮 Mini-jeu réussi ! Roland fait semblant que c\'était facile.','🎮 Réussi du premier coup. Enfin, presque.'],
+  ml:['🎮 Mini-jeu raté… mais avec beaucoup de style.','🎮 Raté. On dira que c\'était fait exprès.'],
+  rien:['🤷 Rien n\'a changé. Mais c\'était un beau moment.','🤷 Un choix discret, comme Roland le matin avant son café.'],
+  une:{caisse:['« GAMBETTA, LE CLUB LE PLUS RICHE DE METZ ? »','« LA CAISSE DÉBORDE, GÉGÉ AUSSI »'],amb:['« LE CLUB OÙ L\'ON RIT LE PLUS FORT »','« À GAMBETTA, MÊME LES BOUÉES SOURIENT »'],niv:['« LES NAGEURS DE GAMBETTA PLUS RAPIDES QUE LA MOSELLE »','« ROLAND FABRIQUE DES CHAMPIONS »'],rep:['« ROLAND, L\'HOMME QUE TOUT METZ CONNAÎT »','« GAMBETTA, LA FIERTÉ DE LA MOSELLE »'],san:['« ROLAND EN PLEINE FORME, LES MÉDECINS INTRIGUÉS »'],
+    low:{caisse:'« LE CLUB COMPTE SES PIÈCES JAUNES »',amb:'« AMBIANCE GLACIALE AU BORD DU BASSIN »',niv:'« LES CANARDS NAGENT PLUS VITE QUE LES ADHÉRENTS »',rep:'« GAMBETTA ? JAMAIS ENTENDU PARLER »',san:'« ROLAND TIENT DEBOUT GRÂCE AU CAFÉ »'}}};
+function vdRcPick(L,seed){return L[parseInt(hsh(String(seed)),10)%L.length]||L[0];}
+function vdRecapData(S,kind){
+  const from=kind==='end'?0:(S.rcpAt||0),log=(S.log||[]).slice(from),idx={};VDR_STEPS.forEach((x,i)=>idx[x.id]=i);
+  const M=log.map((e,k)=>{const [id,t,d,ty,fr]=e;const st=VDR_STEPS[idx[id]]||VDR_WEIRD.find(w=>w.id===id)||{};let when=st.when;if(!when){for(let q=from+k;q>=0;q--){const x=VDR_STEPS[idx[(S.log[q]||[])[0]]];if(x&&x.when){when=x.when;break;}}}
+    const dd=d||[],big=dd.slice().sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
+    let sc=(ty==='w'?6:ty==='a'?5:ty?4:0)+(fr?3:0)+dd.reduce((a,x)=>a+Math.abs(x[1]),0)/8;if(['e2','e3'].includes(id)||/^▶/.test(t||''))sc=-9;
+    const sd=(S.seed||'')+id+k;let com=ty&&VDR_RC[ty]?vdRcPick(VDR_RC[ty],sd):big?vdRcPick(VDR_RC[big[0]][big[1]>0?'up':'dn'],sd):vdRcPick(VDR_RC.rien,sd);
+    const em=((st.tag||'').match(/^\S+/)||['📅'])[0];
+    const opts=(st.ch||[]).map(c=>c.t).concat(VDR_ABS[id]?[VDR_ABS[id].t]:[]);return{k,id,sc,when:when||'',em,t:(t||'').replace(/^\S+\s/,''),raw:t||'',opts,dd,tag:st.tag||'',ty,com,fr,title:st.title||''};});
+  const n=kind==='end'?7:5;const top=M.filter(x=>x.sc>-1).sort((a,b)=>b.sc-a.sc).slice(0,n).sort((a,b)=>a.k-b.k);
+  const v0=kind==='end'?VDR_START:(S.rv||VDR_START),v1=S.v;
+  const ks=['caisse','amb','niv','rep','san'],dv=k=>(v1[k]||0)-(v0[k]||0),hi=ks.slice().sort((a,b)=>dv(b)-dv(a))[0],lo=ks.slice().sort((a,b)=>v1[a]-v1[b])[0];
+  const une=(v1[lo]<25||dv(hi)<=0)?VDR_RC.une.low[lo]:vdRcPick(VDR_RC.une[hi],S.seed+kind);
+  return{top,v0,v1,une,nAll:log.length,nAbs:log.filter(e=>e[3]==='a').length,nW:log.filter(e=>e[3]==='w').length,nMg:log.filter(e=>(e[3]||'')[0]==='m').length};}
+function vdScene(x){const T=(x.tag||'')+' '+(x.title||'');if(x.ty==='w')return 'esp';
+  if(/Assemblée|AG|assurance|statuts|élection|présidence|président|caisse|Qualité|projet|fondation|fédération|Associations/i.test(T))return 'salle';
+  if(/fête|Noël|galette|Messine|mascotte|50 ans|photos|buvette|Téléthon/i.test(T))return 'fete';
+  if(/Moselle|voyage|Colonie|formation|Stan|UFOLEP|forme|2020/i.test(T))return 'dehors';
+  if(/Enfance|Métier/i.test(T))return 'maison';return 'pisc';}
+function vdRolandHTML(){return `<div class="rk" id="rcK"><div class="rk-arm l"><i></i></div><div class="rk-arm r"><i></i></div><div class="rk-top">${avatar(CHARS.roland.look,{viewBox:'0 0 200 234'})}</div>
+  <svg class="rk-legs" viewBox="0 0 100 70"><path d="M18 2 H82 V26 H54 L50 16 L46 26 H18 Z" fill="#2a7de1" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+   <g class="lg l"><path d="M30 24 V58" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M30 24 V58" stroke="#f2c2a6" stroke-width="7" stroke-linecap="round"/><ellipse cx="25" cy="62" rx="12" ry="6" fill="${INK}"/></g>
+   <g class="lg r"><path d="M70 24 V58" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M70 24 V58" stroke="#f2c2a6" stroke-width="7" stroke-linecap="round"/><ellipse cx="75" cy="62" rx="12" ry="6" fill="${INK}"/></g></svg></div>`;}
+/* chaque choix a sa petite scène : on regarde les mots du choix (bataille d'eau, galette, discours…) */
+const VD_ACTS=[
+ ['eau',/bataille d.eau|arros|pistolet à eau|toboggan|éclabouss/i],
+ ['bouee',/bouée/i],['plonge',/plong|sauvet|intervenir|secour|repêch/i],
+ ['nage',/nag|crawl|brasse|longueur|50 m|4004|piscine avec|traversée|bassin|eau glacée|baignade/i],
+ ['mange',/galette|fève|barbecue|saucisse|gâteau|repas|manger|buffet|café|pizza|chocolat|bière|buvette|apéro|bar\b/i],
+ ['argent',/€|argent|caisse|subvention|sponsor|vendre|payer|loto|billet|prix|tarif|cotisation|banque|placer/i],
+ ['discours',/discours|AG\b|réunion|vote|élection|statuts|comptes|dossier|écrire|lettre|mairie|livre|règlement|formation|diplôme|président|organiser|annonce|affiche/i],
+ ['fete',/fête|danse|\bdisco\b|musique|karaoké|spectacle|gala|soirée|concert|chant|ballet|défil/i],
+ ['dodo',/sieste|dormir|repos|vacances|soleil|retraite|transat|tranquille|lac/i],
+ ['animal',/canard|phoque|poisson|grenouille|chèvre|chien|chat|requin|dauphin/i],
+ ['ballon',/foot|ballon|rugby|water-polo|tournoi|match|compétition|hockey/i],
+ ['velo',/vélo|aquabike|bike/i],['bus',/voyage|bus|grotte|paris|train|center parcs|colonie|colo/i],
+ ['photo',/photo|télé|caméra|journal|exposition/i],['bebe',/bébé|enfant|médaille|petits|gamin|aqua récré/i]];
+function vdAct(x){if(x.ty==='w')return 'ovni';const T=(x.raw||x.t)+' ';for(const [k,re] of VD_ACTS)if(re.test(T))return k;const T2=x.title||'';for(const [k,re] of VD_ACTS)if(re.test(T2))return k;return x.ty==='a'?'fou':'';}
+function vdActHTML(a,x){const AN=((x.raw||'').match(/canard|phoque|poisson|grenouille|chèvre|requin|dauphin/i)||['canard'])[0].toLowerCase(),AE={canard:'🦆',phoque:'🦭',poisson:'🐟',grenouille:'🐸','chèvre':'🐐',requin:'🦈',dauphin:'🐬'}[AN]||'🦆';
+  const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  switch(a){
+  case 'eau':return `<span class="ac kid k1">🧒</span><span class="ac kid k2">👧</span>${R(7,i=>`<span class="ac spl r" style="--i:${i}">💦</span>`)}${R(5,i=>`<span class="ac spl l" style="--i:${i}">💦</span>`)}`;
+  case 'bouee':return `<span class="ac swm">🏊</span><span class="ac thr">🛟</span>`;
+  case 'plonge':return `<span class="ac swm help">🙋</span>${R(5,i=>`<span class="ac bub" style="--i:${i}">🫧</span>`)}`;
+  case 'nage':return R(4,i=>`<span class="ac wav" style="--i:${i}">🌊</span>`);
+  case 'mange':{const f=/galette|fève/i.test(x.raw)?'🥧':/saucisse|barbecue/i.test(x.raw)?'🌭':/bière|buvette|bar|apéro/i.test(x.raw)?'🍺':/café/i.test(x.raw)?'☕':/gâteau/i.test(x.raw)?'🎂':'🍕';return `<span class="ac food">${f}</span>${R(4,i=>`<span class="ac crumb" style="--i:${i}">✨</span>`)}`;}
+  case 'argent':return R(9,i=>`<span class="ac rain" style="--i:${i}">${i%3?'💶':'💰'}</span>`);
+  case 'fete':return `<span class="ac disco">🪩</span>${R(6,i=>`<span class="ac note" style="--i:${i}">${i%2?'🎵':'🎶'}</span>`)}`;
+  case 'dodo':return R(3,i=>`<span class="ac zz" style="--i:${i}">💤</span>`);
+  case 'discours':return `<span class="ac mic">🎤</span><span class="ac blabla">Bla bla bla…</span>${R(5,i=>`<span class="ac paper" style="--i:${i}">📄</span>`)}`;
+  case 'animal':return `<span class="ac pet">${AE}</span><span class="ac heart">❤️</span>`;
+  case 'ballon':return `<span class="ac ball">${/rugby/i.test(x.raw)?'🏉':/water|polo/i.test(x.raw)?'🤽':'⚽'}</span>`;
+  case 'velo':return `<span class="ac ride">🚴</span>`;
+  case 'bus':return `<span class="ac drive">🚌</span>`;
+  case 'photo':return R(4,i=>`<span class="ac flash" style="--i:${i}">📸</span>`);
+  case 'bebe':return `<span class="ac kid k1">👶</span><span class="ac kid k2">🧒</span><span class="ac kid k3">👧</span>${/médaille/i.test(x.raw)?'<span class="ac medal">🏅</span>':''}`;
+  case 'ovni':return `<span class="ac ufo">🛸</span><span class="ac beam"></span>`;
+  case 'fou':return R(5,i=>`<span class="ac crazy" style="--i:${i}">${['🤪','❓','💫','❗','🌀'][i]}</span>`);
+  default:return '';}}
+function vdRecap(kind,then){const S=VD,b=$('#vdBody');if(!b||!S){then();return;}
+  const R=vdRecapData(S,kind),mark=()=>{S.rcp=Object.assign(S.rcp||{},{[kind]:1});S.rcpAt=S.log.length;S.rv=Object.assign({},S.v);vdSaveLocal();};
+  if(!R.top.length){mark();then();return;}
+  VDV.mode='recap';const EP={e2:'ÉPISODE 1 · LA JEUNESSE',e3:'ÉPISODE 2 · L\'EXPANSION',end:'L\'INTÉGRALE'}[kind];
+  const M=R.top,GE={caisse:'💰',amb:'😊',niv:'🏊',rep:'🏛️',san:'❤️'};
+  b.scrollTop=0;b.innerHTML=`<div class="vdcine"><div class="cnlb"></div>
+    <div class="cnstage" id="cnSt"><div class="cnbg" id="cnBg"></div><div class="cnyear" id="cnY"></div><div class="cnpick" id="cnP"></div>
+      ${vdRolandHTML()}<div class="cnact" id="cnA"></div><div class="cnfx" id="cnFx"></div>
+      <div class="cntitle on" id="cnT"><small>📺 Précédemment dans…</small><b>LA VIE DE ROLAND</b><span>${EP}</span></div>
+      <div class="rcune" id="rcU"><p>📰 À la une du journal</p><h4>${esc(R.une)}</h4><span>${R.nAll} choix${R.nAbs?` · ${R.nAbs} 🤪`:''}${R.nW?` · ${R.nW} 🌀`:''}${R.nMg?` · ${R.nMg} 🎮`:''}</span><button class="vdnext" id="rcGo">${kind==='end'?'Voir la fin ▶':'▶ Continuer la vie de Roland'}</button></div>
+      <button class="rcskip" id="rcSkip">⏭️ Passer</button></div>
+    <div class="cnlb cnsub" id="cnSub"></div><p class="rchint" id="rcH">Touche l'écran pour accélérer</p></div>`;
+  const $$=q=>b.querySelector(q),K=$$('#rcK'),BG=$$('#cnBg'),Y=$$('#cnY'),P=$$('#cnP'),A=$$('#cnA'),FX=$$('#cnFx'),SUB=$$('#cnSub'),ST=$$('#cnSt');
+  let sp=1,done=0,tms=[];const at=(ms,f)=>{tms.push(setTimeout(()=>{if(!done&&document.body.contains(K))f();},ms/sp));};
+  const pose=c=>{K.className='rk '+c;};
+  const burst=L=>{FX.innerHTML=L.map((e,i)=>`<span class="tx" style="--a:${(i/L.length)*360}deg;--d:${55+Math.random()*40}px;animation-delay:${i*40}ms">${e}</span>`).join('');};
+  const POSE={eau:'throw',bouee:'throw',plonge:'dive',nage:'swim',mange:'munch',argent:'cheer',fete:'dance',dodo:'sleep',discours:'talk',animal:'pet',ballon:'kick',velo:'cheer',bus:'wave',photo:'cheer',bebe:'cheer',ovni:'spin',fou:'spin'};
+  const shot=k=>{const x=M[k];if(!x){finale();return;}
+    const a=vdAct(x);BG.className='cnbg sc-'+(a==='ovni'?'esp':a==='nage'||a==='plonge'||a==='bouee'||a==='eau'?'pisc':vdScene(x));ST.classList.toggle('shake',a==='ovni');FX.innerHTML='';SUB.textContent='';A.className='cnact a-'+a;A.innerHTML='';
+    Y.innerHTML=`<b>${esc(x.when)}</b><span>${esc(x.title||'')}</span>`;Y.classList.remove('on');void Y.offsetWidth;Y.classList.add('on');
+    P.innerHTML=esc(x.raw||x.t);P.classList.remove('on');void P.offsetWidth;P.classList.add('on');
+    pose('walk in');
+    at(380,()=>{A.innerHTML=vdActHTML(a,x);pose(POSE[a]||'think');try{sfx('pop');}catch(_){}});
+    at(1500,()=>{const up=(x.dd||[]).filter(d=>d[1]>0),dn=(x.dd||[]).filter(d=>d[1]<0);
+      if(!POSE[a]||a==='fou')pose(up.length>=dn.length?'cheer':'slump');
+      burst([...up.map(d=>GE[d[0]]+'⬆'),...dn.map(d=>GE[d[0]]+'⬇')].slice(0,5));SUB.textContent=x.com+(x.fr?'  ·  📜 '+x.fr:'');});
+    at(3000,()=>shot(k+1));};
+  const finale=()=>{BG.className='cnbg sc-fete';Y.classList.remove('on');P.classList.remove('on');A.innerHTML='';SUB.textContent='';pose('cheer');burst(['🎉','🎊','⭐','🏆','🎈','✨']);
+    $$('#rcU').classList.add('on');$$('#rcH').style.visibility='hidden';try{sfx('ok');}catch(_){}};
+  const fin=()=>{if(done)return;done=1;tms.forEach(clearTimeout);mark();then();};
+  $$('#rcSkip').onclick=e=>{e.stopPropagation();fin();};
+  ST.onclick=e=>{if(e.target.closest('#rcGo')||e.target.closest('#rcSkip'))return;if(sp<3){sp=3;$$('#rcH').textContent='⏩ Accéléré';}};
+  $$('#rcGo').onclick=e=>{e.stopPropagation();fin();};
+  BG.className='cnbg sc-pisc';pose('wave');
+  at(1200,()=>{$$('#cnT').classList.remove('on');shot(0);});}
 function vdAdvance(){const R=VDV.res;if(R.end){vdFinish(R.end);return;}
   let j=-1;if(R.w&&VD.wnext!=null){j=VD.wnext;VD.wnext=null;}
   else{j=R.go?vdIdx(R.go):-1;if(j<0||(VDR_STEPS[j].if&&!VDR_STEPS[j].if(VD)))j=vdNextIdx(VD.i);
     if(j>=0&&!R.w&&(VD.wc||0)<3&&VD.n>=3&&Math.random()<.14){const L=VDR_WEIRD.filter(w=>!(VD.wu||[]).includes(w.id));if(L.length){const w=L[Math.floor(Math.random()*L.length)];VD.weird=w.id;VD.wnext=j;VD.wc=(VD.wc||0)+1;VDV.mode='step';vdSaveLocal();vdDraw();return;}}}
-  if(j<0){vdFinish('chap1');return;}VD.i=j;VDV.mode='step';vdSaveLocal();vdDraw();}
+  if(j<0){vdFinish('chap1');return;}VD.i=j;VDV.mode='step';vdSaveLocal();
+  const eid=VDR_STEPS[j]&&VDR_STEPS[j].id;if((eid==='e2'||eid==='e3')&&!(VD.rcp||{})[eid]){vdRecap(eid,()=>{VDV.mode='step';vdDraw();});return;}vdDraw();}
 function vdFinish(id){VD.done=id;vdStat(S=>{if(id!=='chap1')S.f++;S.e[id]=(S.e[id]||0)+1;});COL.vdrE=COL.vdrE||{};const isNew=!COL.vdrE[id];if(isNew){COL.vdrE[id]=Date.now();
     try{if(id==='chap1')grantPack(2,'La vie de Roland : fin de l\'époque 1');else grantPack(3,'La vie de Roland : fin découverte');updBoostBtn();}catch(_){}}
-  VDV.isNew=isNew;VDV.mode='end';vdCloud();vdDraw();}
+  VDV.isNew=isNew;vdCloud();if(!(VD.rcp||{}).end&&(VD.log||[]).length>=4){vdRecap('end',()=>{VDV.mode='end';vdDraw();});return;}VDV.mode='end';vdDraw();}
 function vdDrawEnd(b){const id=VD.done,F=id==='chap1'?VDR_CHAP:VDR_ENDS[id]||VDR_CHAP,E=COL.vdrE||{},n=Object.keys(VDR_ENDS).filter(k=>E[k]).length;
   b.innerHTML=`<div class="vdcard vdend"><div class="vdbigE">${F.e}</div><h3>${esc(F.t)}</h3><p class="vdtxt">${esc(F.d)}</p>
       ${VDV.isNew?`<span class="vdbadge">${id==='chap1'?'🎁 +1 booster de 2 cartes':'✨ Nouvelle fin découverte ! 🎁 +1 booster de 3 cartes'}</span>`:''}</div>
