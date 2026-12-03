@@ -2200,12 +2200,12 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
   // Un même joueur peut avoir le jeu ouvert sur 2 appareils (téléphone + PC). Le droit d'écrire suit le dernier appareil connecté :
   // avant chaque écriture (et en revenant dans l'appli), cet appareil reprend la main, sinon ses écritures étaient refusées.
   GG.claim=force=>{if(!GG.pid||!GG.code||!auth.currentUser)return Promise.resolve();const t=Date.now();if(!force&&GG._clp&&t-(GG._cl||0)<20000)return GG._clp;
-    GG._cl=t;GG._clp=fs.doc('owners/'+GG.pid).set({uid:auth.currentUser.uid,code:GG.code}).catch(()=>{});return GG._clp;};
+    GG._cl=t;GG._clp=fs.doc('owners/'+GG.pid).set({uid:auth.currentUser.uid,code:GG.code}).then(()=>{GG._clErr='';},e=>{GG._clErr=(e&&e.code)||'erreur';});return GG._clp;};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')READY.then(ok=>{if(ok)GG.claim(true);});});
   setTimeout(()=>{const RO=/^(listen|bids|fetch|watch|cid|duels$|push$|done$)/;
     ['trades','ideas','auc','chat','duels','actions','bounty','events','tourn','battles'].forEach(k=>{const o=GG[k];if(!o||typeof o!=='object')return;
       Object.keys(o).forEach(f=>{const fn=o[f];if(typeof fn!=='function'||RO.test(f))return;
-        o[f]=async(...a)=>{await GG.claim();try{return await fn.apply(o,a);}catch(e){if(e&&e.code==='permission-denied'){await GG.claim(true);return await fn.apply(o,a);}throw e;}};});});},0);
+        o[f]=async(...a)=>{await GG.claim();try{return await fn.apply(o,a);}catch(e){if(e&&e.code==='permission-denied'){await GG.claim(true);try{return await fn.apply(o,a);}catch(e2){try{window.ggErr&&window.ggErr(k+'.'+f,e2);}catch(_){}throw e2;}}try{window.ggErr&&window.ggErr(k+'.'+f,e);}catch(_){}throw e;}};});});},0);
 
   // Échanges de cartes entre joueurs
   GG.trades={
@@ -2221,7 +2221,7 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
     listen(c,cb){return fs.collection('ideas').where('cyc','in',[c-1,c]).onSnapshot(q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});},
     add(o){return fs.collection('ideas').add(Object.assign({pid:GG.pid,name:GG.name,at:Date.now(),v:{},hid:false,done:false},o));},
     del(id){return fs.doc('ideas/'+id).delete();},
-    vote(id,on){return fs.doc('ideas/'+id).update({['v.'+GG.pid]:on?true:firebase.firestore.FieldValue.delete()});},
+    vote(id,on){return fs.doc('ideas/'+id).update({['v.'+GG.pid]:on?true:firebase.firestore.FieldValue.delete(),by:GG.pid});},
     set(id,p){return fs.doc('ideas/'+id).update(p);}
   };
   // Enchères : auctions/{id} (tout le monde lit) + auctions/{id}/bids/{joueur} (lisible par l'enchérisseur et le vendeur)
@@ -2230,8 +2230,8 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
     fetch(){return fs.collection('auctions').where('at','>',Date.now()-6*864e5).get({source:'server'}).then(q=>q.docs.map(d=>Object.assign({id:d.id},d.data())));},
     create(o){return fs.collection('auctions').add(Object.assign({from:GG.pid,fromName:GG.name,st:'open',nb:{},at:Date.now(),done:false},o));},
     set(id,p){return fs.doc('auctions/'+id).update(p);},
-    bid(id,cards){const b=fs.batch();b.set(fs.doc('auctions/'+id+'/bids/'+GG.pid),{pid:GG.pid,name:GG.name,cards,at:Date.now()});b.update(fs.doc('auctions/'+id),{['nb.'+GG.pid]:cards.length});return b.commit();},
-    unbid(id){const b=fs.batch();b.delete(fs.doc('auctions/'+id+'/bids/'+GG.pid));b.update(fs.doc('auctions/'+id),{['nb.'+GG.pid]:firebase.firestore.FieldValue.delete()});return b.commit();},
+    bid(id,cards){const b=fs.batch();b.set(fs.doc('auctions/'+id+'/bids/'+GG.pid),{pid:GG.pid,name:GG.name,cards,at:Date.now()});b.update(fs.doc('auctions/'+id),{['nb.'+GG.pid]:cards.length,by:GG.pid});return b.commit();},
+    unbid(id){const b=fs.batch();b.delete(fs.doc('auctions/'+id+'/bids/'+GG.pid));b.update(fs.doc('auctions/'+id),{['nb.'+GG.pid]:firebase.firestore.FieldValue.delete(),by:GG.pid});return b.commit();},
     bids(id){return fs.collection('auctions/'+id+'/bids').get().then(q=>q.docs.map(d=>d.data()));}
   };
   // messages : chats/{a__b}/chatm/{id} (lisibles par les 2 joueurs) + inbox/{joueur}/chatc/{a__b} (la liste de ses conversations)
@@ -2324,13 +2324,13 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
     listen(cb){fs.collection('events').onSnapshot(q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});},
     create(o){return fs.collection('events').add(Object.assign({at:Date.now()},o));},
     set(id,patch){return fs.doc('events/'+id).update(patch);},
-    mark(id,field,val){return fs.doc('events/'+id).update({[field+'.'+GG.pid]:val});}
+    mark(id,field,val){return fs.doc('events/'+id).update({[field+'.'+GG.pid]:val,by:GG.pid});}
   };
   GG.tourn={
     listen(cb){fs.collection('tournaments').onSnapshot(q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});},
     create(o){return fs.collection('tournaments').add(Object.assign({at:Date.now()},o));},
     set(id,patch){return fs.doc('tournaments/'+id).update(patch);},
-    join(id,on){return fs.doc('tournaments/'+id).update({['players.'+GG.pid]:on?GG.name:firebase.firestore.FieldValue.delete()});},
+    join(id,on){return fs.doc('tournaments/'+id).update({['players.'+GG.pid]:on?GG.name:firebase.firestore.FieldValue.delete(),by:GG.pid});},
     addDuel(o){return fs.collection('duels').add(o);},
     duels(tid,cb){fs.collection('duels').where('t','==',tid).onSnapshot(q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});},
     setDuel(id,patch){return fs.doc('duels/'+id).update(patch);}
@@ -7245,7 +7245,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=88;
+const APP_V=89;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -7268,6 +7268,7 @@ function actSess(r){const L=(r.sx||[]).slice().reverse();if(!L.length)return '<d
     <small>Les ${L.length} dernière${L.length>1?'s':''} session${L.length>1?'s':''}. Une pause de plus de 5 min commence une nouvelle session.</small></div>`;}
 
 /* petit diagnostic sous la fiche d'un joueur : version du jeu, appareil, dernière sauvegarde */
+window.ggErr=(w,e)=>{try{COL.errLog=(COL.errLog||[]).concat([{w,c:(e&&e.code)||'',m:String((e&&e.message)||e||'').slice(0,160),cl:(window.GG&&GG._clErr)||'',t:Date.now(),v:APP_V,d:ptDev()}]).slice(-10);saveCol();}catch(_){}};
 function actDiag(r){if(isMe(r.id))return '';const L=[];
   if(r.nosave)L.push('⚠️ Aucune sauvegarde en ligne trouvée pour ce joueur : il joue peut-être sans compte, ou avec un autre code.');
   else{L.push('💾 Dernière sauvegarde : '+(r.sv?ptAgo(r.sv):'—'));L.push('📱 '+(r.dev||'appareil inconnu')+' · '+(r.appv?'version '+r.appv+(r.appv<APP_V?' ⚠️ ancienne, il doit fermer et rouvrir le jeu':' ✅'):'⚠️ ancienne version du jeu (avant le suivi du temps)'));
@@ -7308,7 +7309,7 @@ function adminAct(b,P){
   const advS=r=>((r.c.adv||{})[advKey()]||{}),advT=C.filter(r=>advS(r)[advDay()]).length,advAll=C.reduce((a,r)=>a+Object.keys(advS(r)).length,0);
   const hfG=C.reduce((a,r)=>a+Object.keys(r.c.hfGot||{}).length,0),idP=idPhase(),idCur=(ID.list||[]).filter(x=>x.cyc===idP.c&&!x.hid),idVotes=idCur.reduce((a,x)=>a+Object.keys(x.v||{}).length,0);
   const auL=(AU.list||[]),auOpen=auL.filter(auLive).length,auSold=auL.filter(a=>a.st==='sold').length,auBids=auL.reduce((a,x)=>a+Object.keys(x.nb||{}).length,0);
-  const menu=[['vue','📈 Vue d\'ensemble'],['temps','⏱️ Temps de jeu'],['mj','🎮 Mini-jeux'],['cartes','🃏 Cartes'],['echanges','🔄 Échanges'],['bataille','⚔️ Bataille'],['combat','🥊 Combat'],['pixel','🎨 Pixel'],['manager','🏢 Manager'],['go','📍 GO'],['vdr','📜 Roland'],['auc','🔨 Enchères'],['amis','🎲 Entre amis'],['serie','🔥 Séries'],['evts','🎄 Événements']];
+  const menu=[['vue','📈 Vue d\'ensemble'],['temps','⏱️ Temps de jeu'],['mj','🎮 Mini-jeux'],['cartes','🃏 Cartes'],['echanges','🔄 Échanges'],['bataille','⚔️ Bataille'],['combat','🥊 Combat'],['pixel','🎨 Pixel'],['manager','🏢 Manager'],['go','📍 GO'],['vdr','📜 Roland'],['auc','🔨 Enchères'],['diag','🩺 Problèmes'],['amis','🎲 Entre amis'],['serie','🔥 Séries'],['evts','🎄 Événements']];
   b.innerHTML=`<style>.adbar{flex:1;height:8px;border-radius:5px;background:#0001;margin:0 8px;overflow:hidden;display:block}.adbar i{display:block;height:100%;background:var(--blue,#2a7de1);border-radius:5px}.adrow{display:flex;align-items:center;font-size:13px;padding:3px 0}.adrow span{width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adrow b{margin-left:auto;min-width:28px;text-align:right}.adcol{display:flex;align-items:flex-end;gap:3px;height:70px}.adcol div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:9px}.adcol i{display:block;width:100%;background:var(--blue,#2a7de1);border-radius:3px 3px 0 0}.adcol em{display:block;height:13px;line-height:13px;margin-top:3px;font-style:normal}
     .adpt{display:grid;grid-template-columns:1fr 62px 62px 66px;gap:2px 6px;font-size:13px;align-items:center}.adpt b{font-size:11px;color:var(--muted)}.adpt span:not(:first-child),.adpt b:not(:first-child){text-align:right}.adpt .me{font-weight:800}.adpt .nm{text-align:left!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .admj{display:grid;grid-template-columns:1fr 44px 44px 46px;gap:3px 6px;font-size:12.5px;align-items:center}.admj b{font-size:11px;color:var(--muted)}.admj>span:not(.nm),.admj>b:not(:first-child){text-align:right}.admj .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admj small{grid-column:1/-1;font-size:11px;color:var(--muted);margin:-2px 0 4px}
@@ -7360,6 +7361,8 @@ function adminAct(b,P){
         `<div class="dsec">Les choix des joueurs, étape par étape</div>${stp||'<p class="asum">Pas encore de choix enregistrés (ils sont comptés depuis cette version).</p>'}`);})()}
     ${(()=>{const L=(AU.list||[]).slice().sort((x,y)=>(y.at||0)-(x.at||0)),st=a=>a.st==='sold'?'✅ vendue à '+esc(a.winName||'?'):a.st==='cancel'?'❌ annulée':auLive(a)?(Date.now()<a.end?'🟢 en cours':'⏳ attend le choix'):'⌛ terminée sans vente',dt=t=>{try{return new Date(t).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'});}catch(_){return '';}};
       return box('auc','🔨 Les enchères (6 derniers jours)',(AU.ok?'':'<p class="asum">Chargement…</p>')+(AU.err?'<p class="asum">⚠️ Dernier chargement en erreur.</p>':'')+(L.length?L.map(a=>`<div class="adrow"><span>${esc(auName(a.card))}<br><small>par ${esc(a.fromName||'?')} · ${dt(a.at)}</small></span><b style="font-weight:600;font-size:12px;text-align:right">${st(a)}<br><small>${Object.keys(a.nb||{}).length} offre(s)</small></b></div>`).join(''):'<p class="asum">Aucune enchère ces 6 derniers jours.</p>'));})()}
+    ${(()=>{const R=C.filter(r=>(r.c.errLog||[]).length||(r.c.appv&&r.c.appv<APP_V)).sort((a,b)=>{const t=x=>((x.c.errLog||[]).slice(-1)[0]||{}).t||0;return t(b)-t(a);}),dt=t=>{try{return new Date(t).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'});}catch(_){return '';}};
+      return box('diag','🩺 Problèmes des joueurs',R.length?R.map(r=>`<div class="adrow" style="display:block"><b>${esc(r.p.name)}</b> <small>· ${esc(r.c.dev||'?')} · version ${r.c.appv||'?'}${r.c.appv&&r.c.appv<APP_V?' ⚠️ ancienne':''}</small>${(r.c.errLog||[]).slice(-5).reverse().map(x=>`<div style="font-size:12px;margin-top:3px">❌ ${dt(x.t)} · <b>${esc(x.w)}</b> · ${esc(x.c||'?')}${x.cl?' · reprise : '+esc(x.cl):''} <small>(v${x.v})</small><br><small style="opacity:.75">${esc(x.m)}</small></div>`).join('')}</div>`).join(''):'<p class="asum">Aucune erreur enregistrée chez les joueurs. 👍</p>');})()}
     ${box('amis','🎲 À plusieurs',kpi([[nf(sum('ptPlay')),'Gambetta Party'],[nf(sum('qqP')),'Qui est-ce ?'],[nf(sum('quizP')),'Quiz du club']])+kpi([[nf(sum('duelW')+sum('duelL')),'duels joués'],[nf(sum('rushP')),'parties de Rush'],[Math.max(0,...src.map(r=>+r.d.sv||0)),'record de Survie']])+
       `<div class="dsec">Les plus gros duellistes</div>${top(C,r=>st(r,'duelW'),v=>v+' victoires')}<div class="dsec">Les rois de la Party</div>${top(C,r=>st(r,'ptWin'),v=>v+' victoires')}`)}
     ${box('serie','🔥 Séries de jours',kpi([[strOn,'séries en cours'],[strOn?Math.round(strAvg*10)/10:'—','jours en moyenne'],[strBest,'record du club']])+`<div class="dsec">Les plus longues séries en cours</div>${top(C,sAlive,v=>v+' 🔥')}`)}
@@ -7849,7 +7852,7 @@ function idDraw(){const sh=document.querySelector('.trsheet.idsheet');if(!sh)ret
     sd.disabled=true;sd.textContent='Envoi…';try{await GG.ideas.add({cyc:P.c,cat:idCat,txt:t});toast('💡','Idée envoyée !','Le club votera jeudi et vendredi');}catch(_){sd.disabled=false;sd.textContent='Échec, réessaie';}};
   B.querySelectorAll('[data-idd]').forEach(x=>x.onclick=()=>confirmSheet('Supprimer cette idée ?','',async()=>{try{await GG.ideas.del(x.dataset.idd);}catch(_){toast('⚠️','Impossible pour l\'instant','Réessaie');}}));
   B.querySelectorAll('[data-idv]').forEach(x=>x.onclick=async()=>{const it=ID.list.find(z=>z.id===x.dataset.idv);if(!it)return;const on=!(it.v&&it.v[myId]);if(on&&myV>=3)return;x.disabled=true;
-    try{await GG.ideas.vote(it.id,on);}catch(_){x.disabled=false;toast('⚠️','Vote impossible pour l\'instant','Réessaie');}});
+    try{await GG.ideas.vote(it.id,on);}catch(e){x.disabled=false;toast('⚠️','Vote impossible pour l\'instant','Réessaie · code : '+((e&&e.code)||'inconnu')+(GG._clErr?' / '+GG._clErr:''));}});
   B.querySelectorAll('[data-idh]').forEach(x=>x.onclick=async()=>{const it=ID.list.find(z=>z.id===x.dataset.idh);if(it)try{await GG.ideas.set(it.id,{hid:!it.hid});}catch(_){}});
   B.querySelectorAll('[data-idok]').forEach(x=>x.onclick=async()=>{try{await GG.ideas.set(x.dataset.idok,{done:true});}catch(_){}});}
 /* ================= 📜 LA VIE DE ROLAND : histoire (prologue + époque 1) =================

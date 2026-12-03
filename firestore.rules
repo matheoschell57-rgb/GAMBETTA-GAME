@@ -89,9 +89,11 @@ service cloud.firestore {
       // un joueur ajoute, change ou retire le nombre de cartes de son offre
       allow update: if signedIn() && resource.data.st == 'open'
         && request.time.toMillis() < resource.data.end
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nb'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nb', 'by'])
+        && request.resource.data.by is string
         && request.resource.data.nb.diff(resource.data.nb).affectedKeys().size() == 1
-        && own(request.resource.data.nb.diff(resource.data.nb).affectedKeys().toList()[0])
+        && request.resource.data.nb.diff(resource.data.nb).affectedKeys().hasOnly([request.resource.data.by])
+        && own(request.resource.data.by)
         && !own(resource.data.from);
       match /bids/{pid} {
         function auc() { return get(/databases/$(database)/documents/auctions/$(aid)).data; }
@@ -115,9 +117,11 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
       allow delete: if signedIn() && own(resource.data.pid) && resource.data.v.size() == 0;
       allow update: if signedIn()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v', 'by'])
+        && request.resource.data.by is string
         && request.resource.data.v.diff(resource.data.v).affectedKeys().size() == 1
-        && own(request.resource.data.v.diff(resource.data.v).affectedKeys().toList()[0]);
+        && request.resource.data.v.diff(resource.data.v).affectedKeys().hasOnly([request.resource.data.by])
+        && own(request.resource.data.by);
     }
 
     // Duels entre joueurs : chacun n'écrit que son côté
@@ -149,13 +153,13 @@ service cloud.firestore {
       function own(p) { return get(/databases/$(database)/documents/owners/$(p)).data.uid == request.auth.uid; }
       function joinOnly() {
         let ks = request.resource.data.players.diff(resource.data.players).affectedKeys();
-        return ks.size() == 1 && own(ks.toList()[0]);
+        return request.resource.data.by is string && ks.size() == 1 && ks.hasOnly([request.resource.data.by]) && own(request.resource.data.by);
       }
       allow read: if signedIn();
       allow create, update, delete: if isAdmin();
       allow update: if signedIn()
         && resource.data.st == 'reg'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['players'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['players', 'by'])
         && joinOnly();
     }
 
@@ -164,19 +168,19 @@ service cloud.firestore {
       function own(p) { return get(/databases/$(database)/documents/owners/$(p)).data.uid == request.auth.uid; }
       function selfReg() {
         let ks = request.resource.data.players.diff(resource.data.players).affectedKeys();
-        return ks.size() == 1 && own(ks.toList()[0]);
+        return request.resource.data.by is string && ks.size() == 1 && ks.hasOnly([request.resource.data.by]) && own(request.resource.data.by);
       }
       function selfPlayed() {
         let ks = request.resource.data.played.diff(resource.data.played).affectedKeys();
-        return ks.size() == 1 && own(ks.toList()[0]);
+        return request.resource.data.by is string && ks.size() == 1 && ks.hasOnly([request.resource.data.by]) && own(request.resource.data.by);
       }
       allow read: if signedIn();
       allow create, update, delete: if isAdmin();
       allow update: if signedIn()
         && resource.data.st == 'open'
         && request.time.toMillis() < resource.data.endAt
-        && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['players']) && selfReg())
-          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['played']) && selfPlayed()));
+        && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['players', 'by']) && selfReg())
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['played', 'by']) && selfPlayed()));
     }
 
     // Cartes bonus utilisées contre / pour un autre joueur (cadeau, voleur, supprimer, effacer, gel)
