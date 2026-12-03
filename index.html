@@ -2186,10 +2186,10 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
     doc(path){
       if(/^data\/users\/[^/]+\/collection$/.test(path))return{
         get:async()=>{const s=await fs.doc('players/'+GG.code).get();const d=s.exists?s.data():{};return{exists:!!d.col,data:()=>d.col};},
-        set:o=>GG.stopSave?Promise.resolve():fs.doc('players/'+GG.code).set({pid:GG.pid,code:GG.code,name:GG.name,col:o,at:Date.now()}),
+        set:o=>GG.stopSave?Promise.resolve():GG.claim().then(()=>fs.doc('players/'+GG.code).set({pid:GG.pid,code:GG.code,name:GG.name,col:o,at:Date.now()})),
         listen:cb=>fs.doc('players/'+GG.code).onSnapshot(s=>{try{if(s.metadata&&s.metadata.hasPendingWrites)return;const d=s.exists?s.data():null;if(d&&d.col)cb(d.col);}catch(_){}},()=>{})};
       const r=fs.doc(path);
-      return{get:async()=>wrapSnap(await r.get()),set:o=>(GG.stopSave&&path.startsWith('board/'))?Promise.resolve():r.set(path.startsWith('board/')?Object.assign({},o,{name:GG.name}):o)};},
+      return{get:async()=>wrapSnap(await r.get()),set:o=>(GG.stopSave&&path.startsWith('board/'))?Promise.resolve():GG.claim().then(()=>r.set(path.startsWith('board/')?Object.assign({},o,{name:GG.name}):o))};},
     collection(name){const map=q=>({docs:q.docs.map(d=>{const v=d.data();if(name==='board'&&v&&v.name)NAMES[d.id]=v.name;return{id:d.id,data:()=>v};})});
       return{onSnapshot(cb,err){return fs.collection(name).onSnapshot(q=>cb(map(q)),err||(()=>{}));},
         // lecture à la demande : tout, ou seulement ce qui a changé depuis une date (bien moins de lectures qu'une écoute en direct)
@@ -2197,6 +2197,15 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
   };
   const USER={id:async()=>GG.pid,isOwner:async()=>GG.admin,profiles:async ids=>{const o={};ids.forEach(i=>o[i]={name:NAMES[i]||''});return o;}};
   window.claude={use:async n=>{const ok=await READY;if(!ok)return null;return n==='db'?DB:n==='user'?USER:null;}};
+  // Un même joueur peut avoir le jeu ouvert sur 2 appareils (téléphone + PC). Le droit d'écrire suit le dernier appareil connecté :
+  // avant chaque écriture (et en revenant dans l'appli), cet appareil reprend la main, sinon ses écritures étaient refusées.
+  GG.claim=force=>{if(!GG.pid||!GG.code||!auth.currentUser)return Promise.resolve();const t=Date.now();if(!force&&GG._clp&&t-(GG._cl||0)<20000)return GG._clp;
+    GG._cl=t;GG._clp=fs.doc('owners/'+GG.pid).set({uid:auth.currentUser.uid,code:GG.code}).catch(()=>{});return GG._clp;};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')READY.then(ok=>{if(ok)GG.claim(true);});});
+  setTimeout(()=>{const RO=/^(listen|bids|fetch|watch|cid|duels$|push$|done$)/;
+    ['trades','ideas','auc','chat','duels','actions','bounty','events','tourn','battles'].forEach(k=>{const o=GG[k];if(!o||typeof o!=='object')return;
+      Object.keys(o).forEach(f=>{const fn=o[f];if(typeof fn!=='function'||RO.test(f))return;
+        o[f]=async(...a)=>{await GG.claim();try{return await fn.apply(o,a);}catch(e){if(e&&e.code==='permission-denied'){await GG.claim(true);return await fn.apply(o,a);}throw e;}};});});},0);
 
   // Échanges de cartes entre joueurs
   GG.trades={
@@ -2217,7 +2226,8 @@ textarea.ainput{resize:vertical;min-height:70px;font:inherit;margin-top:8px}
   };
   // Enchères : auctions/{id} (tout le monde lit) + auctions/{id}/bids/{joueur} (lisible par l'enchérisseur et le vendeur)
   GG.auc={
-    listen(cb){return fs.collection('auctions').where('at','>',Date.now()-6*864e5).onSnapshot(q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});},
+    listen(cb,err){return fs.collection('auctions').where('at','>',Date.now()-6*864e5).onSnapshot(q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data()))),e=>{try{err&&err(e);}catch(_){}});},
+    fetch(){return fs.collection('auctions').where('at','>',Date.now()-6*864e5).get({source:'server'}).then(q=>q.docs.map(d=>Object.assign({id:d.id},d.data())));},
     create(o){return fs.collection('auctions').add(Object.assign({from:GG.pid,fromName:GG.name,st:'open',nb:{},at:Date.now(),done:false},o));},
     set(id,p){return fs.doc('auctions/'+id).update(p);},
     bid(id,cards){const b=fs.batch();b.set(fs.doc('auctions/'+id+'/bids/'+GG.pid),{pid:GG.pid,name:GG.name,cards,at:Date.now()});b.update(fs.doc('auctions/'+id),{['nb.'+GG.pid]:cards.length});return b.commit();},
@@ -6635,8 +6645,8 @@ function colSynced(S){cloudS=S;try{localStorage.setItem('gg-cloud-h',hsh(S));}ca
 function syncUI(){try{const A=id=>{const e=$('#'+id);return e&&e.classList.contains('active');};
   if(A('manager')){try{gmRender();}catch(_){}}if(A('select'))buildSelect();if(A('collection'))buildCol();if(A('hub'))hubRender();if(A('moi'))buildMoi();try{updBoostBtn();}catch(_){}}catch(_){}}
 function colApply(raw){try{if(window.GG_NOSAVE||!raw)return;const o=colDec(raw),rs=stab(o),before=stab(COL);if(rs===before){colSynced(rs);cloudK=JSON.stringify(COL);return;}
-  if(cloudS&&before===cloudS){const kg=COL.gm,kc=COL.gmc;for(const k in COL)delete COL[k];Object.assign(COL,{wins:{},cards:{},members:{},seen:{}},o);
-    if(kg&&COL.gm&&kg.v===COL.gm.v&&!kg.spr&&!COL.gm.spr&&(kg.lifeAll||0)>(COL.gm.lifeAll||0))COL.gm=kg;
+  if(cloudS&&before===cloudS){const kg=COL.gm,kb=COL.gmBak,kc=COL.gmc;for(const k in COL)delete COL[k];Object.assign(COL,{wins:{},cards:{},members:{},seen:{}},o);
+    {const r=gmSync(kg,kb,o);if(r.gm)COL.gm=r.gm;else delete COL.gm;if(r.bak)COL.gmBak=r.bak;else delete COL.gmBak;}
     if(kc&&COL.gmc&&kc.cup===COL.gmc.cup&&(kc.lifeAll||0)>(COL.gmc.lifeAll||0))COL.gmc=kc;colMig();}
   else mergeCol(o);
   const after=stab(COL);if(after===before)return;
@@ -6647,7 +6657,15 @@ document.addEventListener('visibilitychange',colListen);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(()=>{try{strTick();}catch(_){}},2500);});
 setTimeout(()=>{try{if(!cloudOK)strTick();}catch(_){}},9000);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#strChip'))strInfo();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')cloudFlush();});
-function mergeCol(o){if(!o)return;try{if(o.adv&&COL.adv)for(const y in o.adv){COL.adv[y]=Object.assign({},o.adv[y],COL.adv[y]||{});}}catch(_){}if(o.mgW!==1&&o.best&&o.best.willi!=null){o=Object.assign({},o,{best:Object.assign({},o.best)});delete o.best.willi;}
+/* Manager sur plusieurs appareils : la partie la plus avancée gagne. On compare d'abord la saison (p), puis l'argent gagné en tout.
+   (Avant, seul l'argent comptait : un appareil resté en saison 15 pouvait « gagner » grâce aux gains hors ligne et écraser la saison 16.)
+   Pendant un sprint, la vraie partie est rangée dans gmBak : on compare toujours les vraies parties. */
+function gmBetter(a,b){if(!b)return true;if(!a)return false;const pa=a.p||0,pb=b.p||0;if(pa!==pb)return pa>pb;return (a.lifeAll||0)>(b.lifeAll||0);}
+function gmReal(c){if(!c||!c.gm)return null;if(c.gm.spr)return c.gmBak&&!c.gmBak.none?c.gmBak:null;return c.gm;}
+function gmSync(L,LB,o){const og=gmReal(o);const okv=x=>x&&x.v===2;
+  if(L&&L.spr){let bak=LB;if(okv(og)&&(!bak||bak.none||(bak.v===og.v&&gmBetter(og,bak))))bak=og;return{gm:L,bak};}
+  let g=L;if(okv(og)&&(!g||(g.v===og.v&&gmBetter(og,g))))g=og;return{gm:g,bak:undefined};}
+function mergeCol(o){if(!o)return;const L0=COL.gm,LB0=COL.gmBak;try{if(o.adv&&COL.adv)for(const y in o.adv){COL.adv[y]=Object.assign({},o.adv[y],COL.adv[y]||{});}}catch(_){}if(o.mgW!==1&&o.best&&o.best.willi!=null){o=Object.assign({},o,{best:Object.assign({},o.best)});delete o.best.willi;}
   // ce que ce téléphone ne connaît pas encore (nouvel appareil, Safari ↔ appli…) : on reprend la sauvegarde en ligne
   for(const k in o){if(COL[k]===undefined&&o[k]!==undefined)COL[k]=o[k];}
   // temps de jeu : on garde le plus grand compteur de chaque jour et toutes les sessions, au lieu d'écraser
@@ -6656,7 +6674,7 @@ function mergeCol(o){if(!o)return;try{if(o.adv&&COL.adv)for(const y in o.adv){CO
   if(Array.isArray(o.sx)){const m={};(Array.isArray(COL.sx)?COL.sx:[]).concat(o.sx).forEach(x=>{if(Array.isArray(x)&&x.length===2)m[x[0]]=Math.max(m[x[0]]||0,x[1]);});
     const L=Object.keys(m).map(Number).sort((a,b)=>a-b).map(k=>[k,m[k]]),out=[];L.forEach(x=>{const l=out[out.length-1];if(l&&x[0]<=l[1]+1)l[1]=Math.max(l[1],x[1]);else out.push(x);});COL.sx=out.slice(-30);}
   // Manager : la partie la plus avancée gagne · prestige : le plus haut
-  if(o.gm&&COL.gm&&!COL.gm.spr&&!o.gm.spr&&o.gm.v===COL.gm.v&&(o.gm.lifeAll||0)>(COL.gm.lifeAll||0))COL.gm=o.gm;
+  {const r=gmSync(L0,LB0,o);if(r.gm)COL.gm=r.gm;else delete COL.gm;if(r.bak)COL.gmBak=r.bak;else delete COL.gmBak;}
   if((o.frz||0)>(COL.frz||0))COL.frz=o.frz;if((o.frzX||0)>(COL.frzX||0))COL.frzX=o.frzX;
   if((o.pres||0)>(COL.pres||0)){COL.pres=o.pres;if(o.presAt)COL.presAt=o.presAt;}
 if(o.go){const a=COL.go||{},b=o.go;const w=((b.n||0)+(b.m||0)/1000)>((a.n||0)+(a.m||0)/1000)?b:a,c={};[a.c||{},b.c||{}].forEach(x=>{for(const k in x)c[k]=Math.max(c[k]||0,x[k]||0);});const sh={};[a.sh||{},b.sh||{}].forEach(x=>{for(const k in x)sh[k]=Math.max(sh[k]||0,x[k]||0);});const sv=Object.assign({},a.spv||{},b.spv||{}),sp=Object.assign({},a.sp||{},b.sp||{});COL.go=Object.assign({},w,{c,sh,spv:sv,sp});}if(o.st){COL.st=COL.st||{};for(const k in o.st)COL.st[k]=Math.max(COL.st[k]||0,o.st[k]||0);}if(o.bUsed){COL.bUsed=COL.bUsed||{};for(const k in o.bUsed)COL.bUsed[k]=Math.max(COL.bUsed[k]||0,o.bUsed[k]||0);}['badges','ser','tSeen','qHist','evGot','acDone','noRew','bSeen'].forEach(f=>{if(o[f])COL[f]=Object.assign({},o[f],COL[f]||{});});if(o.fav&&!COL.fav)COL.fav=o.fav;if(o.str&&COL.str&&o.str!==COL.str){const a=COL.str,b=o.str,B=Math.max(a.b||0,b.b||0);if((b.d||'')>(a.d||'')||(b.d===a.d&&(b.n||0)>(a.n||0)))COL.str=Object.assign({},b,{b:B});else a.b=B;}if(o.q&&(!COL.q||o.q.d>COL.q.d))COL.q=o.q;else if(o.q&&COL.q&&o.q.d===COL.q.d){const a=COL.q,b=o.q,sum=q=>Object.values(q.p||{}).reduce((x,y)=>x+(+y||0),0)+(q.done?100:0);
@@ -7227,7 +7245,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=87;
+const APP_V=88;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -7290,7 +7308,7 @@ function adminAct(b,P){
   const advS=r=>((r.c.adv||{})[advKey()]||{}),advT=C.filter(r=>advS(r)[advDay()]).length,advAll=C.reduce((a,r)=>a+Object.keys(advS(r)).length,0);
   const hfG=C.reduce((a,r)=>a+Object.keys(r.c.hfGot||{}).length,0),idP=idPhase(),idCur=(ID.list||[]).filter(x=>x.cyc===idP.c&&!x.hid),idVotes=idCur.reduce((a,x)=>a+Object.keys(x.v||{}).length,0);
   const auL=(AU.list||[]),auOpen=auL.filter(auLive).length,auSold=auL.filter(a=>a.st==='sold').length,auBids=auL.reduce((a,x)=>a+Object.keys(x.nb||{}).length,0);
-  const menu=[['vue','📈 Vue d\'ensemble'],['temps','⏱️ Temps de jeu'],['mj','🎮 Mini-jeux'],['cartes','🃏 Cartes'],['echanges','🔄 Échanges'],['bataille','⚔️ Bataille'],['combat','🥊 Combat'],['pixel','🎨 Pixel'],['manager','🏢 Manager'],['go','📍 GO'],['vdr','📜 Roland'],['amis','🎲 Entre amis'],['serie','🔥 Séries'],['evts','🎄 Événements']];
+  const menu=[['vue','📈 Vue d\'ensemble'],['temps','⏱️ Temps de jeu'],['mj','🎮 Mini-jeux'],['cartes','🃏 Cartes'],['echanges','🔄 Échanges'],['bataille','⚔️ Bataille'],['combat','🥊 Combat'],['pixel','🎨 Pixel'],['manager','🏢 Manager'],['go','📍 GO'],['vdr','📜 Roland'],['auc','🔨 Enchères'],['amis','🎲 Entre amis'],['serie','🔥 Séries'],['evts','🎄 Événements']];
   b.innerHTML=`<style>.adbar{flex:1;height:8px;border-radius:5px;background:#0001;margin:0 8px;overflow:hidden;display:block}.adbar i{display:block;height:100%;background:var(--blue,#2a7de1);border-radius:5px}.adrow{display:flex;align-items:center;font-size:13px;padding:3px 0}.adrow span{width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adrow b{margin-left:auto;min-width:28px;text-align:right}.adcol{display:flex;align-items:flex-end;gap:3px;height:70px}.adcol div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:9px}.adcol i{display:block;width:100%;background:var(--blue,#2a7de1);border-radius:3px 3px 0 0}.adcol em{display:block;height:13px;line-height:13px;margin-top:3px;font-style:normal}
     .adpt{display:grid;grid-template-columns:1fr 62px 62px 66px;gap:2px 6px;font-size:13px;align-items:center}.adpt b{font-size:11px;color:var(--muted)}.adpt span:not(:first-child),.adpt b:not(:first-child){text-align:right}.adpt .me{font-weight:800}.adpt .nm{text-align:left!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .admj{display:grid;grid-template-columns:1fr 44px 44px 46px;gap:3px 6px;font-size:12.5px;align-items:center}.admj b{font-size:11px;color:var(--muted)}.admj>span:not(.nm),.admj>b:not(:first-child){text-align:right}.admj .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admj small{grid-column:1/-1;font-size:11px;color:var(--muted);margin:-2px 0 4px}
@@ -7340,6 +7358,8 @@ function adminAct(b,P){
         `<div class="dsec">Le plus de fins découvertes</div>${top(R,nE,v=>v+' / '+K.length)}<div class="dsec">Le plus de parties</div>${top(R,r=>vS(r).g||0)}`+
         `<div class="dsec">Où en sont les parties en cours</div>${run.length?run.map(r=>`<div class="adrow"><span>${esc(r.p.name)}</span><b style="font-weight:600;font-size:12px">${esc(stepT(r))}</b></div>`).join(''):'<p class="asum">Aucune partie en cours.</p>'}`+
         `<div class="dsec">Les choix des joueurs, étape par étape</div>${stp||'<p class="asum">Pas encore de choix enregistrés (ils sont comptés depuis cette version).</p>'}`);})()}
+    ${(()=>{const L=(AU.list||[]).slice().sort((x,y)=>(y.at||0)-(x.at||0)),st=a=>a.st==='sold'?'✅ vendue à '+esc(a.winName||'?'):a.st==='cancel'?'❌ annulée':auLive(a)?(Date.now()<a.end?'🟢 en cours':'⏳ attend le choix'):'⌛ terminée sans vente',dt=t=>{try{return new Date(t).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'});}catch(_){return '';}};
+      return box('auc','🔨 Les enchères (6 derniers jours)',(AU.ok?'':'<p class="asum">Chargement…</p>')+(AU.err?'<p class="asum">⚠️ Dernier chargement en erreur.</p>':'')+(L.length?L.map(a=>`<div class="adrow"><span>${esc(auName(a.card))}<br><small>par ${esc(a.fromName||'?')} · ${dt(a.at)}</small></span><b style="font-weight:600;font-size:12px;text-align:right">${st(a)}<br><small>${Object.keys(a.nb||{}).length} offre(s)</small></b></div>`).join(''):'<p class="asum">Aucune enchère ces 6 derniers jours.</p>'));})()}
     ${box('amis','🎲 À plusieurs',kpi([[nf(sum('ptPlay')),'Gambetta Party'],[nf(sum('qqP')),'Qui est-ce ?'],[nf(sum('quizP')),'Quiz du club']])+kpi([[nf(sum('duelW')+sum('duelL')),'duels joués'],[nf(sum('rushP')),'parties de Rush'],[Math.max(0,...src.map(r=>+r.d.sv||0)),'record de Survie']])+
       `<div class="dsec">Les plus gros duellistes</div>${top(C,r=>st(r,'duelW'),v=>v+' victoires')}<div class="dsec">Les rois de la Party</div>${top(C,r=>st(r,'ptWin'),v=>v+' victoires')}`)}
     ${box('serie','🔥 Séries de jours',kpi([[strOn,'séries en cours'],[strOn?Math.round(strAvg*10)/10:'—','jours en moyenne'],[strBest,'record du club']])+`<div class="dsec">Les plus longues séries en cours</div>${top(C,sAlive,v=>v+' 🔥')}`)}
@@ -7433,7 +7453,12 @@ function trApplyAccepted(){if(!LIVE)return;COL.trDone=COL.trDone||{};
     $('#app').appendChild(a);a.querySelector('.btn').onclick=()=>a.remove();});}
 (async function trInit(){try{if(!window.claude||!window.claude.use)return;await window.claude.use('db');if(!LIVEOK())return;
   GG.trades.listen((inc,out)=>{LIVE={inc,out};trApplyAccepted();trData();trBadge();if($('#trade').classList.contains('active'))buildTrade();});
-  if(GG.auc)GG.auc.listen(L=>{AU.list=L;AU.ok=1;auApply();auBadge();if($('#trade').classList.contains('active')&&TR.tab==='auc')buildTrade();});}catch(_){}})();
+  if(GG.auc)auListen();}catch(_){}})();
+function auGot(L){AU.list=L;AU.ok=1;AU.err=0;auApply();auBadge();if($('#trade').classList.contains('active')&&TR.tab==='auc')buildTrade();}
+function auListen(){try{AU.un&&AU.un();}catch(_){}AU.un=GG.auc.listen(auGot,()=>{AU.err=1;AU.ok=1;if($('#trade').classList.contains('active')&&TR.tab==='auc')buildTrade();clearTimeout(AU.rt);AU.rt=setTimeout(auListen,8000);});}
+function auRefresh(force){if(!window.GG||!GG.auc||!GG.auc.fetch||!LIVEOK())return;const t=Date.now();if(!force&&t-(AU.last||0)<15000)return;AU.last=t;
+  GG.auc.fetch().then(L=>{auGot(L);if(AU.err)auListen();}).catch(()=>{AU.err=1;AU.ok=1;if($('#trade').classList.contains('active')&&TR.tab==='auc')buildTrade();});}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&window.GG&&GG.auc&&LIVEOK()){auRefresh();if(AU.err)auListen();}});
 function trBadge(){const n=TR.incoming.filter(x=>x.st==='wait').length;TR.nIn=n;cardsBadge();document.querySelectorAll('.ctabs .ctn').forEach(c=>c.innerHTML=n?` <span class="cnt">${n}</span>`:'');
   const c=$('#trInCnt');if(c)c.innerHTML=n?` <span class="cnt">${n}</span>`:'';}
 function mini(id){return memberHTML(id,false).replace(/<span class="newtag">NOUVEAU<\/span>/,'');}
@@ -7645,11 +7670,14 @@ function auApply(){if(!myId||window.GG_NOSAVE)return;COL.auDone=COL.auDone||{};C
     else if(COL.auBid[a.id]&&(a.st!=='open'||!auLive(a))){COL.auDone[a.id]=1;delete COL.auBid[a.id];ch=true;
       if(a.st==='sold')toast('🔨','Offre non retenue',`${a.fromName||'Le vendeur'} a choisi une autre offre pour « ${auName(a.card)} »`);}});
   if(ch){saveCol();if($('#collection').classList.contains('active'))try{buildCol();}catch(_){}}}
-function auBuild(b){if(!AU.ok){b.innerHTML='<div class="trempty">Chargement des enchères…</div>';return;}
+function auBuild(b){auRefresh();if(!AU.ok){b.innerHTML='<div class="trempty">Chargement des enchères…</div>';return;}
+  if(AU.err&&!AU.list.length){b.innerHTML='<div class="trempty">⚠️ Impossible de charger les enchères pour l\'instant.<br><button class="btn" id="auRetry" style="margin-top:10px">🔄 Réessayer</button></div>';b.querySelector('#auRetry').onclick=()=>{AU.ok=0;auBuild(b);auListen();auRefresh(true);};return;}
   COL.auSeen=COL.auSeen||{};AU.list.forEach(a=>{if(auLive(a))COL.auSeen[a.id]=1;});saveCol();auBadge();
   const O=auOwners(),rare=MEMBERS.filter(m=>!m.bonus&&!m.sp&&O.cnt[m.id]).sort((x,y)=>O.cnt[x.id]-O.cnt[y.id]).slice(0,10),never=MEMBERS.filter(m=>!m.bonus&&!m.sp&&!O.cnt[m.id]).length;
   const live=AU.list.filter(auLive).sort((x,y)=>(x.end||0)-(y.end||0)),mine=auMine();
   const past=AU.list.filter(a=>!auLive(a)&&(a.from===myId||a.win===myId||(a.nb&&a.nb[myId]))&&Date.now()-(a.end||0)<3*864e5).sort((x,y)=>(y.end||0)-(x.end||0));
+  const recent=AU.list.filter(a=>!auLive(a)&&!past.includes(a)&&Date.now()-(a.at||0)<3*864e5).sort((x,y)=>(y.at||0)-(x.at||0)).slice(0,8);
+  const rrow=a=>`<div class="prow"><span class="who">${esc(auName(a.card))}<small>par ${esc(a.fromName||'un joueur')} · ${a.st==='sold'?'vendue à '+esc(a.winName||'un joueur'):a.st==='cancel'?'annulée par le vendeur':'terminée sans vente'}</small></span></div>`;
   const row=a=>{const nb=Object.keys(a.nb||{}).length,me=a.from===myId,my=(COL.auBid||{})[a.id],over=Date.now()>=a.end;
     return `<div class="trow aurow"><div class="aucard">${mini(a.card)}</div><div class="auinfo"><b>${esc(auName(a.card))}</b><small>${me?'Ta carte':'par '+esc(a.fromName||'Joueur')} · 👥 ${O.cnt[a.card]||0} joueur${(O.cnt[a.card]||0)>1?'s':''} l'ont</small>
       <div class="aumeta"><span>⏳ ${over?'Terminée — en attente du choix':auLeft(a)}</span><span>💰 ${nb} offre${nb>1?'s':''}</span></div>
@@ -7662,6 +7690,8 @@ function auBuild(b){if(!AU.ok){b.innerHTML='<div class="trempty">Chargement des 
     <div class="rkhead">🔨 Enchères en cours<small>Propose autant de cartes que tu veux, le vendeur choisit</small></div>
     ${live.length?live.map(row).join(''):'<div class="trempty">Aucune enchère en cours.<br>Mets une de tes cartes rares aux enchères pour voir ce que le club te propose !</div>'}
     ${past.length?`<div class="rkhead" style="margin-top:14px">📜 Tes dernières enchères</div>${past.map(prow).join('')}`:''}
+    ${recent.length?`<div class="rkhead" style="margin-top:14px">🕓 Récemment dans le club</div>${recent.map(rrow).join('')}`:''}
+    ${AU.err?'<div class="rkempty" style="margin-top:6px">⚠️ Connexion instable : la liste peut ne pas être à jour.</div>':''}
     <div class="rkhead" style="margin-top:14px">💎 Les cartes les plus rares du club<small>Le nombre de joueurs qui ont chaque carte, sur ${O.players}</small></div>
     ${rare.map((m,i)=>`<div class="rkrow"><span class="pos">${i+1}</span><span class="who">${esc(m.n)}</span><span class="v">👥 ${O.cnt[m.id]}</span></div>`).join('')||'<div class="rkempty">Pas encore de données.</div>'}
     ${never?`<div class="rkempty" style="margin-top:6px">🔒 <b>${never}</b> carte${never>1?'s':''} que personne n'a encore trouvée${never>1?'s':''} !</div>`:''}`;
