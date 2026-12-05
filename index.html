@@ -769,6 +769,7 @@ html.wkend body{background:linear-gradient(180deg,#fff1c9 0%,#ffd99a 60%,#ffc27a
 .pk-size{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:5;background:#fff;color:#1b2a3a;border:2.5px solid #1b2a3a;border-radius:999px;font-weight:700;font-size:13px;padding:2px 10px;white-space:nowrap;pointer-events:none}
 .xwrap{position:relative}
 .xcnt{position:absolute;right:-6px;bottom:-6px;z-index:3;background:var(--yellow);color:#1b2a3a;font-weight:700;font-size:13px;border:2.5px solid var(--ink);border-radius:999px;padding:1px 8px;box-shadow:0 2px 0 var(--ink);pointer-events:none}
+.annrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:#1b2a3a;background:#fff6d6;border:2.5px solid var(--ink);border-radius:14px;padding:6px 10px;margin:6px 0;cursor:pointer;box-shadow:0 3px 0 var(--ink)}.annrow span:nth-child(2){flex:1;display:flex;flex-direction:column}.annrow small{opacity:.75;font-size:12px}.annrow i{font-style:normal;font-weight:800}.annav{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);overflow:hidden;flex:none}.annav svg{width:100%;height:100%;display:block}
 .giftpop{position:absolute;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;background:rgba(10,8,30,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:20px}
 .giftpop .gcard{background:var(--card);color:var(--text);border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);padding:22px;text-align:center;max-width:340px;width:100%;animation:pop .45s ease}
 .giftpop .emo{font-size:60px;line-height:1;animation:bob 1.6s ease-in-out infinite}
@@ -2730,12 +2731,20 @@ const CHARS={
   parking:{name:'Fête du club',game:'Le parking de la fête',bg:'#e2f5d8',since:'2026-11-16',
     line:"Le parking est plein à craquer ! Fais sortir tout le monde, la fête a commencé !",
     look:{car:'#ff4fa0'}},
+  saucisson:{name:'Touillette',game:'Le lancer de saucisson',bg:'#ffe3d1',since:'2026-12-05',idea:'Christian',
+    line:"Touillette a faim ! Lance-lui des rondelles de saucisson… directement dans la bouche !",look:null},
+  tireuse:{name:'La buvette',game:'La tireuse à bière',bg:'#e3ecff',since:'2026-12-05',idea:'Yallaaa',
+    line:"La buvette est en folie ! Fais glisser les bières sur les 3 comptoirs et rattrape les verres vides !",look:null},
+  sieste:{name:'Laetitia endormie',game:'La sieste d\'or',bg:'#ffe0ef',since:'2026-12-05',idea:'Christian',
+    line:"Chut… Laetitia fait la sieste. Empile tout ce qui traîne sur son transat sans la réveiller !",look:null},
   bonus:{name:'Bonus',game:'Le plat parfait',bg:'#e5dcff',
     line:"Regardez les enfants, je vais vous montrer ce que c'est un vrai plongeon !",
     look:{skin:'#f0c4a2',hair:'short',hairColor:'#2b1d14',shirt:PINK,logo:true,hat:'#1b2a3a',sunglasses:true}}
 };
 /* Le Bonus reste toujours en dernier : ajouter les nouveaux persos avant lui */
-const ORDER=['roland','christian','laetitia','marcel','christophe','agnes','jacky','noel','duo','christine','ethan','aude','nathan','manu','stephane','margaux','richard','jf','david','anthony','gwen','francoise','matheo','zoe','bouchon','dario','kayak','alix','lilian','mickey','manon','helene','pascal','angelique','maurice','willi','pierre','laurence','romain','clement','simon','julien','alex','victor','parking','bonus'];
+const ORDER=['roland','christian','laetitia','marcel','christophe','agnes','jacky','noel','duo','christine','ethan','aude','nathan','manu','stephane','margaux','richard','jf','david','anthony','gwen','francoise','matheo','zoe','bouchon','dario','kayak','alix','lilian','mickey','manon','helene','pascal','angelique','maurice','willi','pierre','laurence','romain','clement','simon','julien','alex','victor','parking','saucisson','tireuse','sieste','bonus'];
+/* les 3 idées gagnantes de la boîte à idées reprennent le perso concerné */
+CHARS.saucisson.look=CHARS.ethan.look;CHARS.tireuse.look=CHARS.stephane.look;CHARS.sieste.look=CHARS.laetitia.look;
 
 /* Prénoms du club pour le mini-jeu de Christian */
 const NAMES=['Christine','Ethan','Lucie','Agnès','Jean-François','Christophe','David','Françoise','Aude','Nathan','Manue','Angélique','Richard','Stéphane','Margaux','Pascal','Laurent','Karine','Fabrice','Dario','Brigitte','Alain','Audrey','Mickey','Bouchon','Manon','Hélène','Zoé','Camille','Marcel','Laetitia','Mathéo'];
@@ -6126,6 +6135,179 @@ function gameVictor(stage,api){
     destroy(){cv.c.removeEventListener('pointerdown',setT);cv.c.removeEventListener('pointermove',setT);cv.destroy();}};
 }
 
+/* ================= IDÉE DU CLUB : le lancer de saucisson… pour Touillette ================= */
+function gameSaucisson(stage,api){
+  const cv=makeCanvas(stage),ctx=cv.ctx,N=10;
+  const EI=svgImg(avatar(CHARS.ethan.look,{viewBox:'30 20 140 140'}));
+  let t=0,over=false,n=0,pts=0,eaten=0,ex=.5,edir=1,stun=0,wind=0,fly=null,fx=[],chew=0,sad=0,next=null,ph=0,combo=0,fire=0;
+  const KIND=()=>{const r=Math.random();return n<1?'n':r<.12?'or':r<.24?'corn':r<.34?'chor':'n';};
+  const EM={n:'🥓',or:'🟡',corn:'🥒',chor:'🌶️'},NM={n:'Rondelle',or:'Rondelle d\'or (x2)',corn:'Cornichon',chor:'Chorizo piquant'};
+  next=KIND();
+  const geo=()=>{const W=cv.W,H=cv.H,far=Math.min(1,n/(N-1)),es=Math.min(118,W*.3)*(1-.3*far);return{W,H,es,ey:H*(.27-.05*far),sy:H-70};};
+  const aimX=()=>{const W=cv.W;return W*(.5+.4*Math.sin(ph));};
+  const hud=()=>api.hud(`🥓 ${Math.min(n+1,N)}/${N}  ⭐ ${pts} pts  😋 ${eaten}${combo>1?'  🔥'+combo:''}`);
+  const down=e=>{e.preventDefault();if(over||fly||n>=N)return;const g=geo();fly={x:aimX()+wind*g.W*.045,p:0,dur:.42,kind:next,rot:0};try{sfx('swing');}catch(_){}};
+  cv.c.addEventListener('pointerdown',down);
+  function land(f){const g=geo(),mx=g.W*ex,rx=g.es*.5;const d=Math.abs(f.x-mx)/rx;let gain=0,txt='',c='#ffcf33';
+    if(d<.5){gain=3;txt='MIAM ! +3';}else if(d<1){gain=1;txt='De justesse ! +1';c='#9be15d';}else{txt=pick(['Raté… 😢','Par terre !','Touillette est déçu…']);c='#ff8a8a';sad=1.2;}
+    if(gain){if(f.kind==='corn'){gain=0;txt='🥒 Pfff ! Recraché !';c='#9be15d';combo=0;}
+      else{eaten++;chew=1;if(f.kind==='or'){gain*=2;txt='🟡 RONDELLE D\'OR ! +'+gain;}if(f.kind==='chor'){stun=2;txt='🌶️ Ça pique ! +'+gain;}
+        if(d<.5){combo++;if(combo%3===0){gain+=2;fire=2;fx.push({x:mx,y:g.ey-g.es*.9,txt:'🔥 Touillette en feu ! +2',t:0,c:'#ff8a3d'});}}else combo=0;}
+      try{sfx('ok');vib(30);}catch(_){}}else{combo=0;try{sfx('pop');}catch(_){}}
+    pts+=gain;fx.push({x:f.x,y:g.ey+g.es*.1,txt,t:0,c});
+    n++;if(stun>0)stun--;
+    if(n>=4&&Math.random()<.4){wind=(Math.random()<.5?-1:1)*(.5+Math.random()*.5);}else wind=0;
+    next=KIND();hud();
+    if(n>=N){over=true;api.score(pts);const win=pts>=12;
+      setTimeout(()=>api.end(win,win?'Touillette est repu !':'Touillette a encore faim…',`${pts} points. Touillette a avalé ${eaten} rondelle${eaten>1?'s':''} sur ${N}.${win?' Le saucisson du club n\'a pas eu le temps de refroidir !':' Il faut 12 points pour le caler.'}`),700);}}
+  hud();
+  return{
+    update(dt){dt=Math.min(dt,.05);t+=dt;if(chew>0)chew-=dt;if(sad>0)sad-=dt;if(fire>0)fire-=dt;
+      ph+=dt*(1.3+n*.15);
+      if(!(stun>0)&&!fly){const sp=.1+n*.03;ex+=edir*sp*dt;if(ex>.8){ex=.8;edir=-1;}if(ex<.2){ex=.2;edir=1;}if(Math.random()<dt*.2)edir*=-1;}
+      if(fly){fly.p+=dt/fly.dur;fly.rot+=dt*16;if(fly.p>=1){const f=fly;fly=null;land(f);}}
+      for(let k=fx.length-1;k>=0;k--){fx[k].t+=dt;if(fx[k].t>1.3)fx.splice(k,1);}},
+    draw(){const g=geo(),W=g.W,H=g.H;ctx.clearRect(0,0,W,H);
+      const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#ffe6b8');bg.addColorStop(.62,'#f7c98a');bg.addColorStop(.62,'#a5683a');bg.addColorStop(1,'#7d4a26');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+      ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText('🍺 BUVETTE 🍺',W/2,H*.06+10);
+      if(wind){ctx.font='26px sans-serif';ctx.fillText('🌀',wind>0?24:W-24,H*.5);ctx.font='800 14px Fredoka,sans-serif';ctx.fillText(wind>0?'vent →':'← vent',W/2,H*.5);}
+      const mx=W*ex,es=g.es,ey=g.ey;ctx.save();if(stun>0){ctx.shadowColor='#ff3b3b';ctx.shadowBlur=20;}if(fire>0){ctx.shadowColor='#ff8a3d';ctx.shadowBlur=30;}
+      ctx.beginPath();ctx.arc(mx,ey,es/2,0,7);ctx.fillStyle=stun>0?'#ffb3b3':'#fff';ctx.fill();ctx.save();ctx.clip();drawImg(ctx,EI,mx-es/2,ey-es/2,es,es);ctx.restore();
+      ctx.beginPath();ctx.arc(mx,ey,es/2,0,7);ctx.lineWidth=4;ctx.strokeStyle=INK;ctx.stroke();ctx.restore();
+      const mo=chew>0?Math.abs(Math.sin(t*18))*.5+.3:sad>0?.25:1;
+      ctx.beginPath();ctx.ellipse(mx,ey+es*.2,es*.16,es*.13*mo,0,0,7);ctx.fillStyle='#5a1020';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=INK;ctx.stroke();
+      if(mo>.6){ctx.beginPath();ctx.ellipse(mx,ey+es*.26,es*.09,es*.04,0,0,7);ctx.fillStyle='#ff6f8a';ctx.fill();}
+      ctx.font='700 12px Fredoka,sans-serif';ctx.fillStyle=INK;ctx.fillText('Touillette',mx,ey+es/2+15);
+      if(stun>0){ctx.font='18px sans-serif';ctx.fillText('🥵',mx+es*.45,ey-es*.4);}if(fire>0){ctx.font='22px sans-serif';ctx.fillText('🔥',mx-es*.45,ey-es*.4);}
+      if(chew>0)bubbleText(ctx,mx,ey-es*.6-8,'Miam !',12);else if(sad>0)bubbleText(ctx,mx,ey-es*.6-8,'Ohhh…',12);
+      // le viseur qui balaie
+      if(!over&&n<N){const ax=aimX();ctx.strokeStyle='rgba(229,72,77,.45)';ctx.setLineDash([6,6]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ax,g.sy-20);ctx.lineTo(ax,ey+es*.2);ctx.stroke();ctx.setLineDash([]);
+        ctx.beginPath();ctx.arc(ax,ey+es*.2,16,0,7);ctx.lineWidth=3.5;ctx.strokeStyle='#e5484d';ctx.stroke();ctx.beginPath();ctx.moveTo(ax-24,ey+es*.2);ctx.lineTo(ax+24,ey+es*.2);ctx.moveTo(ax,ey+es*.2-24);ctx.lineTo(ax,ey+es*.2+24);ctx.lineWidth=2;ctx.stroke();
+        if(!fly){ctx.font='30px sans-serif';ctx.fillText(EM[next],ax,g.sy+8);}}
+      ctx.fillStyle='#d9a46c';rr(ctx,10,g.sy+18,W-20,24,10);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();
+      ctx.font='700 12px Fredoka,sans-serif';ctx.fillStyle='#fff';if(n<N)ctx.fillText('Prochaine : '+NM[next],W/2,H-8);
+      if(fly){const y=g.sy+(ey+g.es*.2-g.sy)*fly.p;ctx.save();ctx.translate(fly.x,y);ctx.rotate(fly.rot);ctx.font=Math.round(30-fly.p*6)+'px sans-serif';ctx.textBaseline='middle';ctx.fillText(EM[fly.kind],0,0);ctx.restore();ctx.textBaseline='alphabetic';}
+      for(const f of fx)floatText(ctx,f);
+      if(t<4&&n===0&&!fly)bubbleText(ctx,W/2,H*.56,'Touche l\'écran quand le viseur 🎯 est sur la bouche de Touillette !',11);},
+    _dbg:()=>({t,n,pts,eaten,over,ex,ax:aimX()/cv.W,fly:!!fly}),
+    destroy(){cv.c.removeEventListener('pointerdown',down);cv.destroy();}};
+}
+
+/* ================= IDÉE DU CLUB : la buvette en folie de Stéphane ================= */
+function gameTireuse(stage,api){
+  const cv=makeCanvas(stage),ctx=cv.ctx,NL=3,GOAL=30;
+  const SI=svgImg(avatar(CHARS.stephane.look,{viewBox:'30 20 140 140'})),CI=svgImg(avatar(CHARS.christian.look,{viewBox:'30 20 140 140'}));
+  const LOOKS=Array.from({length:8},()=>svgImg(avatar(randLook({shirt:PINK,logo:true}),{viewBox:'30 20 140 140'})));
+  let t=0,over=false,cust=[],beers=[],glasses=[],served=0,pts=0,acc=0,lane=1,spawn=1,keg=8,kegTap=0,fx=[],shake=0;
+  const hud=()=>api.hud(`🍺 ${served}/${GOAL}  💥 ${acc}/3${keg<=0?'  🛢️ VIDE':''}`);
+  const geo=()=>{const W=cv.W,H=cv.H,top=H*.3,gap=(H*.7-50)/NL;return{W,H,ly:i=>top+gap*(i+.5),L:16,R:W-74,kx:W-40,ky:H*.2};};
+  const X=(g,x)=>g.L+(g.R-g.L)*x;
+  function addC(){const vip=t>20&&Math.random()<.1;cust.push({l:Math.floor(Math.random()*NL),x:.02,v:(.045+Math.min(.07,t*.0011))*(vip?1.3:1)*(.85+Math.random()*.3),st:'walk',d:0,vip,img:vip?CI:pick(LOOKS)});}
+  function accident(txt,x,y){acc++;shake=.3;fx.push({x,y,txt,t:0,c:'#ff8a8a'});try{sfx('pop');vib(90);}catch(_){}hud();
+    if(acc>=3){over=true;api.score(served);const win=served>=GOAL;api.end(win,win?'Stéphane est fier de toi !':'La buvette a craqué…',`${served} bière${served>1?'s':''} servie${served>1?'s':''}.${win?' Le comptoir brille, les bénévoles chantent.':' Il en faut '+GOAL+' pour la buvette en folie.'}`);}}
+  const down=e=>{e.preventDefault();if(over)return;const g=geo(),p=cv.pt(e);
+    if(keg<=0&&Math.hypot(p.x-g.kx,p.y-g.ky)<60){kegTap++;try{sfx('pop');vib(15);}catch(_){}if(kegTap>=5){kegTap=0;keg=8+Math.floor(Math.random()*4);fx.push({x:g.kx-30,y:g.ky+30,txt:'Nouveau fût !',t:0,c:'#9be15d'});try{sfx('ok');}catch(_){}hud();}return;}
+    let li=-1,bd=1e9;for(let i=0;i<NL;i++){const d=Math.abs(p.y-g.ly(i));if(d<bd){bd=d;li=i;}}if(li<0||p.y<g.H*.26)return;lane=li;
+    const gl=glasses.find(o=>o.l===li&&o.x>.86);if(gl){glasses.splice(glasses.indexOf(gl),1);fx.push({x:X(g,1)-10,y:g.ly(li)-24,txt:'Rattrapé !',t:0,c:'#9be15d'});try{sfx('ok');}catch(_){}return;}
+    if(keg<=0){fx.push({x:g.W/2,y:g.ly(li)-24,txt:'🛢️ Fût vide ! Tape sur le fût',t:0,c:'#ffcf33'});return;}
+    beers.push({l:li,x:1});keg--;try{sfx('swing');}catch(_){}hud();};
+  cv.c.addEventListener('pointerdown',down);
+  hud();
+  return{
+    update(dt){dt=Math.min(dt,.05);if(over)return;t+=dt;if(shake>0)shake-=dt;const g=geo();
+      spawn-=dt;if(spawn<=0){addC();spawn=Math.max(.9,3-t*.025)*(.7+Math.random()*.6);}
+      for(const b of beers)b.x-=dt*.9;
+      for(const c of cust){if(c.st==='walk')c.x+=c.v*dt;else{c.d-=dt;c.x-=dt*.13;if(c.d<=0){c.st='walk';if(c.x>0)glasses.push({l:c.l,x:c.x+.03});}}}
+      for(const o of glasses)o.x+=dt*.42;
+      for(let i=beers.length-1;i>=0;i--){const b=beers[i];const hit=cust.filter(c=>c.l===b.l&&c.x>=-.06&&c.x>=b.x-.06&&c.x<=b.x+.06).sort((a,c)=>c.x-a.x)[0];
+        if(hit){beers.splice(i,1);hit.st='drink';hit.d=Math.max(hit.d||0,0)+(hit.vip?1.2:1.8);served++;fx.push({x:X(g,hit.x),y:g.ly(hit.l)-30,txt:hit.vip?'👑 Santé !':'🍺',t:0,c:'#ffcf33'});try{sfx('ok');}catch(_){}hud();continue;}
+        if(b.x<-.04){beers.splice(i,1);accident('💥 Verre cassé !',X(g,0)+20,g.ly(b.l)-20);if(over)return;}}
+      for(let i=cust.length-1;i>=0;i--){const c=cust[i];if(c.x<-.08&&c.st!=='walk'){cust.splice(i,1);continue;}if(c.x>=1){cust.splice(i,1);accident('😠 Furieux !',X(g,1)-20,g.ly(c.l)-20);if(over)return;}}
+      for(let i=glasses.length-1;i>=0;i--){if(glasses[i].x>=1.03){const o=glasses.splice(i,1)[0];accident('💥 Verre vide cassé !',X(g,1)-20,g.ly(o.l)-20);if(over)return;}}
+      for(let k=fx.length-1;k>=0;k--){fx[k].t+=dt;if(fx[k].t>1.3)fx.splice(k,1);}},
+    draw(){const g=geo(),W=g.W,H=g.H;ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(Math.sin(t*90)*4,0);
+      const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#3b2a5c');bg.addColorStop(1,'#6b4a8c');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+      ctx.font='800 15px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle='#ffe14d';ctx.fillText('🍺 LA BUVETTE EN FOLIE 🍺',W/2-24,H*.1);
+      // fût
+      ctx.fillStyle='#9aa3ad';rr(ctx,g.kx-24,g.ky-26,48,52,10);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();
+      ctx.fillStyle=keg>3?'#2fb36d':keg>0?'#ffcf33':'#e5484d';const kf=Math.max(0,Math.min(1,keg/10));rr(ctx,g.kx-17,g.ky+20-40*kf,34,40*kf,5);ctx.fill();
+      if(keg<=0){ctx.font='700 11px Fredoka,sans-serif';ctx.fillStyle='#fff';ctx.fillText(`Tape ! ${kegTap}/5`,g.kx,g.ky+40);if(Math.floor(t*4)%2)bubbleText(ctx,g.kx-60,g.ky,'Fût vide !',11);}
+      for(let i=0;i<NL;i++){const y=g.ly(i);
+        ctx.fillStyle='#c98a52';rr(ctx,g.L-6,y+14,g.R-g.L+12,16,7);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();
+        ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(X(g,.86),y-24,X(g,1)-X(g,.86),38);
+        // tireuse au bout
+        ctx.fillStyle='#c0c7cf';rr(ctx,g.R+8,y-14,14,30,5);ctx.fill();ctx.stroke();ctx.fillStyle='#e0217a';rr(ctx,g.R+10,y-26,10,14,4);ctx.fill();ctx.stroke();
+        if(i===lane){const ss=46;ctx.save();ctx.beginPath();ctx.arc(g.R+46,y,ss/2,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.clip();drawImg(ctx,SI,g.R+46-ss/2,y-ss/2,ss,ss);ctx.restore();ctx.beginPath();ctx.arc(g.R+46,y,ss/2,0,7);ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();}}
+      const cs=Math.min(46,W*.12);
+      for(const c of cust){const x=X(g,c.x),y=g.ly(c.l)-6;ctx.save();ctx.beginPath();ctx.arc(x,y,cs/2,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.clip();drawImg(ctx,c.img,x-cs/2,y-cs/2,cs,cs);ctx.restore();ctx.beginPath();ctx.arc(x,y,cs/2,0,7);ctx.lineWidth=2.5;ctx.strokeStyle=c.x>.8&&c.st==='walk'?'#e5484d':INK;ctx.stroke();
+        if(c.vip){ctx.font='14px sans-serif';ctx.fillText('👑',x,y-cs/2-2);}if(c.st==='drink'){ctx.font='18px sans-serif';ctx.fillText('🍺',x+cs*.45,y);}}
+      ctx.font='24px sans-serif';ctx.textBaseline='middle';for(const b of beers)ctx.fillText('🍺',X(g,b.x),g.ly(b.l)+4);
+      for(const o of glasses){ctx.globalAlpha=o.x>.86&&Math.floor(t*8)%2?.5:1;ctx.fillText('🥛',X(g,o.x),g.ly(o.l)+6);ctx.globalAlpha=1;}ctx.textBaseline='alphabetic';
+      ctx.restore();for(const f of fx)floatText(ctx,f);
+      if(t<4.5)bubbleText(ctx,W/2-30,H*.3,'Touche un comptoir pour servir. Rattrape les verres vides au bout !',11);},
+    _dbg:()=>({t,served,acc,over,keg,cust:cust.map(c=>[c.l,+c.x.toFixed(2),c.st]),gl:glasses.map(o=>[o.l,+o.x.toFixed(2)]),be:beers.length}),
+    destroy(){cv.c.removeEventListener('pointerdown',down);cv.destroy();}};
+}
+
+/* ================= IDÉE DU CLUB : la sieste d'or de Laetitia (la pile sur le transat) ================= */
+function gameSieste(stage,api){
+  const cv=makeCanvas(stage),ctx=cv.ctx,GOAL=12;
+  const LS=svgImg(avatar(CHARS.laetitia.look,{viewBox:'30 20 140 140'}));
+  const ITEMS=[{e:'🛟',c:'#ff6b5b',w:96},{e:'🍟',c:'#ffcf33',w:120},{e:'🧢',c:'#3c8ee6',w:80},{e:'🏄',c:'#2fb36d',w:128},{e:'🧺',c:'#ff9ec8',w:100},{e:'🦆',c:'#ffe14d',w:74},{e:'📣',c:'#b06bff',w:84},{e:'🧴',c:'#4fd0d3',w:70},{e:'🩴',c:'#ff8a3d',w:88}];
+  const BH=34;
+  let t=0,over=false,stack=[],cur=null,fall=null,drops=[],noise=0,cam=0,camT=0,fx=[],ph=0,zz=0,woke=0,miss=0;
+  const geo=()=>{const W=cv.W,H=cv.H;return{W,H,base:H-92,lx:W/2+W*.08};};
+  const newCur=()=>{const it=stack.length>=GOAL-1?{e:'🏆',c:'#ffd700',w:86}:pick(ITEMS);const W=cv.W;cur=Object.assign({},it,{w:Math.min(it.w,W*.34)});ph=Math.random()*6;};
+  const hud=()=>api.hud(`🏗️ ${stack.length}/${GOAL}  😪 ${Math.round(noise)} %`);
+  const topY=i=>geo().base-BH*(i+1);
+  const down=e=>{e.preventDefault();if(over||fall||!cur)return;const g=geo(),amp=g.W*.32;fall={x:g.lx+amp*Math.sin(ph)*.9,y:topY(stack.length)-cam-150,vy:0,it:cur};cur=null;try{sfx('swing');}catch(_){}};
+  cv.c.addEventListener('pointerdown',down);
+  const wake=()=>{if(over)return;over=true;woke=1;try{sfx('pop');vib([80,40,120]);}catch(_){}api.score(stack.length);
+    setTimeout(()=>api.end(false,'Laetitia est réveillée !',`« TOUS À VOS POSTES ! » Ta pile montait à ${stack.length} objet${stack.length>1?'s':''} sur son transat. Il en faut ${GOAL} pour la sieste d'or.`),900);};
+  function settle(f){const g=geo(),under=stack.length?stack[stack.length-1]:{x:g.lx,w:g.W*.42};const off=f.x-under.x,lim=(under.w+f.it.w)/2*.62;
+    if(Math.abs(off)>lim){miss++;noise+=42;drops.push({x:f.x,y:topY(stack.length),vy:-80,vx:off>0?120:-120,r:0,it:f.it});fx.push({x:f.x,y:topY(stack.length)-cam,txt:pick(['CLONG !','BADABOUM !','Patatras !']),t:0,c:'#ff8a8a'});try{sfx('pop');vib(80);}catch(_){}
+      if(noise>=100){wake();return;}newCur();hud();return;}
+    const r=Math.abs(off)/lim;noise+=4+r*36;stack.push({x:f.x,w:f.it.w,e:f.it.e,c:f.it.c,wob:r});
+    const perf=r<.1;fx.push({x:f.x,y:topY(stack.length-1)-cam-10,txt:perf?'Parfait ! 🤫':r<.5?'Ouf…':'Ça penche ! 😬',t:0,c:perf?'#9be15d':r<.5?'#ffcf33':'#ff8a8a'});if(perf)noise=Math.max(0,noise-6);try{sfx(perf?'ok':'pop');}catch(_){}
+    camT=Math.max(0,(stack.length-5)*BH);
+    if(noise>=100){wake();return;}
+    if(stack.length>=GOAL){over=true;api.score(stack.length);setTimeout(()=>api.end(true,'La sieste d\'or !',`${GOAL} objets empilés sur le transat, avec la coupe 🏆 au sommet… et Laetitia dort toujours. Quand elle se réveillera, elle ne comprendra rien !`),900);hud();return;}
+    newCur();hud();}
+  newCur();hud();
+  return{
+    update(dt){dt=Math.min(dt,.05);t+=dt;zz+=dt;ph+=dt*(1.9+stack.length*.22);noise=Math.max(0,noise-dt*1.2);cam+=(camT-cam)*Math.min(1,dt*4);
+      if(fall){fall.vy+=1400*dt;fall.y+=fall.vy*dt;if(fall.y>=topY(stack.length)){const f=fall;fall=null;settle(f);}}
+      for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.vy+=1200*dt;d.y+=d.vy*dt;d.x+=d.vx*dt;d.r+=dt*6;if(d.y>cv.H+cam+80)drops.splice(i,1);}
+      for(let k=fx.length-1;k>=0;k--){fx[k].t+=dt;if(fx[k].t>1.3)fx.splice(k,1);}if(!over)hud();},
+    draw(){const g=geo(),W=g.W,H=g.H;ctx.clearRect(0,0,W,H);
+      const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#ffd7a8');bg.addColorStop(.6,'#bfe9ff');bg.addColorStop(1,'#e8dcc6');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+      ctx.save();ctx.translate(0,cam);
+      // transat + Laetitia
+      const ls=Math.min(84,W*.22),ly=g.base-ls*.28;ctx.fillStyle='#ff9ec8';rr(ctx,g.lx-W*.24,g.base,W*.48,26,12);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();
+      ctx.save();ctx.translate(Math.max(ls/2+4,g.lx-W*.24-ls*.25),ly);ctx.rotate(woke?0:-.3);ctx.beginPath();ctx.arc(0,0,ls/2,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.save();ctx.clip();drawImg(ctx,LS,-ls/2,-ls/2,ls,ls);ctx.restore();ctx.beginPath();ctx.arc(0,0,ls/2,0,7);ctx.lineWidth=3.5;ctx.strokeStyle=woke?'#e5484d':INK;ctx.stroke();ctx.restore();
+      if(!woke){ctx.font='20px sans-serif';ctx.textAlign='center';const k=(zz%2)/2;ctx.globalAlpha=1-k;ctx.fillText('💤',Math.max(ls/2+4,g.lx-W*.24-ls*.25)+ls*.45+k*16,ly-ls*.55-k*26);ctx.globalAlpha=1;}
+      // la pile (elle penche un peu quand c'est mal posé)
+      const sway=Math.sin(t*2.2)*Math.min(.06,stack.reduce((a,b)=>a+b.wob,0)*.006);
+      ctx.save();ctx.translate(g.lx,g.base);ctx.rotate(sway);ctx.translate(-g.lx,-g.base);
+      stack.forEach((b,i)=>{const y=topY(i);ctx.fillStyle=b.c;rr(ctx,b.x-b.w/2,y,b.w,BH-2,9);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=INK;ctx.stroke();ctx.font='22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.e,b.x,y+BH/2);ctx.textBaseline='alphabetic';});
+      ctx.restore();
+      if(fall){const it=fall.it;ctx.fillStyle=it.c;rr(ctx,fall.x-it.w/2,fall.y,it.w,BH-2,9);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=INK;ctx.stroke();ctx.font='22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.e,fall.x,fall.y+BH/2);ctx.textBaseline='alphabetic';}
+      for(const d of drops){ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.r);ctx.fillStyle=d.it.c;rr(ctx,-d.it.w/2,0,d.it.w,BH-2,9);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2.5;ctx.stroke();ctx.font='22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(d.it.e,0,BH/2);ctx.restore();}
+      ctx.restore();
+      // l'objet qui se balance en haut (grue du club)
+      if(cur&&!over){const amp=W*.32,x=g.lx+amp*Math.sin(ph)*.9,y=58;ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2,16);ctx.lineTo(x,y);ctx.stroke();
+        ctx.fillStyle=cur.c;rr(ctx,x-cur.w/2,y,cur.w,BH-2,9);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=INK;ctx.stroke();ctx.font='22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(cur.e,x,y+BH/2);ctx.textBaseline='alphabetic';
+        const tx=stack.length?stack[stack.length-1].x:g.lx;ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(27,42,58,.35)';ctx.beginPath();ctx.moveTo(x,y+BH);ctx.lineTo(x,topY(stack.length)+cam);ctx.stroke();ctx.setLineDash([]);}
+      // jauge de réveil
+      const bw=W*.6,bx=(W-bw)/2,by=H-22;ctx.fillStyle='#0003';rr(ctx,bx,by,bw,12,6);ctx.fill();ctx.fillStyle=noise<50?'#2fb36d':noise<80?'#ffcf33':'#e5484d';rr(ctx,bx,by,bw*Math.min(1,noise/100),12,6);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=INK;rr(ctx,bx,by,bw,12,6);ctx.stroke();
+      ctx.font='700 11px Fredoka,sans-serif';ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText('😪 Laetitia se réveille…',W/2,by-4);
+      for(const f of fx)floatText(ctx,f);
+      if(woke)bubbleText(ctx,W/2,H*.4,'TOUS À VOS POSTES !',15);
+      if(t<4&&!stack.length)bubbleText(ctx,W/2,H*.32,'Touche pour lâcher l\'objet pile sur la pile, sans réveiller Laetitia !',11);},
+    _dbg:()=>({t,n:stack.length,noise,over,cx:cur?(geo().lx+cv.W*.32*Math.sin(ph)*.9)/cv.W:null,tx:(stack.length?stack[stack.length-1].x:geo().lx)/cv.W,fall:!!fall}),
+    destroy(){cv.c.removeEventListener('pointerdown',down);cv.destroy();}};
+}
+
 /* ================= FÊTE DU CLUB : le parking ================= */
 function gameParking(stage,api){
   const cv=makeCanvas(stage),ctx=cv.ctx,LV=[{N:5,f:.72},{N:6,f:.74},{N:6,f:.8},{N:7,f:.8}],LIMIT=240,D=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -6552,7 +6734,7 @@ function gamePierre(stage,api){
 }
 
 /* ================= Navigation ================= */
-const GAMES={rennes:gameRennes,victor:gameVictor,parking:gameParking,clement:gameClement,simon:gameSimon,julien:gameJulien,alex:gameAlex,laurence:gameLaurence,romain:gameRomain,pierre:gamePierre,willi:gameWilli,maurice:gameMaurice,pascal:gamePascal,angelique:gameAngelique,helene:gameHelene,manon:gameManon,mickey:gameMickey,lilian:gameLilian,alix:gameAlix,kayak:gameKayak,dario:gameDario,bouchon:gameBouchon,zoe:gameZoe,francoise:gameFrancoise,matheo:gameMatheo,gwen:gameGwen,anthony:gameAnthony,david:gameDavid,jf:gameJF,richard:gameRichard,margaux:gameMargaux,stephane:gameStephane,manu:gameManu,christine:gameChristine,ethan:gameEthan,aude:gameAude,nathan:gameNathan,duo:gameDuo,roland:gameRoland,christian:gameChristian,laetitia:gameLaetitia,marcel:gameMarcel,christophe:gameChristophe,agnes:gameAgnes,jacky:gameJacky,noel:gameNoel,bonus:gameBonus};
+const GAMES={rennes:gameRennes,victor:gameVictor,parking:gameParking,clement:gameClement,simon:gameSimon,julien:gameJulien,alex:gameAlex,laurence:gameLaurence,romain:gameRomain,pierre:gamePierre,willi:gameWilli,maurice:gameMaurice,pascal:gamePascal,angelique:gameAngelique,helene:gameHelene,manon:gameManon,mickey:gameMickey,lilian:gameLilian,alix:gameAlix,kayak:gameKayak,dario:gameDario,bouchon:gameBouchon,zoe:gameZoe,francoise:gameFrancoise,matheo:gameMatheo,gwen:gameGwen,anthony:gameAnthony,david:gameDavid,jf:gameJF,richard:gameRichard,margaux:gameMargaux,stephane:gameStephane,manu:gameManu,christine:gameChristine,ethan:gameEthan,aude:gameAude,nathan:gameNathan,duo:gameDuo,roland:gameRoland,christian:gameChristian,laetitia:gameLaetitia,marcel:gameMarcel,christophe:gameChristophe,agnes:gameAgnes,jacky:gameJacky,noel:gameNoel,saucisson:gameSaucisson,tireuse:gameTireuse,sieste:gameSieste,bonus:gameBonus};
 let current=null,raf=0,last=0,ended=false,curKey=null,typing=null,freshCard=null;
 /* historique des pages pour la flèche ← */
 const NAVH=[];let NAVSKIP=false;const NAV_NOHIST=['title','intro','game'];
@@ -6616,6 +6798,9 @@ const MG_CARDS={
   rennes:{r:'E',e:'🦌',t:"Le relais de Noël : un renne, le Père Noël, un lutin et un bonhomme de neige, en rythme avec les clochettes !"},
   victor:{r:'R',e:'🗣️',t:"Victor a toujours quelque chose à raconter. Zoé, elle, a appris à esquiver !"},
   parking:{r:'R',e:'🚗',t:"Le parking de la fête du club est plein à craquer. Une voiture ne part que tout droit… et ça klaxonne !"},
+  saucisson:{r:'R',e:'🥓',t:"Une idée de Christian, élue par le club : Touillette ouvre grand, le saucisson vole. Record : 7 mètres !"},
+  tireuse:{r:'R',e:'🍺',t:"Une idée de Yallaaa, élue par le club : 3 comptoirs, des bénévoles assoiffés, et Stéphane qui fait glisser les bières."},
+  sieste:{r:'R',e:'😴',t:"Une idée de Christian, élue par le club : chut, Laetitia dort… et tout le club empile ses affaires sur son transat."},
   bonus:{r:'L',e:'🕶️',t:"Casquette, lunettes noires, et le plat le plus spectaculaire du club. Qui est-il vraiment ?"}
 };
 const MG_ORDER=ORDER.filter(k=>MG_CARDS[k]);
@@ -6656,6 +6841,19 @@ function colListen(){try{if(!colRef||!colRef.listen)return;if(document.visibilit
 document.addEventListener('visibilitychange',colListen);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(()=>{try{strTick();}catch(_){}},2500);});
 setTimeout(()=>{try{if(!cloudOK)strTick();}catch(_){}},9000);
+/* 📣 annonce unique : les 3 idées gagnantes de la boîte à idées sont en ligne */
+function annIdees(){try{if(window.GG_NOSAVE)return;COL.annSeen=COL.annSeen||{};if(COL.annSeen.idees1||Date.now()>Date.parse('2026-12-31T23:00:00Z'))return;
+  if(progBlocked()||document.querySelector('.giftpop')||document.querySelector('#title.active,#intro.active,#game.active')){setTimeout(annIdees,1500);return;}
+  COL.annSeen.idees1=Date.now();saveCol();
+  const L=[['saucisson','Christian',5],['tireuse','Yallaaa',5],['sieste','Christian',4]];
+  const pop=document.createElement('div');pop.className='giftpop';
+  pop.innerHTML=`<div class="gcard"><div class="emo">🗳️</div><h3>Vos idées sont en ligne !</h3><p style="margin:4px 0 10px">Le club a voté dans la 💡 boîte à idées : voici les 3 nouveaux mini-jeux.</p>
+    ${L.map(([k,who,v])=>`<button class="annrow" data-k="${k}"><span class="annav" style="background:${CHARS[k].bg}">${avatar(CHARS[k].look,{viewBox:'30 20 140 140'})}</span><span><b>${esc(CHARS[k].game)}</b><small>Idée de ${esc(who)} · ${v} votes</small></span><i>▶</i></button>`).join('')}
+    <p style="font-size:13px;opacity:.8;margin:10px 0 0">Propose tes idées chaque lundi, mardi et mercredi !</p><div class="endbtns" style="margin-top:12px"><button class="btn" id="annOk">Super !</button></div></div>`;
+  $('#app').appendChild(pop);try{sfx('win');}catch(_){}
+  pop.querySelector('#annOk').onclick=()=>pop.remove();
+  pop.querySelectorAll('.annrow').forEach(b=>b.onclick=()=>{pop.remove();try{startGame(b.dataset.k);}catch(_){}});}catch(_){}}
+setTimeout(annIdees,4500);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#strChip'))strInfo();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')cloudFlush();});
 /* Manager sur plusieurs appareils : la partie la plus avancée gagne. On compare d'abord la saison (p), puis l'argent gagné en tout.
    (Avant, seul l'argent comptait : un appareil resté en saison 15 pouvait « gagner » grâce aux gains hors ligne et écraser la saison 16.)
@@ -7048,7 +7246,7 @@ $('#boostClose').onclick=()=>{const opened=BST&&BST.phase!=='pack';closeBooster(
 
 /* ================= CLASSEMENTS ================= */
 /* Mesure par mini-jeu : temps de victoire (plus court = mieux) ou points (plus = mieux) */
-const METRIC={victor:{t:'pts',u:'mots esquivés'},romain:{t:'pts',u:'ballons'},pierre:{t:'pts',u:'points'},angelique:{t:'pts',u:'verres'},manon:{t:'pts',u:'regards'},ethan:{t:'pts',u:'soulevés'},christine:{t:'pts',u:'%'},bonus:{t:'pts',u:'pts'},laetitia:{t:'wins',u:'victoires'}};
+const METRIC={saucisson:{t:'pts',u:'points'},tireuse:{t:'pts',u:'bières'},sieste:{t:'pts',u:'objets'},victor:{t:'pts',u:'mots esquivés'},romain:{t:'pts',u:'ballons'},pierre:{t:'pts',u:'points'},angelique:{t:'pts',u:'verres'},manon:{t:'pts',u:'regards'},ethan:{t:'pts',u:'soulevés'},christine:{t:'pts',u:'%'},bonus:{t:'pts',u:'pts'},laetitia:{t:'wins',u:'victoires'}};
 const metricOf=k=>METRIC[k]||{t:'time',u:'s'};
 COL.best=COL.best||{};COL.wins_n=COL.wins_n||{};
 let boardRefresh=null,boardAt=0,boardMode='';let BOARD={},boardRef=null,myId=null,USER=null,rkTab='time',rkGame=null,pendingScore=null,gameT0=0;
@@ -7245,7 +7443,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=89;
+const APP_V=90;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -13886,7 +14084,7 @@ const api={
       const ptc=PLAYCTX&&PLAYCTX.t==='party',svc=PLAYCTX&&PLAYCTX.t==='surv';$('#toSel').textContent=svc?(PLAYCTX.done?'Mini-jeux':'Arrêter'):ptc?'🎲 Retour à la partie':PLAYCTX?'⚔️ Défis':'Persos';$('#again').hidden=ptc;$('#again').textContent=svc?(PLAYCTX.done?'🔁 Rejouer la survie':'Suivant ▶'):'Rejouer';$('#end').classList.add('show');$('#again').focus();},400);}
 };
 /* règle du jeu : affichée au premier lancement de chaque mini-jeu, et avec le bouton ? */
-const RULES={"rennes": {"b": "Finis le relais sur le podium : 4 longueurs, 4 nageurs de Noël.", "c": "Touche l'écran en rythme, quand le cercle blanc arrive sur la cloche 🔔. Parfait = plus vite ! Quand ton nageur touche le mur, touche vite pour faire plonger le suivant."}, "victor": {"b": "Esquive les paroles de Victor pendant 45 secondes, sans te faire toucher 3 fois.", "c": "Glisse ton doigt pour déplacer Zoé. Attrape le casque 🎧 : pendant 5 secondes, plus rien ne l'atteint !"}, "parking": {"b": "Vide les 4 parkings de la fête du club en moins de 4 minutes.", "c": "Touche une voiture : elle part tout droit, seulement si personne ne bloque la route jusqu'à la sortie. Sinon c'est l'accrochage… et ça râle !"}, "roland": {"b": "Ramène les 8 nageurs au bord en 45 secondes.", "c": "Touche l'écran pour lancer la bouée sur un nageur qui appelle à l'aide."}, "christian": {"b": "Fais un sans-faute.", "c": "Retiens qui a des cheveux, puis glisse chaque carte (ou touche un bouton) : cheveux ou pas de cheveux ?"}, "laetitia": {"b": "Tiens 40 secondes sans laisser 3 postes vides.", "c": "Touche les jeunes qui quittent leur poste pour les renvoyer surveiller."}, "marcel": {"b": "Sers tout le monde sans une seule erreur.", "c": "Eau pour un enfant, un nageur (bonnet, lunettes, serviette) ou quelqu'un qui a trop bu. Bière pour les autres."}, "christophe": {"b": "Démasque Christophe 3 fois avant la fin du chrono.", "c": "Cherche-le dans la foule et touche-le."}, "agnes": {"b": "Sers 15 nageurs avant d'en rater 5.", "c": "Touche un nageur affamé pour lui lancer une mini-quiche."}, "jacky": {"b": "Trouve les 7 différences à chaque manche avant la fin du temps.", "c": "Compare les deux images et touche chaque différence."}, "noel": {"b": "Ramasse 15 cadeaux en 45 secondes sans trop te mouiller.", "c": "Glisse le doigt pour déplacer le Père Noël : passe sur les cadeaux, évite l'eau."}, "duo": {"b": "Papote jusqu'à 100 % sans te faire prendre 3 fois.", "c": "Garde le doigt appuyé pour papoter et lâche dès que Christian regarde. Et surveille les enfants !"}, "christine": {"b": "Réussis au moins 70 % des mouvements.", "c": "Tape le bon mouvement au moment où il arrive dans le cercle."}, "ethan": {"b": "Soulève la barre en 15 secondes… et garde-la en haut !", "c": "Tape le plus vite possible : si tu ralentis, la barre redescend."}, "aude": {"b": "Tranche 30 oranges sans rater 3 fois.", "c": "Glisse le doigt pour trancher les oranges… mais jamais les bouteilles !"}, "nathan": {"b": "Amène Nathan jusqu'à sa chérie sans toucher un thon.", "c": "Pars de Nathan et trace son chemin avec le doigt. Chaque niveau a plus de thons."}, "manu": {"b": "Rattrape le soutien-gorge 5 fois avant qu'il tombe devant tout le monde.", "c": "Glisse le doigt pour placer Manue sous le soutien-gorge. Attention aux coups de vent !"}, "stephane": {"b": "Tiens 8 refrains pour faire craquer Stéphane.", "c": "Regarde la suite de touches qui s'allument, puis répète-la. Elle s'allonge à chaque fois. 3 erreurs max."}, "margaux": {"b": "Attrape 20 enfants en bas du toboggan, 5 erreurs max.", "c": "Touche les enfants qui arrivent seuls. Pas ceux qui sont déjà accompagnés !"}, "richard": {"b": "Fais sortir tous les enfants de l'eau sans casser d'oreilles.", "c": "Maintiens pour siffler : plus tu tiens, plus ça porte loin. Lâche avant le rouge, sinon AÏE !"}, "jf": {"b": "Marque 5 buts sur 10 tirs.", "c": "Tire le ballon en arrière, vise et lâche pour tirer."}, "david": {"b": "Échappe à Marcel pendant 6 manches sans vider ton portefeuille.", "c": "Touche une cachette pour David avant que Marcel arrive."}, "anthony": {"b": "Cours jusqu'au nageur en détresse sans tomber 3 fois.", "c": "Glisse à gauche ou à droite pour changer de côté, vers le haut (ou tape) pour sauter."}, "gwen": {"b": "Réussis 6 analyses de chlore, 3 erreurs max.", "c": "Glisse les produits dans le tube dans le bon ordre, puis lis le bon résultat."}, "francoise": {"b": "Ramène 12 enfants au bord, pas plus de 3 qui boivent la tasse.", "c": "Touche l'enfant le plus urgent pour sauter le chercher, puis tape gauche, droite… pour nager."}, "matheo": {"b": "Ramasse tout ce qui flotte au fond, sans manquer d'air.", "c": "Glisse le doigt pour guider l'épuisette et vide-la au bord quand elle est pleine. Remonte respirer !"}, "zoe": {"b": "Écrase le gâteau sur la tête de Christian sans te faire repérer 3 fois.", "c": "Glisse le doigt pour approcher en douceur et cache-toi derrière les obstacles. Touche sa tête pour lancer !"}, "alix": {"b": "Fais revenir Hulk sans avoir trop honte.", "c": "Maintiens pour remplir l'appel et lâche dans la bonne zone. Si Hulk file vers le bassin, attention au plouf !"}, "kayak": {"b": "Remonte les 2 téléphones au kayak sans manquer d'air.", "c": "Glisse le doigt pour plonger, suis les vibrations 📳, attrape le téléphone et ramène-le au kayak."}, "dario": {"b": "Trouve la bonne excuse à chaque rencontre pour échapper à l'aquajogging.", "c": "Lis bien ce qu'on te dit : un indice cache la seule excuse qui tient la route. 3 vies."}, "bouchon": {"b": "Récupère les 4 clés de chaque niveau avec Bouchon.", "c": "Glisse le doigt pour la déplacer. Évite les douches, les pieds, les vêtements et les bouches d'aspiration."}, "bonus": {"b": "Fais le plat parfait à chaque plongeoir.", "c": "Touche l'écran pour sauter : il faut arriver à plat (90°) dans l'eau. Plus c'est haut, plus ça tourne !"}, "lilian": {"b": "Grimpe jusqu'au sommet sans tomber 3 fois.", "c": "Touche à gauche ou à droite selon la prise qui brille. Quand une pierre tombe, ne bouge plus !"}, "mickey": {"b": "Donne 20 cartes du club sans te tromper 3 fois.", "c": "Donne une carte seulement aux futures mamans 🤰 et aux poussettes 👶. Pas aux autres !"}, "manon": {"b": "Tiens 45 secondes sans que personne ne voie les fesses de Manon.", "c": "Glisse la serviette devant chaque regard 👀. 2 vies seulement !"}, "helene": {"b": "Soigne 20 enfants sans te tromper 3 fois.", "c": "Écoute le bobo et touche le bon soin dans la trousse."}, "pascal": {"b": "Attrape 25 tire-au-flanc avant de te tromper 3 fois.", "c": "Touche ceux qui trichent… mais pas ceux qui font leur virage ou qui nagent vraiment !"}, "angelique": {"b": "Apporte au moins 8 verres à table en 3 tournées.", "c": "Glisse le doigt pour garder le plateau droit, même quand Angélique tangue un peu…"}, "maurice": {"b": "Fais avancer l'aquabike de Maurice avec 5 inventions folles.", "c": "Chaque invention a sa règle, écrite en haut de l'écran. 3 vies."}, "willi": {"b": "Emmène Willi jusqu'à Metz sur routes, rivières et lacs.", "c": "Touche pour changer : les flotteurs juste avant l'eau, les roues juste avant la route. Saute les obstacles !"}, "pierre": {"b": "Fais 60 points de scoops en 60 secondes.", "c": "Touche un scoop au bon moment pour le photographier. Les simples nageurs font perdre des points !"}, "laurence": {"b": "Fais 4 longueurs (100 m) sans toucher les lignes d'eau 3 fois.", "c": "Penche le téléphone vers l'avant pour courir, à gauche ou à droite pour rester au milieu. Attention aux remous ! Sans inclinaison : garde 🏃‍♀️ appuyé et utilise ◀ ▶."}, "romain": {"b": "Tiens 45 secondes sans laisser tomber 3 ballons.", "c": "Un pouce de chaque côté de l'écran : le gauche déplace Romain, le droit son coéquipier. Place-toi sous les ombres, là où les ballons vont tomber."}, "clement": {"b": "Remonte 5 films du club dans le bon ordre, le plus vite possible.", "c": "Fais glisser une image sur une autre pour les échanger (ou touche-les l'une après l'autre), puis ▶ Lecture. Mauvais ordre : +5 s. Touche le 🐟 caché pour gagner 3 s !"}, "simon": {"b": "8 niveaux : retrouve un mot de la piscine aux lettres mélangées, avec une lettre de plus à chaque niveau (de 4 à 11).", "c": "Touche les bouées dans le bon ordre pour écrire le mot (l'indice de Simon t'aide). Touche une lettre posée pour l'enlever. 💡 une lettre : +5 s, ⏭ passer : +10 s."}, "julien": {"b": "Garde le doigt 30 secondes sur la barbichette de Julien.", "c": "Julien bouge sans arrêt, et quand le club l'embête (❗ BOUH, ATCHOUM…), il sursaute d'un coup : suis sa barbichette du doigt ! Si tu la lâches ou lèves le doigt plus d'une seconde : une vie en moins (3 vies)."}, "alex": {"b": "Reconnecte les câbles du site du club sur 5 tableaux.", "c": "Touche une tuile pour la faire tourner. Relie le serveur 🖥️ à tous les écrans 📱 : les câbles branchés s'allument en bleu."}};
+const RULES={"saucisson": {"b": "Fais au moins 12 points en 10 rondelles.", "c": "Le viseur 🎯 balaie la buvette : touche l'écran quand il est sur la bouche de Touillette (Ethan) qui bouge ! Dans la bouche : +3, de justesse : +1. 3 de suite dans la bouche : +2. 🟡 or = x2, 🥒 cornichon = 0, 🌶️ chorizo = il ne bouge plus. Attention au vent !"}, "tireuse": {"b": "Sers 30 bières avant 3 accidents.", "c": "Touche un comptoir pour faire glisser une bière vers les bénévoles qui avancent. Rattrape les verres vides qui reviennent au bout (touche le comptoir quand ils clignotent). Bénévole arrivé au bout, bière dans le vide ou verre cassé = accident. Fût vide : tape 5 fois dessus. 👑 Christian boit très vite !"}, "sieste": {"b": "Empile 12 objets sur le transat de Laetitia sans la réveiller.", "c": "L'objet se balance en haut : touche pour le lâcher pile sur la pile. Mal posé, ça fait du bruit ; à côté, ça tombe : BADABOUM ! Quand la jauge 😪 est pleine, elle se réveille."}, "rennes": {"b": "Finis le relais sur le podium : 4 longueurs, 4 nageurs de Noël.", "c": "Touche l'écran en rythme, quand le cercle blanc arrive sur la cloche 🔔. Parfait = plus vite ! Quand ton nageur touche le mur, touche vite pour faire plonger le suivant."}, "victor": {"b": "Esquive les paroles de Victor pendant 45 secondes, sans te faire toucher 3 fois.", "c": "Glisse ton doigt pour déplacer Zoé. Attrape le casque 🎧 : pendant 5 secondes, plus rien ne l'atteint !"}, "parking": {"b": "Vide les 4 parkings de la fête du club en moins de 4 minutes.", "c": "Touche une voiture : elle part tout droit, seulement si personne ne bloque la route jusqu'à la sortie. Sinon c'est l'accrochage… et ça râle !"}, "roland": {"b": "Ramène les 8 nageurs au bord en 45 secondes.", "c": "Touche l'écran pour lancer la bouée sur un nageur qui appelle à l'aide."}, "christian": {"b": "Fais un sans-faute.", "c": "Retiens qui a des cheveux, puis glisse chaque carte (ou touche un bouton) : cheveux ou pas de cheveux ?"}, "laetitia": {"b": "Tiens 40 secondes sans laisser 3 postes vides.", "c": "Touche les jeunes qui quittent leur poste pour les renvoyer surveiller."}, "marcel": {"b": "Sers tout le monde sans une seule erreur.", "c": "Eau pour un enfant, un nageur (bonnet, lunettes, serviette) ou quelqu'un qui a trop bu. Bière pour les autres."}, "christophe": {"b": "Démasque Christophe 3 fois avant la fin du chrono.", "c": "Cherche-le dans la foule et touche-le."}, "agnes": {"b": "Sers 15 nageurs avant d'en rater 5.", "c": "Touche un nageur affamé pour lui lancer une mini-quiche."}, "jacky": {"b": "Trouve les 7 différences à chaque manche avant la fin du temps.", "c": "Compare les deux images et touche chaque différence."}, "noel": {"b": "Ramasse 15 cadeaux en 45 secondes sans trop te mouiller.", "c": "Glisse le doigt pour déplacer le Père Noël : passe sur les cadeaux, évite l'eau."}, "duo": {"b": "Papote jusqu'à 100 % sans te faire prendre 3 fois.", "c": "Garde le doigt appuyé pour papoter et lâche dès que Christian regarde. Et surveille les enfants !"}, "christine": {"b": "Réussis au moins 70 % des mouvements.", "c": "Tape le bon mouvement au moment où il arrive dans le cercle."}, "ethan": {"b": "Soulève la barre en 15 secondes… et garde-la en haut !", "c": "Tape le plus vite possible : si tu ralentis, la barre redescend."}, "aude": {"b": "Tranche 30 oranges sans rater 3 fois.", "c": "Glisse le doigt pour trancher les oranges… mais jamais les bouteilles !"}, "nathan": {"b": "Amène Nathan jusqu'à sa chérie sans toucher un thon.", "c": "Pars de Nathan et trace son chemin avec le doigt. Chaque niveau a plus de thons."}, "manu": {"b": "Rattrape le soutien-gorge 5 fois avant qu'il tombe devant tout le monde.", "c": "Glisse le doigt pour placer Manue sous le soutien-gorge. Attention aux coups de vent !"}, "stephane": {"b": "Tiens 8 refrains pour faire craquer Stéphane.", "c": "Regarde la suite de touches qui s'allument, puis répète-la. Elle s'allonge à chaque fois. 3 erreurs max."}, "margaux": {"b": "Attrape 20 enfants en bas du toboggan, 5 erreurs max.", "c": "Touche les enfants qui arrivent seuls. Pas ceux qui sont déjà accompagnés !"}, "richard": {"b": "Fais sortir tous les enfants de l'eau sans casser d'oreilles.", "c": "Maintiens pour siffler : plus tu tiens, plus ça porte loin. Lâche avant le rouge, sinon AÏE !"}, "jf": {"b": "Marque 5 buts sur 10 tirs.", "c": "Tire le ballon en arrière, vise et lâche pour tirer."}, "david": {"b": "Échappe à Marcel pendant 6 manches sans vider ton portefeuille.", "c": "Touche une cachette pour David avant que Marcel arrive."}, "anthony": {"b": "Cours jusqu'au nageur en détresse sans tomber 3 fois.", "c": "Glisse à gauche ou à droite pour changer de côté, vers le haut (ou tape) pour sauter."}, "gwen": {"b": "Réussis 6 analyses de chlore, 3 erreurs max.", "c": "Glisse les produits dans le tube dans le bon ordre, puis lis le bon résultat."}, "francoise": {"b": "Ramène 12 enfants au bord, pas plus de 3 qui boivent la tasse.", "c": "Touche l'enfant le plus urgent pour sauter le chercher, puis tape gauche, droite… pour nager."}, "matheo": {"b": "Ramasse tout ce qui flotte au fond, sans manquer d'air.", "c": "Glisse le doigt pour guider l'épuisette et vide-la au bord quand elle est pleine. Remonte respirer !"}, "zoe": {"b": "Écrase le gâteau sur la tête de Christian sans te faire repérer 3 fois.", "c": "Glisse le doigt pour approcher en douceur et cache-toi derrière les obstacles. Touche sa tête pour lancer !"}, "alix": {"b": "Fais revenir Hulk sans avoir trop honte.", "c": "Maintiens pour remplir l'appel et lâche dans la bonne zone. Si Hulk file vers le bassin, attention au plouf !"}, "kayak": {"b": "Remonte les 2 téléphones au kayak sans manquer d'air.", "c": "Glisse le doigt pour plonger, suis les vibrations 📳, attrape le téléphone et ramène-le au kayak."}, "dario": {"b": "Trouve la bonne excuse à chaque rencontre pour échapper à l'aquajogging.", "c": "Lis bien ce qu'on te dit : un indice cache la seule excuse qui tient la route. 3 vies."}, "bouchon": {"b": "Récupère les 4 clés de chaque niveau avec Bouchon.", "c": "Glisse le doigt pour la déplacer. Évite les douches, les pieds, les vêtements et les bouches d'aspiration."}, "bonus": {"b": "Fais le plat parfait à chaque plongeoir.", "c": "Touche l'écran pour sauter : il faut arriver à plat (90°) dans l'eau. Plus c'est haut, plus ça tourne !"}, "lilian": {"b": "Grimpe jusqu'au sommet sans tomber 3 fois.", "c": "Touche à gauche ou à droite selon la prise qui brille. Quand une pierre tombe, ne bouge plus !"}, "mickey": {"b": "Donne 20 cartes du club sans te tromper 3 fois.", "c": "Donne une carte seulement aux futures mamans 🤰 et aux poussettes 👶. Pas aux autres !"}, "manon": {"b": "Tiens 45 secondes sans que personne ne voie les fesses de Manon.", "c": "Glisse la serviette devant chaque regard 👀. 2 vies seulement !"}, "helene": {"b": "Soigne 20 enfants sans te tromper 3 fois.", "c": "Écoute le bobo et touche le bon soin dans la trousse."}, "pascal": {"b": "Attrape 25 tire-au-flanc avant de te tromper 3 fois.", "c": "Touche ceux qui trichent… mais pas ceux qui font leur virage ou qui nagent vraiment !"}, "angelique": {"b": "Apporte au moins 8 verres à table en 3 tournées.", "c": "Glisse le doigt pour garder le plateau droit, même quand Angélique tangue un peu…"}, "maurice": {"b": "Fais avancer l'aquabike de Maurice avec 5 inventions folles.", "c": "Chaque invention a sa règle, écrite en haut de l'écran. 3 vies."}, "willi": {"b": "Emmène Willi jusqu'à Metz sur routes, rivières et lacs.", "c": "Touche pour changer : les flotteurs juste avant l'eau, les roues juste avant la route. Saute les obstacles !"}, "pierre": {"b": "Fais 60 points de scoops en 60 secondes.", "c": "Touche un scoop au bon moment pour le photographier. Les simples nageurs font perdre des points !"}, "laurence": {"b": "Fais 4 longueurs (100 m) sans toucher les lignes d'eau 3 fois.", "c": "Penche le téléphone vers l'avant pour courir, à gauche ou à droite pour rester au milieu. Attention aux remous ! Sans inclinaison : garde 🏃‍♀️ appuyé et utilise ◀ ▶."}, "romain": {"b": "Tiens 45 secondes sans laisser tomber 3 ballons.", "c": "Un pouce de chaque côté de l'écran : le gauche déplace Romain, le droit son coéquipier. Place-toi sous les ombres, là où les ballons vont tomber."}, "clement": {"b": "Remonte 5 films du club dans le bon ordre, le plus vite possible.", "c": "Fais glisser une image sur une autre pour les échanger (ou touche-les l'une après l'autre), puis ▶ Lecture. Mauvais ordre : +5 s. Touche le 🐟 caché pour gagner 3 s !"}, "simon": {"b": "8 niveaux : retrouve un mot de la piscine aux lettres mélangées, avec une lettre de plus à chaque niveau (de 4 à 11).", "c": "Touche les bouées dans le bon ordre pour écrire le mot (l'indice de Simon t'aide). Touche une lettre posée pour l'enlever. 💡 une lettre : +5 s, ⏭ passer : +10 s."}, "julien": {"b": "Garde le doigt 30 secondes sur la barbichette de Julien.", "c": "Julien bouge sans arrêt, et quand le club l'embête (❗ BOUH, ATCHOUM…), il sursaute d'un coup : suis sa barbichette du doigt ! Si tu la lâches ou lèves le doigt plus d'une seconde : une vie en moins (3 vies)."}, "alex": {"b": "Reconnecte les câbles du site du club sur 5 tableaux.", "c": "Touche une tuile pour la faire tourner. Relie le serveur 🖥️ à tous les écrans 📱 : les câbles branchés s'allument en bleu."}};
 function rulesShow(k,then){const R=RULES[k],g=$('#game');if(!R||!g){then();return;}document.querySelectorAll('.rulesov').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='rulesov';o.innerHTML=`<div class="rulescard"><div class="rav" style="background:${CHARS[k].bg}">${avatar(CHARS[k].look,{viewBox:'30 20 140 140'})}</div><h3>${esc(CHARS[k].game)}</h3>
     <p><b>🎯 But</b>${esc(R.b)}</p><p><b>👆 Comment</b>${esc(R.c)}</p><button class="btn" id="rulesGo">J'ai compris ▶</button></div>`;
