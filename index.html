@@ -2852,7 +2852,7 @@ function gameChristian(stage,api){
   function memo(){
     api.hud('🧠 Mémorise');
     stage.innerHTML=`<div class="cardgame"><div class="memo-title">Retiens qui a des cheveux !</div>
-      <div class="memo-grid">${list.map(p=>`<div class="mini">${avatar(p.look)}<div class="mini-nm">${p.name}</div></div>`).join('')}</div>
+      <div class="memo-grid">${list.map(p=>`<div class="mini">${avatar(p.look,{nosanta:true})}<div class="mini-nm">${p.name}</div></div>`).join('')}</div>
       <button class="btn" id="ready">C'est bon, j'ai retenu !</button></div>`;
     stage.querySelector('#ready').onclick=play;
   }
@@ -2875,7 +2875,7 @@ function gameChristian(stage,api){
     dots[i].classList.add(ok?'ok':'ko');pc.classList.remove('enter');
     pc.style.transform=`translateX(${hair?40:-40}px) rotate(${hair?6:-6}deg)`;
     setTimeout(()=>{
-      pc.style.transform='';const box=pc.querySelector('.avbox');box.innerHTML=avatar(p.look);box.classList.add('reveal');
+      pc.style.transform='';const box=pc.querySelector('.avbox');box.innerHTML=avatar(p.look,{nosanta:true});box.classList.add('reveal');
       const v=pc.querySelector('.verdict');v.textContent=(ok?'✅ ':'❌ ')+(p.hair?'Des cheveux !':'Pas un cheveu !');v.className='verdict show '+(ok?'good':'bad');hud();
     },180);
     setTimeout(next,1500);
@@ -3811,16 +3811,17 @@ function gameManu(stage,api){
       const sp=1.2;mx+=Math.max(-sp*dt,Math.min(sp*dt,tx-mx));mx=Math.max(0.06,Math.min(0.94,mx));
       for(let k=fx.length-1;k>=0;k--){fx[k].t+=dt;if(fx[k].t>1.2)fx.splice(k,1);}
       if(phase==='intro'){if(t>1.6){fx.push({x:W*0.5,y:g.gy-140,txt:'CLAC !',t:0,c:'#ff3b3b'});launch(W*0.45,g.gy-80);}return;}
-      if(phase==='wait'){if(t>bra.wait){launch(W*(0.2+Math.random()*0.6),g.gy-30);fx.push({x:bra.x,y:g.gy-120,txt:'Le revoilà !',t:0,c:'#ffcf33'});}return;}
+      if(phase==='wait'){if(t>bra.wait){let lx=W*(0.2+Math.random()*0.6);for(let k=0;k<12&&bumpers().some(b=>b.k==='parasol'&&Math.abs(lx-b.x)<b.r+26);k++)lx=W*(0.15+Math.random()*0.7);launch(lx,g.gy-30);fx.push({x:bra.x,y:g.gy-120,txt:'Le revoilà !',t:0,c:'#ffcf33'});}return;}
       windT-=dt;if(windT<=0){wind=caught>=1?(Math.random()-.5)*W*(0.5+caught*0.15):0;windT=2.5+Math.random()*2;if(Math.abs(wind)>W*0.2)fx.push({x:W/2,y:H*0.1,txt:wind>0?'Coup de vent ➡':'⬅ Coup de vent',t:0,c:'#fff'});}
       bra.air+=dt;bra.vy+=H*0.75*dt;bra.vx+=wind*dt;bra.vx*=(1-0.25*dt);bra.x+=bra.vx*dt;bra.y+=bra.vy*dt;bra.rot+=bra.vr*dt;
       const r=16;
       if(bra.x<r){bra.x=r;bra.vx=Math.abs(bra.vx)*0.9;}if(bra.x>W-r){bra.x=W-r;bra.vx=-Math.abs(bra.vx)*0.9;}if(bra.y<r){bra.y=r;bra.vy=Math.abs(bra.vy)*0.6;}
       for(const b of bumpers()){const dx=bra.x-b.x,dy=bra.y-b.y,d=Math.hypot(dx,dy),rr2=b.r+r;
         if(d<rr2&&d>0){const nx=dx/d,ny=dy/d,vn=bra.vx*nx+bra.vy*ny;if(vn<0){bra.vx-=1.9*vn*nx;bra.vy-=1.9*vn*ny;bra.vx+=(Math.random()-.5)*120;bra.vr=(Math.random()-.5)*14;}
-          bra.x=b.x+nx*rr2;bra.y=b.y+ny*rr2;}}
+          bra.x=b.x+nx*rr2;bra.y=Math.min(b.y+ny*rr2,g.gy-20);}}
       const handY=g.gy-g.mw*1.15;
-      if(bra.air>1&&bra.vy>0&&bra.y>handY-10&&bra.y<handY+30&&Math.abs(bra.x-mx*W)<g.mw*0.6){caught++;catchFx=0.6;fx.push({x:bra.x,y:handY-30,txt:'Rattrapé !',t:0,c:'#7dffa8'});hud();
+      const under=Math.abs(bra.x-mx*W)<g.mw*0.6;
+      if((bra.air>.35&&bra.vy>0&&bra.y>handY-10&&bra.y<handY+30&&under)||(bra.air>.2&&bra.y>g.gy-8&&under)){caught++;catchFx=0.6;fx.push({x:bra.x,y:handY-30,txt:'Rattrapé !',t:0,c:'#7dffa8'});hud();
         if(caught>=GOAL){over=true;api.end(true,'Ouf, personne n\'a rien vu !',"Manue a rattrapé son soutien-gorge à chaque fois. L'honneur est sauf… et l'objet aussi !");return;}
         phase='wait';bra.wait=t+1.0;return;}
       if(bra.y>g.gy-8){shame++;react=1.5;fx.push({x:bra.x,y:g.gy-60,txt:'Oh là là !',t:0,c:'#ff6b5b'});hud();
@@ -7449,7 +7450,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=91;
+const APP_V=92;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
