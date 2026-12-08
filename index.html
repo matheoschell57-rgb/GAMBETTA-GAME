@@ -6902,7 +6902,7 @@ if(o.go){const a=COL.go||{},b=o.go;const w=((b.n||0)+(b.m||0)/1000)>((a.n||0)+(a
   if(o.daily&&(!COL.daily||o.daily>COL.daily))COL.daily=o.daily;if(o.got){COL.got=COL.got||{};for(const k in o.got)COL.got[k]=Math.max(COL.got[k]||0,o.got[k]||0);}
   if(o.rew){COL.rew=COL.rew||{mil:{},all:false};Object.assign(COL.rew.mil,o.rew.mil||{});COL.rew.all=COL.rew.all||o.rew.all;}['wins','cards','members','seen'].forEach(f=>{const src=o[f]||{};COL[f]=COL[f]||{};for(const k in src){if(f==='members')COL[f][k]=Math.max(COL[f][k]||0,src[k]||0);else if(!COL[f][k])COL[f][k]=src[k];}});}
 /* la base en ligne refuse les tableaux rangés dans des tableaux (comme les sessions [[début,fin],…]) : on les emballe avant l'envoi */
-function colEnc(v){if(Array.isArray(v))return v.map(x=>Array.isArray(x)?{__a:colEnc(x)}:colEnc(x));if(v&&typeof v==='object'){const o={};for(const k in v)o[k]=colEnc(v[k]);return o;}return v;}
+function colEnc(v){if(Array.isArray(v))return v.map(x=>Array.isArray(x)?{__a:colEnc(x)}:colEnc(x));if(v&&typeof v==='object'){const o={};for(const k in v){/* Firestore refuse tout le document si un nom de champ est vide ou réservé (__x__) */if(!k||/^__.*__$/.test(k)||v[k]===undefined)continue;o[k]=colEnc(v[k]);}return o;}return v;}
 function colDec(v){if(Array.isArray(v))return v.map(colDec);if(v&&typeof v==='object'){const ks=Object.keys(v);if(ks.length===1&&ks[0]==='__a'&&Array.isArray(v.__a))return colDec(v.__a);const o={};for(const k in v)o[k]=colDec(v[k]);return o;}return v;}
 window.colDec=colDec;
 (async function cloud(){try{if(!window.claude||!window.claude.use)return;
@@ -7486,7 +7486,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=95;
+const APP_V=96;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
@@ -9558,6 +9558,7 @@ function duNew(pre,preName,free){if(typeof pre!=='string')pre=null;const mineAct
 const CH={inbox:[],cur:null,unsub:null,msgs:[],notif:{},lastSend:0};
 function chatOK(){return !!(window.GG&&GG.chat&&GG.pid&&typeof LIVEOK==='function'&&LIVEOK());}
 function chatUnread(){return CH.inbox.reduce((s,c)=>s+(chatBlocked(c.with)?0:(c.unread||0)),0);}
+try{if(COL.chBlock&&('' in COL.chBlock))delete COL.chBlock[''];}catch(_){}
 function chatBlocked(pid){return !!(COL.chBlock&&COL.chBlock[pid]);}
 function chatBadge(){const n=chatUnread(),b=$('#moiBadge');if(b){b.hidden=!n;b.textContent=n;}const r=$('#moiChatN');if(r)r.innerHTML=n?` <span class="cnt">${n}</span>`:'';}
 (async function chatInit(){try{if(!window.claude||!window.claude.use)return;await window.claude.use('db');if(!chatOK())return;
@@ -9584,7 +9585,7 @@ function chatConv(v,pid,name){if(CH.unsub){try{CH.unsub();}catch(_){}}const cid=
     <div class="chin"><textarea id="chT" rows="1" maxlength="300" placeholder="Ton message…"></textarea><button class="btn" id="chS" aria-label="Envoyer">➤</button></div>`;
   v.querySelector('#chB').onclick=()=>chatList(v);
   v.querySelector('#chMore').onclick=()=>{const bl=chatBlocked(pid);const sh=sheet(`<h3>${esc(name)}</h3><div class="trbtns" style="flex-direction:column"><button class="btn alt" id="chBl">${bl?'✅ Débloquer':'🚫 Bloquer'} ${esc(name)}</button><button class="btn alt" id="chCx">Fermer</button></div><div class="sec">${bl?'':'Bloquer : ses messages ne t\'arrivent plus et tu ne reçois plus de notification de sa part.'}</div>`);
-    sh.querySelector('#chCx').onclick=()=>sh.remove();sh.querySelector('#chBl').onclick=()=>{COL.chBlock=COL.chBlock||{};if(bl)delete COL.chBlock[pid];else COL.chBlock[pid]=1;saveCol();sh.remove();if(!bl)chatList(v);};};
+    sh.querySelector('#chCx').onclick=()=>sh.remove();sh.querySelector('#chBl').onclick=()=>{if(!pid)return sh.remove();COL.chBlock=COL.chBlock||{};if(bl)delete COL.chBlock[pid];else COL.chBlock[pid]=1;saveCol();sh.remove();if(!bl)chatList(v);};};
   const T=v.querySelector('#chT'),S=v.querySelector('#chS'),M=v.querySelector('#chM');
   T.oninput=()=>{T.style.height='auto';T.style.height=Math.min(110,T.scrollHeight)+'px';};
   T.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();S.click();}};
