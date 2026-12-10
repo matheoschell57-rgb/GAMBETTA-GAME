@@ -278,11 +278,11 @@ button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
 .recy .rb:disabled{opacity:.38;cursor:default;box-shadow:none}.recy .rb:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .rconf{background:var(--card);color:var(--text);border:4px solid var(--ink);border-radius:24px;padding:18px;max-width:360px;text-align:center}
 .rconf h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;margin:0 0 6px}.rconf p{margin:6px 0;line-height:1.35}
-.rcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow:auto;padding:4px}.rcpick{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.rcpick small{font-weight:700;font-size:11px}
+.rcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow:auto;padding:4px}.rcpick{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;min-width:0}.rcpick>.tcard{width:100%}.rcpick b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}.rcpick small{text-align:center}.rcpick small{font-weight:700;font-size:11px}
 .rccount{text-align:center;font-weight:800;margin:6px 0;padding:4px;border-radius:10px;background:#ffe0e0;color:#1b2a3a}.rccount.ok{background:#d8f5e0}
 .rclist{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
 .rcrow{display:flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:12px;padding:4px 6px;background:#fff;color:#1b2a3a}.rcrow.on{background:#fff6d6}.rcrow.lk{opacity:.6}
-.rcm{width:44px;flex:none}.rcm .tcard{transform:scale(.9)}.rci{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px}.rci small{font-size:11px;opacity:.75}
+.rcm{width:56px;flex:none}.rcm>.tcard{width:100%}.rcm .tcard{transform:scale(.9)}.rci{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px}.rci small{font-size:11px;opacity:.75}
 .rcb{width:34px;height:34px;border:2.5px solid var(--ink);border-radius:10px;background:#ffcf33;font:inherit;font-weight:900;font-size:18px;color:#1b2a3a;cursor:pointer;flex:none}.rcb:disabled{opacity:.35}.rcn{min-width:18px;text-align:center}
 .rcl{background:none;border:0;font-size:18px;cursor:pointer;flex:none;padding:2px}
 .ruse{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 4px}.ruse .tcard{width:52px}
@@ -7121,7 +7121,7 @@ function recyConfirm(r){const c=RECY_COST[r],miss=recyMissing(r);if(recyStock()<
   if(miss.length)return recySelect(r,null);
   // collection complète pour cette rareté : on choisit la carte à recevoir en plus
   const own=MEMBERS.filter(m=>m.r===r&&COL.members[m.id]).sort((a,b)=>{try{return (bbLvlOf(b.id)-bbLvlOf(a.id))||((COL.members[b.id]||0)-(COL.members[a.id]||0));}catch(_){return 0;}});
-  const sh=sheet(`<h3>♻️ Quelle carte ${RAR[r].n.toLowerCase()} veux-tu ?</h3><div class="sec">Tu as toutes les cartes ${RAR[r].n.toLowerCase()}s : choisis celle dont tu veux <b>un exemplaire de plus</b> (pour l'améliorer en Bataille).</div>
+  const sh=sheet(`<h3>♻️ Choisis ta carte</h3><div class="sec">Tu as toutes les cartes ${RAR[r].n.toLowerCase()}s : choisis celle dont tu veux <b>un exemplaire de plus</b> (pour l'améliorer en Bataille).</div>
     <div class="rcgrid">${own.map(m=>`<button class="rcpick" data-t="${m.id}">${mini(m.id)}<small>×${COL.members[m.id]||0}${(()=>{try{return ' · ⚔️ niv '+bbLvlOf(m.id);}catch(_){return '';}})()}</small></button>`).join('')}</div>
     <div class="trbtns"><button class="btn alt" id="rcNo">Annuler</button></div>`);
   sh.querySelector('#rcNo').onclick=()=>sh.remove();
@@ -7486,7 +7486,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=96;
+const APP_V=97;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
