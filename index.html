@@ -284,7 +284,7 @@ button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
 .rcrow{display:flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:12px;padding:4px 6px;background:#fff;color:#1b2a3a}.rcrow.on{background:#fff6d6}.rcrow.lk{opacity:.6}
 .rcm{width:56px;flex:none}.rcm>.tcard{width:100%}.rcm .tcard{transform:scale(.9)}.rci{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px}.rci small{font-size:11px;opacity:.75}
 .rcb{width:34px;height:34px;border:2.5px solid var(--ink);border-radius:10px;background:#ffcf33;font:inherit;font-weight:900;font-size:18px;color:#1b2a3a;cursor:pointer;flex:none}.rcb:disabled{opacity:.35}.rcn{min-width:18px;text-align:center}
-.rcl{background:none;border:0;font-size:18px;cursor:pointer;flex:none;padding:2px}
+.rcl{background:none;border:0;font-size:18px;cursor:pointer;flex:none;padding:2px}.rlk{display:inline-block;margin-left:4px;border:2px solid var(--ink);border-radius:10px;background:#fff6d6;font:inherit;font-size:12px;font-weight:800;padding:1px 7px;color:#1b2a3a;cursor:pointer}
 .ruse{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 4px}.ruse .tcard{width:52px}
 .cmsg{grid-column:1/-1;text-align:center;background:var(--card);border:3px dashed var(--ink);border-radius:18px;padding:14px;font-weight:600;line-height:1.4}
 /* La carte */
@@ -7204,7 +7204,7 @@ function buildCol(){
   $('#cloudNote').textContent=cloudOK?'☁️ Collection sauvegardée sur ton compte':'📱 Collection sauvegardée sur cet appareil';
   const cs=$('#colSort');if(cs){cs.hidden=!(colTab==='mg'||colTab==='mem');cs.textContent='↕ '+(COL_SORTS.find(x=>x[0]===colSort)||COL_SORTS[0])[1];cs.onclick=()=>{const k=COL_SORTS.findIndex(x=>x[0]===colSort);colSort=COL_SORTS[(k+1)%COL_SORTS.length][0];buildCol();};}
   g.querySelectorAll('.tcard').forEach(el=>el.onclick=()=>openCard(el));
-  g.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>recyConfirm(b.dataset.rr));const br=g.querySelector('#bRecy');if(br)br.onclick=bRecycle;
+  g.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>recyConfirm(b.dataset.rr));const rl=g.querySelector('#rcLocks');if(rl)rl.onclick=recyLocks;const br=g.querySelector('#bRecy');if(br)br.onclick=bRecycle;
 }
 
 /* ================= RECYCLAGE : des doubles contre une carte surprise qui manque ================= */
@@ -7219,9 +7219,16 @@ function recyPick(cnt,skip){const ord={R:0,E:1,L:2},left={};MEMBERS.forEach(m=>{
   return use;}
 const recyMissing=r=>MEMBERS.filter(m=>(!r||m.r===r)&&!COL.members[m.id]);
 function recyHTML(){const n=recyStock(),nl=MEMBERS.filter(m=>recyLocked(m.id)&&recyAvail(m.id)>0).length;if(!n&&!nl)return '';
-  return `<div class="recy"><div class="rhead"><span class="ri">♻️</span><div><b>Recyclage</b> · tu as ${n} double${n>1?'s':''} à recycler${nl?` <small style="display:inline">(+ ${nl} carte${nl>1?'s':''} 🔒)</small>`:''}<small>Il te manque des cartes : une carte surprise qui te manque. Tu as toute la rareté : un exemplaire de la carte de ton choix, pour l'améliorer en Bataille ⚔️</small></div></div>
+  return `<div class="recy"><div class="rhead"><span class="ri">♻️</span><div><b>Recyclage</b> · tu as ${n} double${n>1?'s':''} à recycler${nl?` <button class="rlk" id="rcLocks">🔒 ${nl} carte${nl>1?'s':''} protégée${nl>1?'s':''} · gérer</button>`:''}<small>Il te manque des cartes : une carte surprise qui te manque. Tu as toute la rareté : un exemplaire de la carte de ton choix, pour l'améliorer en Bataille ⚔️</small></div></div>
     <div class="rbtns">${['R','E','L'].map(r=>{const c=RECY_COST[r],miss=recyMissing(r).length,ok=n>=c;
       return `<button class="rb r-${r}" data-rr="${r}"${ok?'':' disabled'}><b>${RAR[r].n}</b><span>${c} doubles · ${miss?'surprise':'au choix'}</span></button>`;}).join('')}</div></div>`;}
+/* 🔒 gérer les cadenas, même quand il n'y a plus assez de doubles libres pour recycler */
+function recyLocks(){const sh=sheet('');const draw=()=>{const L=MEMBERS.filter(m=>recyAvail(m.id)>0).sort((a,b)=>(recyLocked(b.id)-recyLocked(a.id))||('REL'.indexOf(a.r)-'REL'.indexOf(b.r)));
+    sh.querySelector('.in').innerHTML=`<h3>🔒 Cartes protégées</h3><div class="sec">Touche 🔒 pour enlever la protection, 🔓 pour protéger une carte. Une carte protégée n'est jamais proposée au recyclage.</div>
+      <div class="rclist">${L.map(m=>{const lk=recyLocked(m.id),av=recyAvail(m.id);return `<div class="rcrow${lk?' on':''}"><div class="rcm">${mini(m.id)}</div><div class="rci"><b>${esc(memName(m.id))}</b><small>${RAR[m.r].n} · ${av} double${av>1?'s':''}${lk?' · protégée':''}</small></div><button class="rcl" data-l="${m.id}" aria-label="Cadenas">${lk?'🔒':'🔓'}</button></div>`;}).join('')||'<p>Aucun double.</p>'}</div>
+      <div class="trbtns"><button class="btn" id="rcNo">Terminé</button></div>`;
+    sh.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const k=b.dataset.l;COL.recyLock=COL.recyLock||{};if(COL.recyLock[k])delete COL.recyLock[k];else COL.recyLock[k]=1;saveCol();draw();});
+    sh.querySelector('#rcNo').onclick=()=>{sh.remove();buildCol();};};draw();}
 function recyConfirm(r){const c=RECY_COST[r],miss=recyMissing(r);if(recyStock()<c)return;
   if(miss.length)return recySelect(r,null);
   // collection complète pour cette rareté : on choisit la carte à recevoir en plus
@@ -7591,7 +7598,7 @@ function ptSum(n,src){const d=(src||COL).ptd||{};let t=0;for(let i=0;i<n;i++){t+
 const mNow=()=>Math.floor(Date.now()/60000);
 function sxTouch(newSess){COL.sx=Array.isArray(COL.sx)?COL.sx:[];const m=mNow();
   if(newSess||!COL.sx.length){COL.sx.push([m,m]);COL.sess=(COL.sess||0)+1;if(COL.sx.length>30)COL.sx.splice(0,COL.sx.length-30);}else COL.sx[COL.sx.length-1][1]=m;}
-const APP_V=98;
+const APP_V=99;
 function ptDev(){try{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return (ios?'iPhone':/Android/.test(ua)?'Android':'Ordi')+(st?' (appli)':' (navigateur)');}catch(_){return '?';}}
 (function ptTrack(){let lastSave=Date.now(),hiddenAt=0;sxTouch(true);COL.lastAt=Date.now();COL.appv=APP_V;COL.dev=ptDev();
